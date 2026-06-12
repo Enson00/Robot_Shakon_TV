@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shakon TV & AI</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    
+    <link href="https://vjs.zencdn.net/7.20.3/video-js.css" rel="stylesheet" />
+    <script src="https://vjs.zencdn.net/7.20.3/video.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/videojs-contrib-hls/5.15.0/videojs-contrib-hls.min.js"></script>
+    
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background-color: #f4f6f9;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+        }
+        .content-section {
+            flex: 1;
+            display: none;
+            overflow-y: auto;
+            padding: 15px;
+            padding-bottom: 80px;
+        }
+        .content-section.active { display: block; }
+
+        /* TAB BAR */
+        .tab-bar {
+            position: fixed; bottom: 0; left: 0; right: 0; height: 65px;
+            background: white; display: flex; justify-content: space-around;
+            align-items: center; box-shadow: 0 -3px 10px rgba(0,0,0,0.08);
+            border-top: 1px solid #eee; z-index: 100;
+        }
+        .tab-item {
+            display: flex; flex-direction: column; align-items: center;
+            font-size: 12px; color: #888; cursor: pointer; background: none; border: none; flex: 1;
+        }
+        .tab-item.active { color: #ff758c; font-weight: bold; }
+        .tab-icon { font-size: 22px; margin-bottom: 2px; }
+
+        /* ROBOT BO'LIMI */
+        .robot-box { display: flex; flex-direction: column; align-items: center; margin-bottom: 15px; }
+        .robot {
+            width: 90px; height: 90px; background: white; border-radius: 50% 50% 45% 45%;
+            position: relative; border: 3px solid #ff758c; animation: float 3s ease-in-out infinite;
+        }
+        .screen {
+            width: 68px; height: 40px; background: #1a1a1a; border-radius: 30px;
+            position: absolute; top: 16px; left: 11px; display: flex; justify-content: space-around; align-items: center; padding: 0 8px;
+        }
+        .eye { width: 14px; height: 14px; background: #00ffcc; border-radius: 50%; box-shadow: 0 0 8px #00ffcc; }
+        
+        .chat-container {
+            background: white; border-radius: 15px; padding: 15px;
+            height: 200px; overflow-y: auto; border: 1px solid #eee; margin-top: 5px;
+        }
+        .chat-msg { margin: 5px 0; padding: 8px 12px; border-radius: 10px; max-width: 80%; font-size: 14px; }
+        .msg-bot { background: #f0f0f0; align-self: flex-start; }
+        .msg-user { background: #ff758c; color: white; margin-left: auto; text-align: right; }
+        .chat-input-box { display: flex; gap: 8px; margin-top: 10px; }
+        .chat-input { flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 20px; outline: none; }
+        .chat-send { background: #ff758c; color: white; border: none; padding: 0 15px; border-radius: 20px; font-weight: bold; }
+
+        /* IPTV VA KINO */
+        .list-title { font-size: 18px; font-weight: bold; margin-bottom: 15px; color: #333; }
+        .item-card {
+            background: white; padding: 12px; border-radius: 12px; margin-bottom: 10px;
+            display: flex; justify-content: space-between; align-items: center;
+            border: 1px solid #eee; cursor: pointer;
+        }
+        .play-btn { background: #00ffcc; color: #1a1a1a; padding: 6px 14px; border-radius: 15px; font-size: 12px; font-weight: bold; border: none; }
+
+        .player-container { width: 100%; margin-bottom: 15px; display: none; background: #000; border-radius: 12px; overflow: hidden; }
+        .video-js { width: 100% !important; height: 210px !important; }
+
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    </style>
+</head>
+<body>
+
+    <div id="robot-section" class="content-section">
+        <div class="robot-box">
+            <div class="robot">
+                <div class="screen"><div class="eye"></div><div class="eye"></div></div>
+            </div>
+            <h3 style="margin-top:5px; color:#ff758c;">Eili AI Robot</h3>
+        </div>
+        <div class="chat-container" id="chatContainer">
+            <div class="chat-msg msg-bot">Salom! Men Eili robotman. Men bilan kino yoki TV haqida gaplashishingiz mumkin! 🤖</div>
+        </div>
+        <div class="chat-input-box">
+            <input type="text" id="chatInput" class="chat-input" placeholder="Xabar yozing...">
+            <button class="chat-send" onclick="sendMessage()">Yuborish</button>
+        </div>
+    </div>
+
+    <div id="tv-section" class="content-section active">
+        <div class="list-title">Jonli TV Translyatsiyalar</div>
+        
+        <div class="player-container" id="videoPlayerBox">
+            <video id="my-video" class="video-js vjs-default-skin vjs-big-play-centered" controls preload="auto">
+                <p class="vjs-no-js">Brauzer m3u8 formatini qo'llamaydi</p>
+            </video>
+        </div>
+
+        <div class="item-card" onclick="playStream('https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4')">
+            <div>
+                <strong>Demo Kanal (MP4)</strong>
+                <div style="font-size:12px; color:#888;">Sinov translyatsiyasi</div>
+            </div>
+            <button class="play-btn">KO'RISH</button>
+        </div>
+        
+        <div class="item-card" onclick="playStream('https://raw.githubusercontent.com/Dimonovich/TV/FREE/ZastavkaPodpishis.mp4')">
+            <div>
+                <strong>Dimonovich TV Oqimi</strong>
+                <div style="font-size:12px; color:#888;">Jonli MP4 havola</div>
+            </div>
+            <button class="play-btn">KO'RISH</button>
+        </div>
+    </div>
+
+    <div id="films-section" class="content-section">
+        <div class="list-title">Filmlar To'plami</div>
+        <div id="filmsList" style="font-size: 14px; color: #666;">Kinolar yuklanmoqda, iltimos kuting...</div>
+    </div>
+
+    <div class="tab-bar">
+        <button class="tab-item" onclick="switchTab('robot-section', this)">
+            <span class="tab-icon">🤖</span><span>Robot AI</span>
+        </button>
+        <button class="tab-item active" onclick="switchTab('tv-section', this)">
+            <span class="tab-icon">📺</span><span>TV</span>
+        </button>
+        <button class="tab-item" onclick="switchTab('films-section', this)">
+            <span class="tab-icon">🎬</span><span>Kinolar</span>
+        </button>
+    </div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand();
+
+        // VideoJS ni sozlash
+        var player = videojs('my-video', {
+            html5: { hls: { overrideNative: true } }
+        });
+
+        function switchTab(sectionId, element) {
+            document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
+            
+            document.getElementById(sectionId).classList.add('active');
+            element.classList.add('active');
+
+            if(sectionId !== 'tv-section') {
+                player.pause();
+            }
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const container = document.getElementById('chatContainer');
+            if(!input.value.trim()) return;
+
+            const userMsg = document.createElement('div');
+            userMsg.className = 'chat-msg msg-user';
+            userMsg.innerText = input.value;
+            container.appendChild(userMsg);
+
+            const text = input.value.toLowerCase();
+            input.value = '';
+            container.scrollTop = container.scrollHeight;
+
+            setTimeout(() => {
+                const botMsg = document.createElement('div');
+                botMsg.className = 'chat-msg msg-bot';
+                
+                if(text.includes('salom')) {
+                    botMsg.innerText = "Sizga ham olovli salom! Shakon TV ilovasiga xush kelibsiz! 🔥";
+                } else if(text.includes('kino') || text.includes('film')) {
+                    botMsg.innerText = "Kinolar bo'limida eng yangi m3u filmlar yuklangan. Marhamat, tomosha qiling! 🎬";
+                } else if(text.includes('tv') || text.includes('kanal')) {
+                    botMsg.innerText = "TV bo'limiga o'tib, jonli kanallarni to'g'ridan-to'g'ri pleyerda ko'rishingiz mumkin! 📺";
+                } else {
+                    botMsg.innerText = "Ajoyib! Siz bilan suhbatlashish menga juda yoqyapti. 🤖";
+                }
+                
+                container.appendChild(botMsg);
+                container.scrollTop = container.scrollHeight;
+            }, 800);
+        }
+
+        function playStream(url) {
+            document.getElementById('videoPlayerBox').style.display = 'block';
+            
+            let type = 'video/mp4';
+            if (url.includes('m3u8')) {
+                type = 'application/x-mpegURL';
+            }
+            
+            player.src({ src: url, type: type });
+            player.load();
+            player.play().catch(function(error) {
+                console.log("Play error: ", error);
+            });
+        }
+
+        // CORS muammosini chetlab o'tib kinolarni yuklash
+        async function fetchFilms() {
+            const filmsList = document.getElementById('filmsList');
+            // GitHub faylini CORS'siz o'qish uchun bepul proxy'dan foydalanamiz
+            const m3uUrl = 'https://raw.githubusercontent.com/Dimonovich/TV/FREE/FILMS.m3u';
+            const proxyUrl = 'https://api.allorigins.win/get?url=' + encodeURIComponent(m3uUrl);
+            
+            try {
+                const response = await fetch(proxyUrl);
+                const json = await response.json();
+                const data = json.contents;
+                const lines = data.split('\n');
+                
+                let htmlContent = '';
+                let currentTitle = '';
+
+                for (let i = 0; i < lines.length; i++) {
+                    let line = lines[i].trim();
+                    if (line.startsWith('#EXTINF:')) {
+                        let commaIndex = line.lastIndexOf(',');
+                        currentTitle = commaIndex !== -1 ? line.substring(commaIndex + 1) : "Noma'lum Film";
+                    } else if (line.startsWith('http')) {
+                        let streamUrl = line;
+                        htmlContent += `
+                            <div class="item-card" onclick="tg.sendData('Kino tanlandi: ${currentTitle}');">
+                                <div>
+                                    <strong>🎬 ${currentTitle}</strong>
+                                    <div style="font-size:11px; color:#999; max-width:200px; overflow:hidden; text-overflow:ellipsis;">${streamUrl}</div>
+                                </div>
+                                <button class="play-btn" style="background:#ff758c; color:white;">YUBORISH</button>
+                            </div>
+                        `;
+                    }
+                }
+                filmsList.innerHTML = htmlContent || "M3U fayl ichida filmlar topilmadi.";
+            } catch (error) {
+                filmsList.innerHTML = "<span style='color:red;'>Filmlarni yuklashda xatolik bo'ldi. Internetni tekshiring.</span>";
+            }
+        }
+
+        fetchFilms();
+    </script>
+</body>
+</html>
