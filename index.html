@@ -1,448 +1,298 @@
 <!DOCTYPE html>
-<html lang="uz">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shakon TV & AI</title>
-    <script src="https://telegram.org/js/telegram-web-app.js"></script>
-    
-    <link href="https://vjs.zencdn.net/8.10.0/video-js.css" rel="stylesheet" />
-    <script src="https://vjs.zencdn.net/8.10.0/video.min.js"></script>
-    
-    <style>
-        :root {
-            --bg-gradient: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
-            --glass-bg: rgba(255, 255, 255, 0.25);
-            --glass-border: rgba(255, 255, 255, 0.45);
-            --text-color: #1c1c1e;
-            --active-color: #007aff;
-            --input-bg: rgba(255, 255, 255, 0.45);
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shakon TV Pro</title>
 
-        [data-theme="dark"] {
-            --bg-gradient: linear-gradient(135deg, #111424 0%, #2c3e50 100%);
-            --glass-bg: rgba(0, 0, 0, 0.35);
-            --glass-border: rgba(255, 255, 255, 0.12);
-            --text-color: #ffffff;
-            --active-color: #0a84ff;
-            --input-bg: rgba(0, 0, 0, 0.3);
-        }
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: #0b0f19;
+  color: white;
+  -webkit-user-select: none;
+}
 
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        
-        body {
-            background: var(--bg-gradient);
-            background-attachment: fixed;
-            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, sans-serif;
-            display: flex;
-            flex-direction: column;
-            height: 100vh;
-            overflow: hidden;
-            color: var(--text-color);
-        }
+header {
+  background: #0f172a;
+  padding: 14px;
+  text-align: center;
+  font-weight: bold;
+  font-size: 16px;
+  letter-spacing: 1px;
+  border-bottom: 1px solid #1e293b;
+}
 
-        .glass-panel {
-            background: var(--glass-bg);
-            backdrop-filter: blur(25px) saturate(210%);
-            -webkit-backdrop-filter: blur(25px) saturate(210%);
-            border: 1px solid var(--glass-border);
-            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.05);
-        }
+#search {
+  width: 90%;
+  margin: 12px auto;
+  display: block;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #1e293b;
+  background: #0f172a;
+  color: white;
+  outline: none;
+  font-size: 14px;
+}
 
-        .content-section {
-            flex: 1;
-            display: none;
-            overflow-y: auto;
-            padding: 20px;
-            padding-bottom: 95px;
-            height: calc(100vh - 75px);
-        }
-        .content-section.active { display: block; }
+#search:focus {
+  border-color: #3b82f6;
+}
 
-        /* TAB BAR */
-        .tab-bar {
-            position: fixed; bottom: 0; left: 0; right: 0; height: 75px;
-            display: flex; justify-content: space-around; align-items: center;
-            z-index: 999;
-            border-top: 1px solid var(--glass-border);
-            padding-bottom: 12px;
-        }
-        .tab-item {
-            display: flex; flex-direction: column; align-items: center;
-            font-size: 11px; color: var(--text-color); opacity: 0.5;
-            cursor: pointer; background: none; border: none; flex: 1;
-        }
-        .tab-item.active { color: var(--active-color); opacity: 1; font-weight: 600; }
-        .tab-icon { font-size: 24px; margin-bottom: 2px; }
+.video-container {
+  position: relative;
+  width: 100%;
+  max-height: 230px;
+  background: black;
+}
 
-        /* AI CHAT */
-        .robot-box { display: flex; flex-direction: column; align-items: center; margin-bottom: 15px; }
-        .robot {
-            width: 80px; height: 80px; background: rgba(255, 255, 255, 0.3); border-radius: 50% 50% 45% 45%;
-            position: relative; border: 2px solid var(--glass-border); animation: float 3s ease-in-out infinite;
-        }
-        .screen {
-            width: 60px; height: 36px; background: #1c1c1e; border-radius: 30px;
-            position: absolute; top: 15px; left: 10px; display: flex; justify-content: space-around; align-items: center; padding: 0 8px;
-        }
-        .eye { width: 12px; height: 12px; background: #007aff; border-radius: 50%; box-shadow: 0 0 8px #007aff; }
-        
-        .chat-container {
-            border-radius: 18px; padding: 15px;
-            height: 240px; overflow-y: auto; margin-top: 5px;
-            display: flex; flex-direction: column; gap: 8px;
-        }
-        .chat-msg { padding: 10px 14px; border-radius: 16px; max-width: 80%; font-size: 14px; line-height: 1.4; }
-        .msg-bot { background: rgba(255, 255, 255, 0.5); align-self: flex-start; border-bottom-left-radius: 4px; color: var(--text-color); }
-        .msg-user { background: var(--active-color); color: white; align-self: flex-end; border-bottom-right-radius: 4px; }
-        
-        .chat-input-box { display: flex; gap: 8px; margin-top: 12px; }
-        .chat-input { flex: 1; padding: 12px 16px; background: var(--input-bg); border: 1px solid var(--glass-border); border-radius: 22px; outline: none; font-size: 14px; color: var(--text-color); }
-        .chat-send { background: var(--active-color); color: white; border: none; padding: 0 18px; border-radius: 22px; font-weight: 600; font-size: 14px; cursor: pointer; }
+video {
+  width: 100%;
+  height: 100%;
+  max-height: 230px;
+  display: block;
+}
 
-        /* JONLI TV */
-        .list-title { font-size: 22px; font-weight: 700; margin-bottom: 12px; letter-spacing: -0.5px; }
-        
-        .search-box {
-            width: 100%; padding: 12px 16px; background: var(--input-bg);
-            border: 1px solid var(--glass-border); border-radius: 14px;
-            outline: none; font-size: 14px; color: var(--text-color); margin-bottom: 15px;
-        }
+.video-container.tv-fullscreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  max-height: 100vh;
+  z-index: 99999;
+}
 
-        .channel-btn {
-            width: 100%; padding: 12px 14px; margin-bottom: 10px; border-radius: 16px;
-            display: flex; align-items: center; justify-content: space-between;
-            font-size: 15px; font-weight: 600; text-align: left; cursor: pointer; color: var(--text-color);
-            border: 1px solid var(--glass-border); background: var(--glass-bg);
-            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-        }
-        .channel-btn:active { opacity: 0.7; transform: scale(0.99); }
-        .channel-btn img { width: 32px; height: 32px; border-radius: 8px; object-fit: contain; margin-right: 12px; background: rgba(255,255,255,0.8); padding: 2px; }
-        .channel-info { display: flex; align-items: center; }
-        .channel-icon { font-size: 24px; margin-right: 12px; }
+.video-container.tv-fullscreen video {
+  max-height: 100vh;
+  height: 100vh;
+}
 
-        /* PLEYER */
-        .player-container { width: 100%; margin-bottom: 20px; display: none; background: #000; border-radius: 18px; overflow: hidden; box-shadow: 0 12px 30px rgba(0,0,0,0.12); }
-        .video-js { width: 100% !important; height: 210px !important; }
+.exit-fs-btn {
+  display: none;
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: rgba(239, 68, 68, 0.9);
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 100000;
+}
 
-        /* SOZLAMALAR & PROMOKOD */
-        .settings-group { border-radius: 18px; padding: 6px; margin-bottom: 15px; display: flex; flex-direction: column; }
-        .settings-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-bottom: 1px solid var(--glass-border); }
-        .settings-row:last-child { border-bottom: none; }
-        .settings-label { font-size: 15px; font-weight: 500; display: flex; align-items: center; gap: 10px; }
-        
-        select { background: var(--input-bg); color: var(--text-color); border: 1px solid var(--glass-border); padding: 6px 12px; border-radius: 10px; font-size: 14px; outline: none; }
+.fullscreen-btn {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background: rgba(15, 23, 42, 0.8);
+  color: #3b82f6;
+  border: 1px solid #3b82f6;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  z-index: 10;
+  font-weight: bold;
+}
 
-        .switch { position: relative; display: inline-block; width: 46px; height: 26px; }
-        .switch input { opacity: 0; width: 0; height: 0; }
-        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: rgba(0,0,0,0.15); transition: .3s; border-radius: 34px; }
-        .slider:before { position: absolute; content: ""; height: 20px; width: 20px; left: 3px; bottom: 3px; background-color: white; transition: .3s; border-radius: 50%; }
-        input:checked + .slider { background-color: #34c759; }
-        input:checked + .slider:before { transform: translateX(20px); }
+#channels {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  padding: 12px;
+}
 
-        .loading-text { text-align: center; padding: 20px; font-weight: 600; opacity: 0.7; }
+/* Rasmdagi kabi chiroyli to'rtburchak kartochkalar */
+.channel {
+  background: #0f172a;
+  border-radius: 12px;
+  text-align: center;
+  cursor: pointer;
+  border: 1px solid #1e293b;
+  font-size: 13px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s;
+}
 
-        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
-    </style>
+.channel:active {
+  transform: scale(0.96);
+  background: #1e293b;
+}
+
+/* To'rtburchak logotip konteyneri */
+.logo-container {
+  width: 100%;
+  aspect-ratio: 16 / 10; 
+  background: #020617;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  box-sizing: border-box;
+  border-bottom: 1px solid #1e293b;
+  position: relative;
+}
+
+/* Orqa fonda silliq ochilish animatsiyasi */
+.logo-container img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain; 
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.logo-container img.loaded {
+  opacity: 1;
+}
+
+.channel-name {
+  padding: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #e2e8f0;
+}
+
+.loading {
+  text-align: center;
+  padding: 20px;
+  font-size: 14px;
+  color: #94a3b8;
+}
+</style>
 </head>
+
 <body>
 
-    <div id="robot-section" class="content-section active">
-        <div class="robot-box">
-            <div class="robot">
-                <div class="screen"><div class="eye"></div><div class="eye"></div></div>
-            </div>
-            <h3 style="margin-top:8px; font-weight: 700;">Shakon AI</h3>
-        </div>
-        <div class="chat-container glass-panel" id="chatContainer">
-            <div class="chat-msg msg-bot">Salom! Men Shakon AI yordamchisiman. Men bilan suhbatlashishingiz yoki mendan ajoyib kino va serial tavsiyalarini so'rashingiz mumkin! 🍿🎬</div>
-        </div>
-        <div class="chat-input-box">
-            <input type="text" id="chatInput" class="chat-input" placeholder="Kino tavsiya qil..." onkeypress="if(event.key === 'Enter') sendMessage()">
-            <button class="chat-send" onclick="sendMessage()">Yuborish</button>
-        </div>
-    </div>
+<header>📺 SHAKON TV</header>
 
-    <div id="tv-section" class="content-section">
-        <div class="list-title" id="tv-title">Jonli TV</div>
-        
-        <input type="text" id="tvSearch" class="search-box" placeholder="Kanal nomini yozing..." oninput="searchChannels()">
-        
-        <div class="player-container" id="videoPlayerBox">
-            <video id="my-video" class="video-js vjs-default-skin vjs-big-play-centered" controls preload="auto" playsinline>
-                <p class="vjs-no-js">Format qo'llab-quvvatlanmaydi</p>
-            </video>
-        </div>
-        <div id="channelsList" class="loading-text">Pleylist Github'dan yuklanmoqda va tahlil qilinmoqda, kuting...</div>
-    </div>
+<div class="video-container" id="v-container">
+  <video id="player" controls autoplay muted playsinline></video>
+  <button class="fullscreen-btn" id="fs-btn" onclick="toggleTVFullscreen()">🔲 Katta Ekran</button>
+  <button class="exit-fs-btn" id="exit-btn" onclick="toggleTVFullscreen()">❌ Chiqish</button>
+</div>
 
-    <div id="films-section" class="content-section">
-        <div class="list-title" id="films-title">Kinolar</div>
-        <div id="filmsList">Kinolar yuklanmoqda...</div>
-    </div>
+<input type="text" id="search" placeholder="Kanal nomini qidirish...">
 
-    <div id="settings-section" class="content-section">
-        <div class="list-title" id="settings-title">Sozlamalar</div>
-        
-        <div class="settings-group glass-panel">
-            <div class="settings-row">
-                <div class="settings-label">🌐 <span id="lang-label">Dastur tili</span></div>
-                <select id="langSelect" onchange="changeLanguage()">
-                    <option value="uz">O'zbekcha</option>
-                    <option value="en">English</option>
-                    <option value="ru">Русский</option>
-                </select>
-            </div>
-            <div class="settings-row">
-                <div class="settings-label">🌙 <span id="theme-label">Tungi rejim</span></div>
-                <label class="switch">
-                    <input type="checkbox" id="themeToggle" onchange="toggleTheme()">
-                    <span class="slider"></span>
-                </label>
-            </div>
-        </div>
+<div id="loading" class="loading">Kanallar yuklanmoqda...</div>
+<div id="channels"></div>
 
-        <div class="list-title" style="font-size: 18px; margin-top: 10px;">🎁 Promokod</div>
-        <div class="settings-group glass-panel" style="padding: 12px;">
-            <div style="display: flex; gap: 8px;">
-                <input type="text" id="promoInput" class="chat-input" placeholder="Promokodni kiriting" style="border-radius: 10px; padding: 10px;">
-                <button class="chat-send" style="background: #ff9500; border-radius: 10px;" onclick="activatePromo()">Kiritish</button>
-            </div>
-            <p id="promoStatus" style="font-size: 12px; margin-top: 8px; font-weight: 600; display: none;"></p>
-        </div>
-    </div>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
 
-    <div class="tab-bar glass-panel">
-        <button class="tab-item active" onclick="switchTab('robot-section', this)">
-            <span class="tab-icon">💬</span><span id="tab-chat">Suhbat</span>
-        </button>
-        <button class="tab-item" onclick="switchTab('tv-section', this)">
-            <span class="tab-icon">📺</span><span id="tab-tv">Jonli TV</span>
-        </button>
-        <button class="tab-item" onclick="switchTab('films-section', this)">
-            <span class="tab-icon">🍿</span><span id="tab-movies">Kinolar</span>
-        </button>
-        <button class="tab-item" onclick="switchTab('settings-section', this)">
-            <span class="tab-icon">⚙️</span><span id="tab-settings">Sozlamalar</span>
-        </button>
-    </div>
+<script>
+const playlistURL = "https://raw.githubusercontent.com/Dimonovich/TV/Dimonovich/FREE/TV?m3u8";
+let channels = [];
+let video = document.getElementById("player");
+let container = document.getElementById("v-container");
+let fsBtn = document.getElementById("fs-btn");
+let exitBtn = document.getElementById("exit-btn");
+let hls = null;
 
-    <script>
-        const tg = window.Telegram.WebApp;
-        tg.expand();
+// Sifati yuqori standart TV logotip
+const defaultLogo = "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?q=80&w=200&auto=format&fit=crop";
+const adKeywords = ["обновление", "android tv", "free tv", "info", "посмотри", "t.me", "t.me/", "telegram", "vip-", "чат", "reklama", "реклама"];
 
-        // Video.js pleyerini HLS efirlarga moslash
-        var player = videojs('my-video', { 
-            autoplay: false, 
-            controls: true, 
-            responsive: true, 
-            fluid: true,
-            html5: {
-                vhs: { overrideNative: true }
-            }
-        });
+function play(url){
+  if (hls) hls.destroy();
+  video.muted = false;
+  video.volume = 1.0;
 
-        // SIZ BERGAN YANGI GITHUB M3U PLELIST HAVOLASI
-        const rawM3uUrl = "https://raw.githubusercontent.com/Dimonovich/TV/Dimonovich/FREE/TV";
-        // CORS blokirovkasini chetlab o'tish uchun xavfsiz ochiq proksi
-        const proxyURL = "https://api.allorigins.win/raw?url=" + encodeURIComponent(rawM3uUrl);
+  if (Hls.isSupported()) {
+    hls = new Hls();
+    hls.loadSource(url);
+    hls.attachMedia(video);
+    hls.on(Hls.Events.MANIFEST_PARSED, () => {
+      video.play();
+      window.scrollTo(0,0);
+    });
+  } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+    video.src = url;
+    video.play();
+  }
+}
 
-        let tvChannels = []; 
+function toggleTVFullscreen() {
+  if (!container.classList.contains("tv-fullscreen")) {
+    container.classList.add("tv-fullscreen");
+    exitBtn.style.display = "block";
+    fsBtn.style.display = "none";
+  } else {
+    container.classList.remove("tv-fullscreen");
+    exitBtn.style.display = "none";
+    fsBtn.style.display = "block";
+  }
+}
 
-        const movieData = [
-            { title: "Qasoskorlar: Intiho (Uzbek Tilida)", url: "https://archive.org/download/avengers-endgame-2019_202208/Avengers.Endgame.2019.mp4" },
-            { title: "Muqaddima / Inception (HD)", url: "https://archive.org/download/inception-2010_202105/Inception.2010.mp4" },
-            { title: "Yulduzlararo / Interstellar", url: "https://archive.org/download/interstellar-2014_202111/Interstellar.2014.mp4" },
-            { title: "Avatar 2: Suv Yo'li", url: "https://archive.org/download/avatar-the-way-of-water-2022/Avatar.The.Way.of.Water.2022.mp4" }
-        ];
+fetch(playlistURL)
+.then(res => res.text())
+.then(data => {
+  let lines = data.split("\n");
+  let currentName = "";
+  let currentLogo = "";
 
-        function switchTab(sectionId, element) {
-            document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
-            document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
-            document.getElementById(sectionId).classList.add('active');
-            element.classList.add('active');
-            if(sectionId !== 'tv-section') { player.pause(); }
+  lines.forEach(line => {
+    line = line.trim();
+    if(line.startsWith("#EXTINF")){
+      let parts = line.split(",");
+      currentName = parts[1] || "Kanal";
+      
+      let logoMatch = line.match(/tvg-logo="([^"]+)"/);
+      currentLogo = logoMatch ? logoMatch[1] : "";
+    }
+    else if(line.startsWith("http")){
+      if(line.includes(".m3u8") || line.includes(".mp4")){
+        let lowerName = currentName.toLowerCase();
+        let isAd = adKeywords.some(keyword => lowerName.includes(keyword));
+
+        if (!isAd && currentName !== "") {
+          channels.push({ name: currentName, url: line, logo: currentLogo });
         }
+        currentName = "";
+        currentLogo = "";
+      }
+    }
+  });
 
-        function toggleTheme() {
-            const isDark = document.getElementById('themeToggle').checked;
-            document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
-        }
+  document.getElementById("loading").style.display = "none";
+  showChannels(channels);
+});
 
-        function activatePromo() {
-            const code = document.getElementById('promoInput').value.trim().toUpperCase();
-            const status = document.getElementById('promoStatus');
-            status.style.display = 'block';
-            if(code === "SHAKON2026" || code === "VIPVIP") {
-                status.style.color = "#34c759";
-                status.innerText = "✅ Promokod faollashtirildi! Premium rejim muvaffaqiyatli yoqildi.";
-            } else {
-                status.style.color = "#ff3b30";
-                status.innerText = "❌ Bunday promokod topilmadi.";
-            }
-        }
+function showChannels(list){
+  let chContainer = document.getElementById("channels");
+  chContainer.innerHTML = "";
+  
+  list.forEach(ch => {
+    let div = document.createElement('div');
+    div.className = 'channel';
+    div.onclick = () => play(ch.url);
 
-        function sendMessage() {
-            const input = document.getElementById('chatInput');
-            const container = document.getElementById('chatContainer');
-            const text = input.value.trim();
-            if(!text) return;
+    let imgURL = ch.logo ? ch.logo : defaultLogo;
 
-            const userMsg = document.createElement('div');
-            userMsg.className = 'chat-msg msg-user';
-            userMsg.innerText = text;
-            container.appendChild(userMsg);
+    div.innerHTML = `
+      <div class="logo-container">
+        <img src="${imgURL}" loading="lazy" onload="this.classList.add('loaded')" onerror="this.src='${defaultLogo}'">
+      </div>
+      <div class="channel-name">${ch.name}</div>
+    `;
+    chContainer.appendChild(div);
+  });
+}
 
-            const query = text.toLowerCase();
-            input.value = '';
-            container.scrollTop = container.scrollHeight;
+document.getElementById('search').oninput = (e) => {
+  let val = e.target.value.toLowerCase();
+  showChannels(channels.filter(ch => ch.name.toLowerCase().includes(val)));
+};
+</script>
 
-            setTimeout(() => {
-                const botMsg = document.createElement('div');
-                botMsg.className = 'chat-msg msg-bot';
-                
-                if(query.includes('kino') || query.includes('tavsiya') || query.includes('film')) {
-                    botMsg.innerText = "Siz uchun ajoyib kino tavsiyam: \n\n🎬 *Interstellar (Yulduzlararo)* - Kosmik sayohat va vaqtlar aro bog'liqlik haqidagi durdona asar. Uni 'Kinolar' bo'limida tomosha qilishingiz mumkin! 🍿";
-                } else if(query.includes('salom')) {
-                    botMsg.innerText = "Salom! Men Shakon AI yordamchisiman. Bugun qaysi kanalni tomosha qilamiz? 😊";
-                } else {
-                    botMsg.innerText = "Tushundim! Fikringiz Shakon TV tizimini yanada yaxshilashga yordam beradi.";
-                }
-                container.appendChild(botMsg);
-                container.scrollTop = container.scrollHeight;
-            }, 600);
-        }
-
-        // GITHUB M3U PLELISTNI YUKLASH VA TAHLIL QILISH
-        function parseM3UPlaylist() {
-            fetch(proxyURL)
-                .then(res => {
-                    if(!res.ok) throw new Error("Yuklashda xatolik yuz berdi.");
-                    return res.text();
-                })
-                .then(data => {
-                    let lines = data.split("\n");
-                    let currentTitle = "";
-                    let currentLogo = "";
-                    tvChannels = [];
-
-                    lines.forEach(line => {
-                        line = line.trim();
-                        if(line.startsWith("#EXTINF")) {
-                            // tvg-logo logotipini qidirish
-                            let logoMatch = line.match(/tvg-logo="([^"]+)"/);
-                            if(logoMatch) currentLogo = logoMatch[1];
-
-                            // Kanal nomini ajratib olish
-                            let commaIndex = line.lastIndexOf(",");
-                            if(commaIndex !== -1) {
-                                currentTitle = line.substring(commaIndex + 1).trim();
-                            }
-                        } else if(line.startsWith("http")) {
-                            // Keraksiz reklamali yoki tyuner yangilash satrlarini filtrlash
-                            if(currentTitle !== "" && !currentTitle.includes("Android") && !currentTitle.includes("Обновление")) {
-                                tvChannels.push({
-                                    title: currentTitle,
-                                    url: line,
-                                    logo: currentLogo
-                                });
-                            }
-                            currentTitle = "";
-                            currentLogo = "";
-                        }
-                    });
-
-                    renderChannels(tvChannels);
-                })
-                .catch(err => {
-                    document.getElementById("channelsList").innerText = "Xatolik: Pleylist yuklanmadi. Github yoki Proksi aloqasi uzilgan.";
-                    console.error(err);
-                });
-        }
-
-        function searchChannels() {
-            const query = document.getElementById('tvSearch').value.toLowerCase();
-            const filtered = tvChannels.filter(ch => ch.title.toLowerCase().includes(query));
-            renderChannels(filtered);
-        }
-
-        function renderChannels(channels) {
-            const container = document.getElementById('channelsList');
-            if(channels.length === 0) {
-                container.innerHTML = "<div style='text-align:center; opacity:0.6; padding:20px;'>Kanal topilmadi.</div>";
-                return;
-            }
-            let html = '';
-            // Telefon qotib qolmasligi uchun dastlabki 200 ta kanalni yuklaymiz
-            const optimizedList = channels.slice(0, 200);
-            
-            optimizedList.forEach(ch => {
-                let logo = ch.logo ? `<img src="${ch.logo}" onerror="this.outerHTML='<span class=\'channel-icon\'>📺</span>'">` : `<span class="channel-icon">📺</span>`;
-                html += `
-                    <div class="channel-btn" onclick="playStream('${ch.url}')">
-                        <div class="channel-info">${logo}<div>${ch.title}</div></div>
-                        <span style="opacity: 0.5; color: var(--active-color);">▶</span>
-                    </div>
-                `;
-            });
-            container.innerHTML = html;
-        }
-
-        // KANAL CHALISH FUNKSIYASI
-        function playStream(url) {
-            document.getElementById('videoPlayerBox').style.display = 'block';
-            
-            // Havola turiga qarab Video.js formatini moslash (.m3u8 yoki mp4)
-            let type = (url.includes('m3u8') || !url.includes('.mp4')) ? 'application/x-mpegURL' : 'video/mp4';
-            
-            player.src({ src: url, type: type });
-            player.ready(function() {
-                player.play().catch(e => {
-                    console.log("Avtomatik ijro brauzer tomonidan cheklandi:", e);
-                });
-            });
-
-            // Silliq tepaga ko'tarilish
-            window.scrollTo({top: 0, behavior: 'smooth'});
-        }
-
-        function renderMovies() {
-            const container = document.getElementById('filmsList');
-            let html = '';
-            movieData.forEach(m => {
-                html += `
-                    <div class="channel-btn" onclick="playStream('${m.url}')">
-                        <div class="channel-info"><span class="channel-icon">🎬</span><div>${m.title}</div></div>
-                        <span style="opacity: 0.5;">➔</span>
-                    </div>
-                `;
-            });
-            container.innerHTML = html;
-        }
-
-        const langData = {
-            uz: { chat: "Suhbat", tv: "Jonli TV", movies: "Kinolar", settings: "Sozlamalar", label: "Dastur tili", theme: "Tungi rejim" },
-            en: { chat: "Chat", tv: "Live TV", movies: "Movies", settings: "Settings", label: "App Language", theme: "Dark Mode" },
-            ru: { chat: "Чат", tv: "Живое ТВ", movies: "Фильмы", settings: "Настройки", label: "Язык", theme: "Ночной режим" }
-        };
-
-        function changeLanguage() {
-            const lang = document.getElementById('langSelect').value;
-            const d = langData[lang];
-            document.getElementById('tab-chat').innerText = d.chat;
-            document.getElementById('tab-tv').innerText = d.tv;
-            document.getElementById('tab-movies').innerText = d.movies;
-            document.getElementById('tab-settings').innerText = d.settings;
-            document.getElementById('tv-title').innerText = d.tv;
-            document.getElementById('films-title').innerText = d.movies;
-            document.getElementById('settings-title').innerText = d.settings;
-            document.getElementById('lang-label').innerText = d.label;
-            document.getElementById('theme-label').innerText = d.theme;
-        }
-
-        // Yuklashni boshlash
-        parseM3UPlaylist();
-        renderMovies();
-    </script>
 </body>
 </html>
