@@ -1047,9 +1047,7 @@ function renderLang() {
 }
 
 function parseM3U(text) {
-  const lines = text.split(/
-?
-/);
+  const lines = text.split(/\r?\n/);
   let name = "", list = [];
   for (let line of lines) {
     line = line.trim();
