@@ -1285,10 +1285,18 @@ function showHudTemp(ms = 3500) {
   hudTimer = setTimeout(() => hud.classList.remove("show"), ms);
 }
 function onStageTap() {
+  const modal = document.getElementById("player-modal");
   if (sheetOpen) { toggleSheet(false); scheduleAutoHide(4000); return; }
-  const isHiddenNow = document.getElementById("modal-top").style.opacity === "0";
-  if (isHiddenNow) { showHudTemp(2600); scheduleAutoHide(4000); }
-  else { clearTimeout(uiAutoHideTimer); setPlayerControlsVisible(false); document.getElementById("quick-hud").classList.remove("show"); }
+  const isHiddenNow = modal.classList.contains("player-controls-hidden");
+  if (isHiddenNow) {
+    setPlayerControlsVisible(true);
+    showHudTemp(3200);
+    scheduleAutoHide(4000);
+  } else {
+    clearTimeout(uiAutoHideTimer);
+    setPlayerControlsVisible(false);
+    document.getElementById("quick-hud").classList.remove("show");
+  }
 }
 function setVolumePct(pct) {
   const v = document.getElementById("modal-video");
@@ -1326,26 +1334,63 @@ function populateTracks() {
   audioBox.innerHTML = ""; qualBox.innerHTML = "";
 
   const tracks = [];
-  if (v.audioTracks && v.audioTracks.length) {
+  if (hls && Array.isArray(hls.audioTracks) && hls.audioTracks.length) {
+    hls.audioTracks.forEach((tr, i) => {
+      const lbl = (tr.name || tr.lang || `Audio ${i + 1}`).toUpperCase();
+      tracks.push({ source: "hls", label: lbl, idx: i, enabled: hls.audioTrack === i });
+    });
+  } else if (v.audioTracks && v.audioTracks.length) {
     for (let i = 0; i < v.audioTracks.length; i++) {
       const tr = v.audioTracks[i];
-      tracks.push({ label: tr.language || tr.label || `Audio ${i + 1}`, idx: i, enabled: tr.enabled });
+      const lbl = (tr.language || tr.label || `Audio ${i + 1}`).toUpperCase();
+      tracks.push({ source: "native", label: lbl, idx: i, enabled: tr.enabled });
     }
   }
-  if (!tracks.length) tracks.push({ label: "Default", idx: -1, enabled: true });
-  tracks.forEach(tr => {
-    const btn = document.createElement("button");
-    btn.className = "pill" + (tr.enabled ? " active" : "");
-    btn.textContent = tr.label;
-    btn.onclick = () => {
-      if (v.audioTracks && tr.idx >= 0) {
-        for (let i = 0; i < v.audioTracks.length; i++) v.audioTracks[i].enabled = (i === tr.idx);
-      }
-      audioBox.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
-      btn.classList.add("active");
-    };
-    audioBox.appendChild(btn);
-  });
+
+  if (!tracks.length) {
+    const presets = [
+      { label: "Default", lang: "" },
+      { label: "UZB", lang: "uz" },
+      { label: "RUS", lang: "ru" },
+      { label: "ENG", lang: "en" }
+    ];
+    presets.forEach((pr, idx) => {
+      const btn = document.createElement("button");
+      btn.className = "pill" + (idx === 0 ? " active" : "");
+      btn.textContent = pr.label;
+      btn.onclick = () => {
+        audioBox.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        if (hls && Array.isArray(hls.audioTracks) && hls.audioTracks.length && pr.lang) {
+          const matchIdx = hls.audioTracks.findIndex(t => (t.lang || t.name || "").toLowerCase().includes(pr.lang));
+          if (matchIdx >= 0) {
+            hls.audioTrack = matchIdx;
+            toast(pr.label);
+            return;
+          }
+        }
+        toast(idx === 0 ? "Default" : `${pr.label} (oqimda alohida trek yo‘q)`);
+      };
+      audioBox.appendChild(btn);
+    });
+  } else {
+    tracks.forEach(tr => {
+      const btn = document.createElement("button");
+      btn.className = "pill" + (tr.enabled ? " active" : "");
+      btn.textContent = tr.label;
+      btn.onclick = () => {
+        if (tr.source === "hls" && hls) {
+          hls.audioTrack = tr.idx;
+        } else if (tr.source === "native" && v.audioTracks) {
+          for (let i = 0; i < v.audioTracks.length; i++) v.audioTracks[i].enabled = (i === tr.idx);
+        }
+        audioBox.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        toast(tr.label);
+      };
+      audioBox.appendChild(btn);
+    });
+  }
 
   const autoBtn = document.createElement("button");
   autoBtn.className = "pill active";
@@ -1454,6 +1499,9 @@ function openChannel(ch) {
     hls.on(Hls.Events.MANIFEST_PARSED, () => {
       populateTracks();
       v.play().catch(() => {});
+    });
+    hls.on(Hls.Events.AUDIO_TRACKS_UPDATED, () => {
+      populateTracks();
     });
   } else {
     v.preload = "auto";
