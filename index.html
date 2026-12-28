@@ -38,6 +38,97 @@ body {
   zoom: var(--ui-scale);
 }
 
+
+/* Splash screen (2-3s auto-dismiss + Skip) */
+#splash-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 50% 35%, rgba(56, 189, 248, 0.28), transparent 55%),
+    linear-gradient(180deg, #071b3e 0%, #040d20 100%);
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+#splash-screen.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.splash-tv-frame {
+  width: min(86vw, 400px);
+  aspect-ratio: 16 / 10;
+  border-radius: 30px;
+  border: 2px solid rgba(148, 163, 184, 0.45);
+  background: radial-gradient(circle at 50% 45%, rgba(30, 64, 175, 0.45), rgba(4, 13, 32, 0.94));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.28), 0 22px 55px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.splash-brand {
+  font-size: clamp(26px, 7vw, 36px);
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  color: #38bdf8;
+  text-shadow: 0 0 28px rgba(56, 189, 248, 0.45);
+}
+.splash-sub {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: rgba(226, 232, 240, 0.78);
+}
+.splash-status {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 17px;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+.splash-spinner {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  border: 3px solid rgba(148, 163, 184, 0.35);
+  border-top-color: #38bdf8;
+  animation: splashSpin 0.85s linear infinite;
+}
+@keyframes splashSpin { to { transform: rotate(360deg); } }
+.splash-bar-wrap {
+  width: min(82vw, 360px);
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+.splash-bar {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38bdf8, #60a5fa);
+  transition: width 2.6s linear;
+}
+.splash-skip {
+  margin-top: 6px;
+  padding: 13px 34px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.25);
+  background: rgba(30, 58, 138, 0.55);
+  color: #f8fafc;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
 /* Suyuq shaffof (Liquid Glass) */
 .liquid-glass {
   position: relative;
@@ -59,6 +150,59 @@ body {
     radial-gradient(circle at 25% 15%, rgba(255, 255, 255, 0.34), transparent 52%),
     radial-gradient(circle at 80% 75%, rgba(56, 189, 248, 0.22), transparent 58%);
   pointer-events: none;
+}
+
+
+.brand-merged {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 18px;
+  border-radius: 26px;
+  cursor: pointer;
+  min-height: 58px;
+}
+.brand-text {
+  display: inline-flex;
+  align-items: center;
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  color: #e0f2fe;
+}
+.inline-lupa {
+  border: none;
+  background: radial-gradient(circle, rgba(56,189,248,0.28), transparent 72%);
+  color: #7dd3fc;
+  font-size: 24px;
+  line-height: 1;
+  padding: 0 2px;
+  margin: 0 -1px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.brand-merged.searching .brand-text { display: none; }
+.search-expand {
+  display: none;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  align-items: center;
+  gap: 8px;
+}
+.brand-merged.searching .search-expand { display: flex; }
+.search-expand input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  outline: none;
 }
 
 .top-bar {
@@ -607,15 +751,31 @@ body {
 </head>
 <body>
 
+<div id="splash-screen">
+  <div class="splash-tv-frame">
+    <div class="splash-brand">SHAKON TV</div>
+    <div class="splash-sub">LIVE STREAM</div>
+  </div>
+  <div class="splash-status">
+    <div class="splash-spinner"></div>
+    <span>Loading...</span>
+  </div>
+  <div class="splash-bar-wrap">
+    <div class="splash-bar" id="splash-bar"></div>
+  </div>
+  <button class="splash-skip" type="button" onclick="dismissSplash()">Skip</button>
+</div>
+
 <div class="brightness-overlay" id="brightness-overlay"></div>
 
 <div class="ui-wrap" id="ui-wrap">
   <div class="top-bar">
-    <div class="brand-glass"><span>Shakon TV</span></div>
-    <div class="search-pill liquid-glass collapsed" id="search-pill" onclick="expandSearch()">
-      <button class="lupa-btn" type="button" onclick="event.stopPropagation(); expandSearch();" aria-label="Qidirish">🔍</button>
-      <input id="search" type="text" placeholder="Kanal qidiring">
-      <button class="clear-search" type="button" onclick="event.stopPropagation(); collapseSearch();" title="Yopish">✕</button>
+    <div class="brand-glass brand-merged" id="brand-search-box" onclick="expandSearch()">
+      <span class="brand-text">SHAK<button class="inline-lupa" type="button" onclick="event.stopPropagation(); expandSearch();" aria-label="Qidirish">🔍</button>N TV</span>
+      <div class="search-expand" id="search-expand" onclick="event.stopPropagation()">
+        <input id="search" type="text" placeholder="Kanal qidiring">
+        <button class="clear-search" type="button" onclick="collapseSearch()" title="Yopish">✕</button>
+      </div>
     </div>
   </div>
 
@@ -798,8 +958,8 @@ function stepUiScale(delta) {
 }
 
 function expandSearch() {
-  const pill = document.getElementById("search-pill");
-  pill.classList.remove("collapsed");
+  const box = document.getElementById("brand-search-box");
+  box.classList.add("searching");
   const inp = document.getElementById("search");
   setTimeout(() => inp.focus(), 40);
   toast("Kanal qidiring");
@@ -807,10 +967,15 @@ function expandSearch() {
 function collapseSearch() {
   const inp = document.getElementById("search");
   inp.value = "";
-  document.getElementById("search-pill").classList.add("collapsed");
+  document.getElementById("brand-search-box").classList.remove("searching");
   visible = BATCH_SIZE;
   renderGrid();
 }
+function dismissSplash() {
+  const el = document.getElementById("splash-screen");
+  if (el) el.classList.add("hide");
+}
+
 
 function t() { return I18N[lang] || I18N.uz; }
 function toast(m) {
@@ -852,7 +1017,8 @@ function renderLang() {
 }
 
 function parseM3U(text) {
-  const lines = text.split(/?
+  const lines = text.split(/
+?
 /);
   let name = "", list = [];
   for (let line of lines) {
@@ -1204,6 +1370,11 @@ document.getElementById("hide-search").oninput = () => renderHiddenManager();
 applyUiScale();
 renderLang();
 loadChannels(false);
+requestAnimationFrame(() => {
+  const bar = document.getElementById("splash-bar");
+  if (bar) bar.style.width = "100%";
+});
+setTimeout(dismissSplash, 2600);
 </script>
 </body>
 </html>
