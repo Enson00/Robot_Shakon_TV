@@ -10,10 +10,10 @@
 :root {
   --bg: #050a14;
   --glass: rgba(255, 255, 255, 0.12);
-  --glass-strong: rgba(255, 255, 255, 0.19);
-  --glass-dark: rgba(12, 19, 36, 0.88);
-  --border: rgba(255, 255, 255, 0.24);
-  --highlight: rgba(255, 255, 255, 0.34);
+  --glass-strong: rgba(255, 255, 255, 0.20);
+  --glass-dark: rgba(12, 19, 36, 0.90);
+  --border: rgba(255, 255, 255, 0.25);
+  --highlight: rgba(255, 255, 255, 0.36);
   --accent: #2589f5;
   --text: #f8fafc;
   --muted: rgba(248, 250, 252, 0.72);
@@ -47,7 +47,7 @@ body {
     0 10px 28px rgba(0, 0, 0, 0.36);
 }
 
-/* Splash */
+/* Splash (minimum 5-6s, zamonaviy TV + SHAKON TV animatsiya, keyin tepaga/ochib-yonib yo'qolish) */
 #splash {
   position: fixed;
   inset: 0;
@@ -57,26 +57,125 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 16px;
-  transition: opacity 0.25s ease, visibility 0.25s ease;
+  gap: 18px;
+  padding: 24px;
+  transform-origin: top center;
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.65s ease, visibility 0.7s ease;
 }
-#splash.hide {
+#splash.exit-up {
   opacity: 0;
+  transform: translateY(-38%) scale(0.94);
+  filter: blur(10px);
   visibility: hidden;
   pointer-events: none;
 }
-.splash-logo { font-size: 32px; font-weight: 800; }
+
+.tv-frame {
+  position: relative;
+  width: min(320px, 84vw);
+  aspect-ratio: 16 / 10;
+  border-radius: 26px;
+  padding: 12px;
+  background: linear-gradient(145deg, rgba(148, 163, 184, 0.32), rgba(15, 23, 42, 0.85));
+  border: 1.5px solid rgba(255, 255, 255, 0.38);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.55),
+    0 0 36px rgba(56, 189, 248, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: tvEnter 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.tv-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 45%, rgba(56, 189, 248, 0.28), rgba(6, 14, 34, 0.96) 72%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+.tv-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.22) 50%, transparent 70%);
+  transform: translateX(-140%);
+  animation: sheenSlide 2.6s ease-in-out infinite;
+  pointer-events: none;
+}
+.tv-brand {
+  font-size: clamp(22px, 6.2vw, 32px);
+  font-weight: 900;
+  letter-spacing: 1.4px;
+  background: linear-gradient(90deg, #e0f2fe, #38bdf8, #93c5fd, #e0f2fe);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: textGlow 2.4s ease-in-out infinite, brandPop 1.1s ease both;
+}
+.tv-sub {
+  font-size: 11.5px;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  color: rgba(224, 242, 254, 0.78);
+  animation: pulseFade 1.8s ease-in-out infinite;
+}
+.tv-stand {
+  width: 78px;
+  height: 7px;
+  margin-top: -10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(148,163,184,0.2), rgba(226,232,240,0.75), rgba(148,163,184,0.2));
+  box-shadow: 0 4px 16px rgba(56, 189, 248, 0.35);
+}
+
+@keyframes tvEnter {
+  0% { opacity: 0; transform: scale(0.76) translateY(24px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes brandPop {
+  0% { opacity: 0; letter-spacing: 8px; transform: scale(0.82); }
+  100% { opacity: 1; letter-spacing: 1.4px; transform: scale(1); }
+}
+@keyframes sheenSlide {
+  0%, 35% { transform: translateX(-140%); }
+  75%, 100% { transform: translateX(140%); }
+}
+@keyframes textGlow {
+  0%, 100% { background-position: 0% 50%; filter: drop-shadow(0 0 8px rgba(56,189,248,0.45)); }
+  50% { background-position: 100% 50%; filter: drop-shadow(0 0 20px rgba(96,165,250,0.9)); }
+}
+@keyframes pulseFade {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+
+.loading-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.92);
+}
 .spinner {
-  width: 46px; height: 46px; border-radius: 50%;
-  border: 3.5px solid rgba(255,255,255,0.2);
-  border-top-color: #fff;
+  width: 22px; height: 22px; border-radius: 50%;
+  border: 2.8px solid rgba(255,255,255,0.22);
+  border-top-color: #38bdf8;
   animation: spin 0.85s linear infinite;
 }
 @keyframes spin { to { transform: rotate(360deg); } }
-.splash-status { font-size: 14px; color: rgba(255,255,255,0.88); }
-.splash-bar { width: 220px; height: 6px; border-radius: 999px; background: rgba(255,255,255,0.16); overflow: hidden; }
-.splash-fill { height: 100%; width: 35%; border-radius: 999px; background: #38bdf8; transition: width 0.25s ease; }
-.skip-btn { padding: 10px 20px; border-radius: 999px; color: #fff; font-size: 14px; font-weight: 700; cursor: pointer; }
+.splash-bar { width: 230px; height: 7px; border-radius: 999px; background: rgba(255,255,255,0.16); overflow: hidden; }
+.splash-fill { height: 100%; width: 12%; border-radius: 999px; background: linear-gradient(90deg, #38bdf8, #60a5fa); transition: width 0.35s ease; }
+.skip-btn { padding: 10px 20px; border-radius: 999px; color: #fff; font-size: 13.5px; font-weight: 700; cursor: pointer; }
 
 /* Top bar */
 .top-bar {
@@ -86,17 +185,85 @@ body {
   padding: 12px 14px;
   display: flex;
   align-items: center;
-  gap: 12px;
-  background: rgba(9, 15, 29, 0.74);
+  gap: 10px;
+  background: rgba(9, 15, 29, 0.76);
   backdrop-filter: blur(20px) saturate(160%);
   -webkit-backdrop-filter: blur(20px) saturate(160%);
   border-bottom: 1px solid var(--border);
 }
-.title { font-size: 19px; font-weight: 800; white-space: nowrap; }
-.search-box { flex: 1; border-radius: 999px; padding: 11px 18px; }
-.search-box input { width: 100%; border: none; background: transparent; color: var(--text); font-size: 15px; outline: none; }
 
-/* Categories */
+/* Suyuq shisha animatsiyali Shakon TV brend belgisi */
+.brand-glass {
+  position: relative;
+  overflow: hidden;
+  padding: 9px 14px;
+  border-radius: 18px;
+  font-size: 14.5px;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+  color: #f0f9ff;
+  background: linear-gradient(135deg, rgba(56,189,248,0.26), rgba(37,99,235,0.26));
+  border: 1px solid rgba(255,255,255,0.34);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.5), 0 0 18px rgba(56,189,248,0.26);
+  animation: liquidPulse 3.2s ease-in-out infinite;
+}
+.brand-glass::before {
+  content: "";
+  position: absolute;
+  inset: -60%;
+  background: conic-gradient(from 0deg, transparent, rgba(125,211,252,0.55), transparent, rgba(96,165,250,0.45), transparent);
+  animation: liquidSpin 5.5s linear infinite;
+  z-index: 0;
+}
+.brand-glass::after {
+  content: "";
+  position: absolute;
+  inset: 1.5px;
+  border-radius: 16.5px;
+  background: rgba(8, 18, 40, 0.82);
+  z-index: 0;
+}
+.brand-glass span {
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(90deg, #ffffff, #7dd3fc, #ffffff);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: textGlow 2.8s ease-in-out infinite;
+}
+@keyframes liquidSpin { to { transform: rotate(360deg); } }
+@keyframes liquidPulse {
+  0%, 100% { box-shadow: inset 0 1px 0 rgba(255,255,255,0.5), 0 0 14px rgba(56,189,248,0.22); }
+  50% { box-shadow: inset 0 1px 0 rgba(255,255,255,0.85), 0 0 26px rgba(56,189,248,0.55); }
+}
+
+.search-box {
+  flex: 1;
+  border-radius: 999px;
+  padding: 9px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.search-icon {
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.9;
+}
+.search-box input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 15px;
+  outline: none;
+}
+
+/* Faqat Tavsiya etiladi kategoriyasi */
 .cats {
   display: flex;
   gap: 10px;
@@ -107,14 +274,12 @@ body {
 .cats::-webkit-scrollbar { display: none; }
 .cat-btn {
   flex: 0 0 auto;
-  padding: 12px 20px;
+  padding: 12px 22px;
   border-radius: 999px;
   color: var(--text);
   font-size: 14.5px;
   font-weight: 700;
   cursor: pointer;
-}
-.cat-btn.active {
   background: linear-gradient(135deg, #38bdf8, #2563eb);
   border-color: rgba(255,255,255,0.45);
 }
@@ -141,9 +306,10 @@ body {
   border-radius: 24px;
   overflow: hidden;
   cursor: pointer;
-  transition: transform 0.16s ease;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
 }
-.card:active { transform: scale(0.98); }
+.card:active { transform: scale(0.975); }
 .card.featured { grid-column: 1 / -1; }
 
 .fav {
@@ -163,7 +329,6 @@ body {
 }
 .fav.active { color: #fb7185; }
 
-/* Kanal nomi emblemasi (SHAKON TV o'rniga kanalning o'z nomi, qotib qolmaydi) */
 .logo-area {
   width: 100%;
   aspect-ratio: 16 / 10.5;
@@ -215,8 +380,15 @@ body {
   padding: 14px;
   gap: 14px;
   flex-direction: column;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.28s ease, transform 0.28s ease;
 }
-.settings-view.open { display: flex; }
+.settings-view.open {
+  display: flex;
+  opacity: 1;
+  transform: translateY(0);
+}
 
 .panel {
   border-radius: 24px;
@@ -258,13 +430,13 @@ body {
 .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
 .action-btn {
   flex: 1;
-  min-width: 140px;
-  padding: 13px 16px;
+  min-width: 160px;
+  padding: 14px 18px;
   border-radius: 18px;
   border: 1px solid var(--border);
   background: linear-gradient(135deg, #38bdf8, #2563eb);
   color: #fff;
-  font-size: 14.5px;
+  font-size: 15px;
   font-weight: 800;
   cursor: pointer;
   text-decoration: none;
@@ -327,7 +499,7 @@ body {
   border-radius: 26px;
   background: linear-gradient(135deg, rgba(56, 189, 248, 0.42), rgba(37, 99, 235, 0.52));
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.42), 0 6px 18px rgba(37, 137, 245, 0.35);
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
   z-index: 0;
 }
@@ -447,16 +619,25 @@ body {
 <body>
 
 <div id="splash">
-  <div class="splash-logo">📺 Shakon TV Pro</div>
-  <div class="spinner"></div>
-  <div class="splash-status" id="splash-status">Kanallar yuklanmoqda...</div>
+  <div class="tv-frame">
+    <div class="tv-screen">
+      <div class="tv-brand">SHAKON TV</div>
+      <div class="tv-sub">LIVE STREAM</div>
+    </div>
+  </div>
+  <div class="tv-stand"></div>
+  <div class="loading-row">
+    <div class="spinner"></div>
+    <span id="splash-status">Loading...</span>
+  </div>
   <div class="splash-bar"><div class="splash-fill" id="splash-fill"></div></div>
-  <button class="skip-btn liquid-glass" onclick="hideSplash()">O‘tkazib yuborish</button>
+  <button class="skip-btn liquid-glass" id="skip-btn" onclick="forceHideSplash()">Skip</button>
 </div>
 
 <div class="top-bar">
-  <div class="title" id="top-title">📺 TV</div>
+  <div class="brand-glass"><span>Shakon TV</span></div>
   <div class="search-box liquid-glass">
+    <span class="search-icon" onclick="document.getElementById('search').focus()" aria-hidden="true">🔍</span>
     <input id="search" type="text" placeholder="Kanal qidirish...">
   </div>
 </div>
@@ -464,57 +645,50 @@ body {
 <div id="tv-section">
   <div class="cats" id="cats"></div>
   <div class="meta-row">
-    <span id="status-text">Yuklanmoqda...</span>
+    <span id="status-text">Loading...</span>
     <div style="display:flex;align-items:center;gap:8px;">
-      <span id="shown-text">0 ta</span>
+      <span id="shown-text">0</span>
       <button class="g-btn liquid-glass" onclick="loadChannels(true)">↻</button>
     </div>
   </div>
   <div class="grid" id="grid">
-    <div class="empty">Kanallar yuklanmoqda...</div>
+    <div class="empty">Loading...</div>
   </div>
   <div class="load-more-wrap" id="load-more-wrap" style="display:none;">
-    <button class="load-more-btn liquid-glass" id="load-more-btn" onclick="showMoreChannels()">Yana kanallar yuklash</button>
+    <button class="load-more-btn liquid-glass" id="load-more-btn" onclick="showMoreChannels()">+</button>
   </div>
 </div>
 
 <section class="settings-view" id="settings-view">
   <div class="panel liquid-glass">
-    <div class="panel-title" id="lbl-lang">Til / Yozuv</div>
+    <div class="panel-title" id="lbl-lang">Tilni tanlash</div>
     <div class="chips" id="lang-chips"></div>
-    <div class="chips" id="script-chips">
-      <button class="chip active" id="sc-lat" onclick="setScript('lat')">Lotin</button>
-      <button class="chip" id="sc-cyr" onclick="setScript('cyr')">Kirill</button>
-    </div>
   </div>
 
   <div class="panel liquid-glass">
-    <div class="panel-title" id="lbl-support">Qo‘llab-quvvatlash va Donat</div>
-    <div class="soon-badge">⏳ iDonate — Tez orada</div>
+    <div class="panel-title" id="lbl-support">Donat</div>
+    <div class="soon-badge" id="lbl-idonate-soon">iDonate — Tez orada</div>
     <div class="panel-desc" id="lbl-donate-desc">
-      Ixtiyoriy yordam. Hozircha @Qaraken_TV_bot orqali xabar qoldirishingiz mumkin.
+      Ixtiyoriy yordam. @Qaraken_TV_bot orqali yuboring.
     </div>
-    <input class="field" id="don-name" type="text" placeholder="Ism (bo‘sh qolsa: Anonim)">
-    <input class="field" id="don-amount" type="number" min="1000" step="1000" placeholder="Summa (ixtiyoriy, so‘m)">
-    <input class="field" id="don-msg" type="text" placeholder="Qisqa xabar (ixtiyoriy)">
+    <input class="field" id="don-name" type="text" placeholder="Ism (Anonim)">
+    <input class="field" id="don-amount" type="number" min="1000" step="1000" placeholder="Summa">
+    <input class="field" id="don-msg" type="text" placeholder="Xabar">
     <div class="btn-row">
-      <a class="action-btn" id="bot-donate-link" href="https://t.me/Qaraken_TV_bot?start=donate" target="_blank" rel="noopener">
-        💬 @Qaraken_TV_bot
-      </a>
-      <button class="secondary-btn" onclick="copyDonateText()">📋 Nusxalash</button>
+      <button class="action-btn" id="btn-donate-send" onclick="sendDonateToBot()">Yuborish</button>
     </div>
   </div>
 
   <div class="panel liquid-glass">
-    <div class="panel-title" id="lbl-cache">Kesh va boshqaruv</div>
+    <div class="panel-title" id="lbl-cache">Kesh</div>
     <div class="btn-row">
-      <button class="secondary-btn" onclick="clearCacheAndReload()">🧹 Keshni tozalash</button>
-      <button class="secondary-btn" onclick="copyBrokenReport()">🛠 Xato xabarini nusxalash</button>
+      <button class="secondary-btn" id="btn-clear-cache" onclick="clearCacheAndReload()">Keshni tozalash</button>
+      <button class="secondary-btn" id="btn-report-err" onclick="copyBrokenReport()">Xato</button>
     </div>
   </div>
 
-  <div class="footer-note">
-    © Shakon TV Pro · Streamlar tashqi manbalardan olinadi, serverda saqlanmaydi. Aloqa: @Qaraken_TV_bot
+  <div class="footer-note" id="lbl-footer">
+    © Shakon TV Pro · @Qaraken_TV_bot
   </div>
 </section>
 
@@ -534,23 +708,23 @@ body {
 
   <div class="settings-popover" id="settings-popover" onclick="event.stopPropagation(); bumpControlsTimer();">
     <div class="set-row">
-      <span class="set-label">Sevimlilar</span>
-      <button class="set-pill" id="m-fav-btn" onclick="toggleCurrentFav()">🔖 Saqlash</button>
+      <span class="set-label" id="lbl-fav-row">Sevimlilar</span>
+      <button class="set-pill" id="m-fav-btn" onclick="toggleCurrentFav()">🔖</button>
     </div>
     <div class="set-col">
-      <span class="set-label">Audio / Til</span>
+      <span class="set-label">Audio</span>
       <div class="set-pills" id="audio-pills">
         <button class="set-pill active" onclick="setAudio(-1, this)">Default</button>
       </div>
     </div>
     <div class="set-col">
-      <span class="set-label">Sifat</span>
+      <span class="set-label" id="lbl-quality">Sifat</span>
       <div class="set-pills" id="quality-pills">
         <button class="set-pill active" onclick="setQuality(-1, this)">Auto</button>
       </div>
     </div>
     <div class="set-col">
-      <span class="set-label">Masshtab</span>
+      <span class="set-label" id="lbl-scale">Masshtab</span>
       <div class="set-pills">
         <button class="set-pill active" id="sc-1-1" onclick="setScale('1:1')">1:1</button>
         <button class="set-pill" id="sc-16-9" onclick="setScale('16:9')">16:9</button>
@@ -563,9 +737,9 @@ body {
     <button class="icon-btn liquid-glass" id="play-toggle" onclick="togglePlay()">⏸</button>
     <input style="width:96px" type="range" min="0" max="1" step="0.05" value="1" oninput="modalVideo.volume = this.value; bumpControlsTimer();">
     <div style="flex:1;"></div>
-    <button class="icon-btn liquid-glass" title="Gorizontal / Vertikal" onclick="toggleOrientation()">⟳</button>
-    <button class="icon-btn liquid-glass" title="Sozlamalar" onclick="toggleSettings()">⚙</button>
-    <button class="icon-btn liquid-glass" title="Katta ekran" onclick="toggleModalFS()">⛶</button>
+    <button class="icon-btn liquid-glass" onclick="toggleOrientation()">⟳</button>
+    <button class="icon-btn liquid-glass" onclick="toggleSettings()">⚙</button>
+    <button class="icon-btn liquid-glass" onclick="toggleModalFS()">⛶</button>
   </div>
 </div>
 
@@ -575,140 +749,271 @@ body {
 <script>
 const PLAYLIST_URL = "https://raw.githubusercontent.com/Dimonovich/TV/Dimonovich/FREE/TV?m3u8";
 const BATCH_SIZE = 10;
+const MIN_SPLASH_MS = 5500;
 const ADS = ["обновление", "android tv", "free tv", "info", "посмотри", "t.me", "telegram", "vip-", "чат", "reklama", "реклама", "test", "тест", "vpn"];
 
-const FIXED_CATEGORIES = [
-  "Tavsiya etilgan",
-  "Sport",
-  "Yangiliklar",
-  "Multfilmlar",
-  "Kino",
-  "Musiqa",
-  "Rossiya"
-];
-
-// 8 til (O'zbek, Qoraqalpoq, Rus, Ingliz, Qozoq, Qirg'iz, Tojik, Turkman)
+// 8 til (har biri o'z tilida, alifbo tanlash yo'q)
 const LANGS = [
-  { id: "uz", label: "O‘zbek", hasScript: true },
-  { id: "kaa", label: "Qoraqalpoq", hasScript: true },
-  { id: "ru", label: "Русский", hasScript: false },
-  { id: "en", label: "English", hasScript: false },
-  { id: "kk", label: "Қазақ", hasScript: true },
-  { id: "ky", label: "Кыргыз", hasScript: false },
-  { id: "tg", label: "Тоҷикӣ", hasScript: false },
-  { id: "tk", label: "Türkmen", hasScript: false }
+  { id: "uz", label: "O‘zbekcha" },
+  { id: "kaa", label: "Qaraqalpaqsha" },
+  { id: "ru", label: "Русский" },
+  { id: "en", label: "English" },
+  { id: "kk", label: "Қазақша" },
+  { id: "ky", label: "Кыргызча" },
+  { id: "tg", label: "Тоҷикӣ" },
+  { id: "tk", label: "Türkmençe" }
 ];
 
 const I18N = {
   uz: {
-    search: "Kanal qidirish...",
+    loading: "Loading...",
+    skip: "O‘tkazib yuborish",
+    search: "Kanal qidirish",
+    recommended: "Tavsiya etiladi",
     tv: "TV",
     fav: "Sevimli",
     set: "Sozlamalar",
-    lang: "Til / Yozuv",
-    support: "Qo‘llab-quvvatlash va Donat",
-    donateDesc: "Ixtiyoriy yordam. iDonate tez orada ulanadi; hozircha @Qaraken_TV_bot orqali xabar yuboring.",
-    cache: "Kesh va boshqaruv",
-    empty: "Kanallar topilmadi."
+    langTitle: "Tilni tanlash",
+    donateTitle: "Donat",
+    idonateSoon: "iDonate — Tez orada",
+    donateDesc: "Ixtiyoriy yordam. @Qaraken_TV_bot orqali yuboring.",
+    namePh: "Ism (Anonim)",
+    amountPh: "Summa",
+    msgPh: "Xabar",
+    send: "Yuborish",
+    cacheTitle: "Kesh",
+    clearCache: "Keshni tozalash",
+    reportErr: "Xato",
+    channelsCount: "ta kanal",
+    shownCount: "ta",
+    empty: "Kanallar topilmadi.",
+    toastSent: "Botga o‘tilmoqda...",
+    toastCleared: "Kesh tozalandi",
+    toastNoCh: "Kanal tanlanmagan",
+    toastCopied: "Nusxalandi",
+    quality: "Sifat",
+    scale: "Masshtab",
+    favRow: "Sevimlilar",
+    footer: "© Shakon TV Pro · @Qaraken_TV_bot"
   },
   kaa: {
-    search: "Kanal izlew...",
+    loading: "Loading...",
+    skip: "Ótkazip jiberiw",
+    search: "Kanal izlew",
+    recommended: "Usınıs etiledi",
     tv: "TV",
     fav: "Súyikli",
     set: "Sazlawlar",
-    lang: "Til / Álippedi tańlaw",
-    support: "Qollap-quwatlaw hám Donat",
-    donateDesc: "Íqtıyarlı járdem. iDonate jaqın arada qosıladı; házirshe @Qaraken_TV_bot arqalı xabar jiberiń.",
-    cache: "Kesh hám basqarıw",
-    empty: "Kanallar tabılmadı."
+    langTitle: "Tildi tańlaw",
+    donateTitle: "Donat",
+    idonateSoon: "iDonate — Jaqın arada",
+    donateDesc: "Íqtıyarlı járdem. @Qaraken_TV_bot arqalı jiberiń.",
+    namePh: "Atı (Anonim)",
+    amountPh: "Summa",
+    msgPh: "Xabar",
+    send: "Jiberiw",
+    cacheTitle: "Kesh",
+    clearCache: "Keshti tazalaw",
+    reportErr: "Qáte",
+    channelsCount: "kanal",
+    shownCount: "dana",
+    empty: "Kanallar tabılmadı.",
+    toastSent: "Botqa ótilmekte...",
+    toastCleared: "Kesh tazalandı",
+    toastNoCh: "Kanal saylanbaǵan",
+    toastCopied: "Kóshirildi",
+    quality: "Sapa",
+    scale: "Masshtab",
+    favRow: "Súyikliler",
+    footer: "© Shakon TV Pro · @Qaraken_TV_bot"
   },
   ru: {
-    search: "Поиск канала...",
+    loading: "Loading...",
+    skip: "Пропустить",
+    search: "Поиск канала",
+    recommended: "Рекомендуемые",
     tv: "ТВ",
     fav: "Избранное",
     set: "Настройки",
-    lang: "Язык / Алфавит",
-    support: "Поддержка и Донат",
-    donateDesc: "Добровольная помощь. iDonate скоро появится; пока можно написать в @Qaraken_TV_bot.",
-    cache: "Кэш и управление",
-    empty: "Каналы не найдены."
+    langTitle: "Выбор языка",
+    donateTitle: "Донат",
+    idonateSoon: "iDonate — Скоро",
+    donateDesc: "Добровольная помощь. Отправьте через @Qaraken_TV_bot.",
+    namePh: "Имя (Аноним)",
+    amountPh: "Сумма",
+    msgPh: "Сообщение",
+    send: "Отправить",
+    cacheTitle: "Кэш",
+    clearCache: "Очистить кэш",
+    reportErr: "Ошибка",
+    channelsCount: "каналов",
+    shownCount: "шт.",
+    empty: "Каналы не найдены.",
+    toastSent: "Переход в бот...",
+    toastCleared: "Кэш очищен",
+    toastNoCh: "Канал не выбран",
+    toastCopied: "Скопировано",
+    quality: "Качество",
+    scale: "Масштаб",
+    favRow: "Избранное",
+    footer: "© Shakon TV Pro · @Qaraken_TV_bot"
   },
   en: {
-    search: "Search channels...",
+    loading: "Loading...",
+    skip: "Skip",
+    search: "Search channel",
+    recommended: "Recommended",
     tv: "TV",
     fav: "Favorites",
     set: "Settings",
-    lang: "Language / Script",
-    support: "Support & Donate",
-    donateDesc: "Voluntary support. iDonate coming soon; for now reach out via @Qaraken_TV_bot.",
-    cache: "Cache & controls",
-    empty: "No channels found."
+    langTitle: "Select language",
+    donateTitle: "Donate",
+    idonateSoon: "iDonate — Coming soon",
+    donateDesc: "Voluntary support. Send via @Qaraken_TV_bot.",
+    namePh: "Name (Anonymous)",
+    amountPh: "Amount",
+    msgPh: "Message",
+    send: "Send",
+    cacheTitle: "Cache",
+    clearCache: "Clear cache",
+    reportErr: "Error",
+    channelsCount: "channels",
+    shownCount: "shown",
+    empty: "No channels found.",
+    toastSent: "Opening bot...",
+    toastCleared: "Cache cleared",
+    toastNoCh: "No channel selected",
+    toastCopied: "Copied",
+    quality: "Quality",
+    scale: "Scale",
+    favRow: "Favorites",
+    footer: "© Shakon TV Pro · @Qaraken_TV_bot"
   },
   kk: {
-    search: "Арна іздеу...",
+    loading: "Loading...",
+    skip: "Өткізу",
+    search: "Арна іздеу",
+    recommended: "Ұсынылады",
     tv: "ТВ",
     fav: "Таңдаулы",
     set: "Баптаулар",
-    lang: "Тіл / Әліпби",
-    support: "Қолдау және Донат",
-    donateDesc: "Ерікті көмек. iDonate жақында қосылады; әзірше @Qaraken_TV_bot арқылы жазыңыз.",
-    cache: "Кэш және басқару",
-    empty: "Арналар табылмады."
+    langTitle: "Тілді таңдау",
+    donateTitle: "Донат",
+    idonateSoon: "iDonate — Жақында",
+    donateDesc: "Ерікті көмек. @Qaraken_TV_bot арқылы жіберіңіз.",
+    namePh: "Аты (Аноним)",
+    amountPh: "Сома",
+    msgPh: "Хабар",
+    send: "Жіберу",
+    cacheTitle: "Кэш",
+    clearCache: "Кэшті тазалау",
+    reportErr: "Қате",
+    channelsCount: "арна",
+    shownCount: "дана",
+    empty: "Арналар табылмады.",
+    toastSent: "Ботқа өту...",
+    toastCleared: "Кэш тазаланды",
+    toastNoCh: "Арна таңдалмаған",
+    toastCopied: "Көшірілді",
+    quality: "Сапа",
+    scale: "Масштаб",
+    favRow: "Таңдаулылар",
+    footer: "© Shakon TV Pro · @Qaraken_TV_bot"
   },
   ky: {
-    search: "Канал издөө...",
+    loading: "Loading...",
+    skip: "Өткөрүү",
+    search: "Канал издөө",
+    recommended: "Сунушталат",
     tv: "ТВ",
     fav: "Тандалмалар",
     set: "Жөндөөлөр",
-    lang: "Тил / Алфавит",
-    support: "Колдоо жана Донат",
-    donateDesc: "Ыктыярдуу жардам. iDonate жакында кошулат; азырынча @Qaraken_TV_bot аркылуу байланышыңыз.",
-    cache: "Кэш жана башкаруу",
-    empty: "Каналдар табылган жок."
+    langTitle: "Тилди тандоо",
+    donateTitle: "Донат",
+    idonateSoon: "iDonate — Жакында",
+    donateDesc: "Ыктыярдуу жардам. @Qaraken_TV_bot аркылуу жөнөтүңүз.",
+    namePh: "Аты (Аноним)",
+    amountPh: "Сумма",
+    msgPh: "Кабар",
+    send: "Жөнөтүү",
+    cacheTitle: "Кэш",
+    clearCache: "Кэшти тазалоо",
+    reportErr: "Ката",
+    channelsCount: "канал",
+    shownCount: "дана",
+    empty: "Каналдар табылган жок.",
+    toastSent: "Ботко өтүү...",
+    toastCleared: "Кэш тазаланды",
+    toastNoCh: "Канал тандалган жок",
+    toastCopied: "Көчүрүлдү",
+    quality: "Сапат",
+    scale: "Масштаб",
+    favRow: "Тандалмалар",
+    footer: "© Shakon TV Pro · @Qaraken_TV_bot"
   },
   tg: {
-    search: "Ҷустуҷӯи шабака...",
+    loading: "Loading...",
+    skip: "Гузаштан",
+    search: "Ҷустуҷӯи шабака",
+    recommended: "Тавсияшаванда",
     tv: "ТВ",
     fav: "Дӯстдошта",
     set: "Танзимот",
-    lang: "Забон / Хат",
-    support: "Дастгирӣ ва Донат",
-    donateDesc: "Кӯмаки ихтиёрӣ. iDonate ба зудӣ пайваст мешавад; ҳоло ба @Qaraken_TV_bot нависед.",
-    cache: "Кэш ва идоракунӣ",
-    empty: "Шабакаҳо ёфт нашуданд."
+    langTitle: "Интихоби забон",
+    donateTitle: "Донат",
+    idonateSoon: "iDonate — Ба зудӣ",
+    donateDesc: "Кӯмаки ихтиёрӣ. Тавассути @Qaraken_TV_bot фиристед.",
+    namePh: "Ном (Аноним)",
+    amountPh: "Маблағ",
+    msgPh: "Паём",
+    send: "Фиристодан",
+    cacheTitle: "Кэш",
+    clearCache: "Тоза кардани кэш",
+    reportErr: "Хато",
+    channelsCount: "шабака",
+    shownCount: "адад",
+    empty: "Шабакаҳо ёфт нашуданд.",
+    toastSent: "Гузариш ба бот...",
+    toastCleared: "Кэш тоза шуд",
+    toastNoCh: "Шабака интихоб нашудааст",
+    toastCopied: "Нусхабардорӣ шуд",
+    quality: "Сифат",
+    scale: "Миқёс",
+    favRow: "Дӯстдоштаҳо",
+    footer: "© Shakon TV Pro · @Qaraken_TV_bot"
   },
   tk: {
-    search: "Kanal gözlemek...",
+    loading: "Loading...",
+    skip: "Geçmek",
+    search: "Kanal gözlemek",
+    recommended: "Maslahat berilýär",
     tv: "TV",
     fav: "Halanýanlar",
     set: "Sazlamalar",
-    lang: "Dil / Elipbiý",
-    support: "Goldaw we Donat",
-    donateDesc: "Meýletin kömek. iDonate ýakyn wagtda goşular; häzirlikçe @Qaraken_TV_bot arkaly ýazyň.",
-    cache: "Keş we dolandyryş",
-    empty: "Kanallar tapylmady."
+    langTitle: "Dil saýlamak",
+    donateTitle: "Donat",
+    idonateSoon: "iDonate — Tizden",
+    donateDesc: "Meýletin kömek. @Qaraken_TV_bot arkaly ugradyň.",
+    namePh: "Ady (Anonim)",
+    amountPh: "Mukdar",
+    msgPh: "Habar",
+    send: "Ugratmak",
+    cacheTitle: "Keş",
+    clearCache: "Keşi arassalamak",
+    reportErr: "Ýalňyşlyk",
+    channelsCount: "kanal",
+    shownCount: "sany",
+    empty: "Kanallar tapylmady.",
+    toastSent: "Bota geçilýär...",
+    toastCleared: "Keş arassalandy",
+    toastNoCh: "Kanal saýlanmady",
+    toastCopied: "Göçürildi",
+    quality: "Hil",
+    scale: "Masştab",
+    favRow: "Halanýanlar",
+    footer: "© Shakon TV Pro · @Qaraken_TV_bot"
   }
 };
-
-const CYR_MAP = {
-  "а":"а","б":"б","в":"в","г":"г","д":"д","е":"е","ё":"ё","ж":"ж","з":"з","и":"и","й":"й","к":"к","л":"л","м":"м","н":"н","о":"о","п":"п","р":"р","с":"с","т":"т","у":"у","ф":"ф","х":"х","ц":"ц","ч":"ч","ш":"ш","щ":"щ","ъ":"ъ","ы":"ы","ь":"ь","э":"э","ю":"ю","я":"я",
-  "o'":"ў","g'":"ғ","sh":"ш","ch":"ч","ng":"ң","q":"қ","h":"ҳ","a":"а","b":"б","d":"д","e":"е","f":"ф","g":"г","i":"и","j":"ж","k":"к","l":"л","m":"м","n":"н","o":"о","p":"п","r":"р","s":"с","t":"т","u":"у","v":"в","x":"х","y":"й","z":"з"
-};
-
-function toCyrillic(text) {
-  let out = text.toLowerCase();
-  for (const [k, v] of Object.entries(CYR_MAP)) {
-    if (k.length > 1) out = out.replaceAll(k, v);
-  }
-  return out.replace(/[a-z]/g, ch => CYR_MAP[ch] || ch).replace(/^./, c => c.toUpperCase());
-}
-
-function applyScript(text) {
-  if (lang === "uz" || lang === "kaa" || lang === "kk") {
-    return script === "cyr" ? toCyrillic(text) : text;
-  }
-  return text;
-}
 
 const splash = document.getElementById("splash");
 const splashStatus = document.getElementById("splash-status");
@@ -724,49 +1029,78 @@ const tvSection = document.getElementById("tv-section");
 const settingsView = document.getElementById("settings-view");
 
 let channels = [];
-let activeCat = "Tavsiya etilgan";
 let mode = "all";
 let visibleCount = BATCH_SIZE;
 let currentCh = null;
 let lastBrokenCh = null;
 let hls = null;
 let splashHidden = false;
+let splashStart = Date.now();
+let splashExitTimer = null;
 let isLandscapeLocked = false;
 let hideUiTimer = null;
 
 let favs = JSON.parse(localStorage.getItem("shakon_favs") || "[]");
 let lang = localStorage.getItem("shakon_lang") || "uz";
-let script = localStorage.getItem("shakon_script") || "lat";
+
+function t() { return I18N[lang] || I18N.uz; }
 
 function showToast(msg) {
-  const t = document.getElementById("toast");
-  t.textContent = msg;
-  t.classList.add("show");
-  clearTimeout(t._tm);
-  t._tm = setTimeout(() => t.classList.remove("show"), 1800);
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(el._tm);
+  el._tm = setTimeout(() => el.classList.remove("show"), 1800);
 }
 
 function setSplash(pct, text) {
-  splashFill.style.width = pct + "%";
-  splashStatus.textContent = text;
+  splashFill.style.width = Math.min(100, Math.max(8, pct)) + "%";
+  if (text) splashStatus.textContent = text;
 }
-function hideSplash() {
-  if (splashHidden) return;
+
+function scheduleSplashHide() {
+  if (splashHidden || splashExitTimer) return;
+  const elapsed = Date.now() - splashStart;
+  const wait = Math.max(0, MIN_SPLASH_MS - elapsed);
+  splashExitTimer = setTimeout(() => {
+    splashHidden = true;
+    setSplash(100, "Loading...");
+    splash.classList.add("exit-up");
+  }, wait);
+}
+
+function forceHideSplash() {
+  clearTimeout(splashExitTimer);
+  splashExitTimer = null;
   splashHidden = true;
-  setSplash(100, "Tayyor");
-  splash.classList.add("hide");
+  setSplash(100, "Loading...");
+  splash.classList.add("exit-up");
 }
 
 function renderLangUI() {
-  const dict = I18N[lang] || I18N.uz;
-  document.getElementById("search").placeholder = applyScript(dict.search);
-  document.getElementById("nav-tv").textContent = applyScript(dict.tv);
-  document.getElementById("nav-fav").textContent = applyScript(dict.fav);
-  document.getElementById("nav-set").textContent = applyScript(dict.set);
-  document.getElementById("lbl-lang").textContent = applyScript(dict.lang);
-  document.getElementById("lbl-support").textContent = applyScript(dict.support);
-  document.getElementById("lbl-donate-desc").textContent = applyScript(dict.donateDesc);
-  document.getElementById("lbl-cache").textContent = applyScript(dict.cache);
+  const d = t();
+  document.getElementById("skip-btn").textContent = d.skip;
+  document.getElementById("search").placeholder = d.search;
+  document.getElementById("nav-tv").textContent = d.tv;
+  document.getElementById("nav-fav").textContent = d.fav;
+  document.getElementById("nav-set").textContent = d.set;
+  document.getElementById("lbl-lang").textContent = d.langTitle;
+  document.getElementById("lbl-support").textContent = d.donateTitle;
+  document.getElementById("lbl-idonate-soon").textContent = d.idonateSoon;
+  document.getElementById("lbl-donate-desc").textContent = d.donateDesc;
+  document.getElementById("don-name").placeholder = d.namePh;
+  document.getElementById("don-amount").placeholder = d.amountPh;
+  document.getElementById("don-msg").placeholder = d.msgPh;
+  document.getElementById("btn-donate-send").textContent = d.send;
+  document.getElementById("lbl-cache").textContent = d.cacheTitle;
+  document.getElementById("btn-clear-cache").textContent = d.clearCache;
+  document.getElementById("btn-report-err").textContent = d.reportErr;
+  document.getElementById("lbl-quality").textContent = d.quality;
+  document.getElementById("lbl-scale").textContent = d.scale;
+  document.getElementById("lbl-fav-row").textContent = d.favRow;
+  document.getElementById("lbl-footer").textContent = d.footer;
+
+  if (!splashHidden) splashStatus.textContent = d.loading;
 
   const chips = document.getElementById("lang-chips");
   chips.innerHTML = "";
@@ -780,23 +1114,17 @@ function renderLangUI() {
       renderLangUI();
       renderCats();
       renderGrid();
+      if (mode === "settings") {
+        document.getElementById("lbl-lang").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
     };
     chips.appendChild(b);
   });
-
-  const scriptRow = document.getElementById("script-chips");
-  const curLang = LANGS.find(l => l.id === lang);
-  scriptRow.style.display = curLang?.hasScript ? "flex" : "none";
-  document.getElementById("sc-lat").classList.toggle("active", script === "lat");
-  document.getElementById("sc-cyr").classList.toggle("active", script === "cyr");
 }
 
-function setScript(s) {
-  script = s;
-  localStorage.setItem("shakon_script", script);
-  renderLangUI();
-  renderCats();
-  renderGrid();
+function renderCats() {
+  const el = document.getElementById("cats");
+  el.innerHTML = `<button class="cat-btn liquid-glass active">${t().recommended}</button>`;
 }
 
 function bumpControlsTimer() {
@@ -822,19 +1150,9 @@ function isBadGroupOrName(name, group) {
   return ADS.some(k => s.includes(k));
 }
 
-function mapToFixedCategory(name, rawGroup) {
-  const g = (rawGroup || "").toLowerCase();
-  const n = (name || "").toLowerCase();
-  if (g.includes("спорт") || g.includes("sport") || n.includes("match") || n.includes("eurosport")) return "Sport";
-  if (g.includes("новост") || g.includes("news") || n.includes("euronews") || n.includes("24")) return "Yangiliklar";
-  if (g.includes("дет") || g.includes("мульт") || g.includes("kids") || n.includes("disney") || n.includes("cartoon") || n.includes("мульт")) return "Multfilmlar";
-  if (g.includes("кино") || g.includes("фильм") || g.includes("cinema") || n.includes("tv1000") || n.includes("kino") || n.includes("amedia")) return "Kino";
-  if (g.includes("музык") || g.includes("music") || n.includes("rock") || n.includes("mtv")) return "Musiqa";
-  return "Rossiya";
-}
-
 function parseM3U(text) {
-  const lines = text.split("\n");
+  const lines = text.split("
+");
   let name = "", group = "";
   const list = [];
   for (let line of lines) {
@@ -844,7 +1162,7 @@ function parseM3U(text) {
       group = ((line.match(/group-title="([^"]+)"/) || [])[1] || "").trim();
     } else if (line.startsWith("http") && (line.includes(".m3u8") || line.includes(".mp4"))) {
       if (name && !isBadGroupOrName(name, group)) {
-        list.push({ name, url: line, group: mapToFixedCategory(name, group) });
+        list.push({ name, url: line });
       }
       name = ""; group = "";
     }
@@ -862,20 +1180,20 @@ function applyChannels(raw) {
 
 async function loadChannels(showSplash = false) {
   if (showSplash) {
+    splashStart = Date.now();
     splashHidden = false;
-    splash.classList.remove("hide");
-    setSplash(20, "Yangilanmoqda...");
+    splashExitTimer = null;
+    splash.classList.remove("exit-up");
+    setSplash(20, t().loading);
   }
   try {
-    const cached = JSON.parse(localStorage.getItem("shakon_cache_v6") || "[]");
+    const cached = JSON.parse(localStorage.getItem("shakon_cache_v7") || "[]");
     if (cached.length && !channels.length) {
       applyChannels(cached);
-      setSplash(70, "Keshdan ochildi...");
-      setTimeout(hideSplash, 400);
+      setSplash(65, t().loading);
     }
   } catch (_) {}
 
-  const guard = setTimeout(hideSplash, 3500);
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 5000);
 
@@ -885,17 +1203,17 @@ async function loadChannels(showSplash = false) {
     if (!res.ok) throw new Error("HTTP");
     const raw = parseM3U(await res.text());
     if (raw.length) {
-      localStorage.setItem("shakon_cache_v6", JSON.stringify(raw.slice(0, 1200)));
+      localStorage.setItem("shakon_cache_v7", JSON.stringify(raw.slice(0, 1200)));
       applyChannels(raw);
+      setSplash(92, t().loading);
     }
   } catch (_) {
     clearTimeout(timer);
     if (!channels.length) {
-      grid.innerHTML = '<div class="empty">Playlist yuklanmadi. ↻ tugmasini bosing.</div>';
+      grid.innerHTML = `<div class="empty">${t().empty}</div>`;
     }
   } finally {
-    clearTimeout(guard);
-    hideSplash();
+    scheduleSplashHide();
   }
 }
 
@@ -1026,7 +1344,7 @@ function toggleModalFS() {
 function syncFavUI() {
   const btn = document.getElementById("m-fav-btn");
   const isFav = currentCh && favs.includes(currentCh.url);
-  btn.textContent = isFav ? "🔖 Saqlangan" : "🔖 Saqlash";
+  btn.textContent = isFav ? "🔖 ✓" : "🔖";
   btn.classList.toggle("active", Boolean(isFav));
 }
 function toggleCurrentFav() {
@@ -1036,18 +1354,6 @@ function toggleCurrentFav() {
   syncFavUI();
   renderGrid();
   bumpControlsTimer();
-}
-
-function renderCats() {
-  const el = document.getElementById("cats");
-  el.innerHTML = "";
-  FIXED_CATEGORIES.forEach(cat => {
-    const b = document.createElement("button");
-    b.className = "cat-btn liquid-glass" + (cat === activeCat ? " active" : "");
-    b.textContent = applyScript(cat);
-    b.onclick = () => { activeCat = cat; visibleCount = BATCH_SIZE; renderCats(); renderGrid(); };
-    el.appendChild(b);
-  });
 }
 
 function setMode(m) {
@@ -1062,8 +1368,7 @@ function setMode(m) {
   const isSettings = m === "settings";
   tvSection.style.display = isSettings ? "none" : "block";
   settingsView.classList.toggle("open", isSettings);
-  document.getElementById("search").parentElement.style.display = isSettings ? "none" : "block";
-  document.getElementById("top-title").textContent = isSettings ? `⚙ ${applyScript((I18N[lang]||I18N.uz).set)}` : "📺 TV";
+  document.getElementById("search").parentElement.style.display = isSettings ? "none" : "flex";
 
   if (!isSettings) renderGrid();
 }
@@ -1091,9 +1396,8 @@ dock.addEventListener("touchend", e => {
 function getFiltered() {
   const q = document.getElementById("search").value.trim().toLowerCase();
   return channels.filter(c => {
-    if (q && !c.name.toLowerCase().includes(q) && !toCyrillic(c.name).toLowerCase().includes(q)) return false;
+    if (q && !c.name.toLowerCase().includes(q)) return false;
     if (mode === "fav" && !favs.includes(c.url)) return false;
-    if (mode === "all" && activeCat !== "Tavsiya etilgan" && c.group !== activeCat) return false;
     return true;
   });
 }
@@ -1106,13 +1410,13 @@ function showMoreChannels() {
 function renderGrid() {
   const list = getFiltered();
   const items = list.slice(0, visibleCount);
-  const dict = I18N[lang] || I18N.uz;
+  const d = t();
 
-  document.getElementById("status-text").textContent = `${list.length} ta kanal`;
-  document.getElementById("shown-text").textContent = `${items.length} ta`;
+  document.getElementById("status-text").textContent = `${list.length} ${d.channelsCount}`;
+  document.getElementById("shown-text").textContent = `${items.length} ${d.shownCount}`;
 
   if (!items.length) {
-    grid.innerHTML = `<div class="empty">${applyScript(dict.empty)}</div>`;
+    grid.innerHTML = `<div class="empty">${d.empty}</div>`;
     loadMoreWrap.style.display = "none";
     return;
   }
@@ -1159,28 +1463,29 @@ function renderGrid() {
   }
 }
 
-function copyDonateText() {
+function sendDonateToBot() {
   const name = (document.getElementById("don-name").value || "").trim() || "Anonim";
   const amount = (document.getElementById("don-amount").value || "").trim();
   const msg = (document.getElementById("don-msg").value || "").trim();
-  const txt = `Shakon TV Donat (iDonate - tez orada)
-Ism: ${name}${amount ? `
-Summa: ${amount} so'm` : ""}${msg ? `
-Xabar: ${msg}` : ""}`;
-  navigator.clipboard?.writeText(txt).then(() => showToast("Nusxalandi")).catch(() => showToast("Nusxalab bo‘lmadi"));
+  const txt = `Shakon TV Donat
+${name}${amount ? ` · ${amount}` : ""}${msg ? `
+${msg}` : ""}`;
+  navigator.clipboard?.writeText(txt).catch(() => {});
+  showToast(t().toastSent);
+  window.open("https://t.me/Qaraken_TV_bot?start=donate", "_blank", "noopener");
 }
 
 function clearCacheAndReload() {
-  localStorage.removeItem("shakon_cache_v6");
-  showToast("Kesh tozalandi");
+  localStorage.removeItem("shakon_cache_v7");
+  showToast(t().toastCleared);
   loadChannels(true);
 }
 
 function copyBrokenReport() {
-  if (!lastBrokenCh) { showToast("Kanal tanlanmagan"); return; }
-  const txt = `Ishlamagan kanal: ${lastBrokenCh.name}
-URL: ${lastBrokenCh.url}`;
-  navigator.clipboard?.writeText(txt).then(() => showToast("Xabar nusxalandi")).catch(() => {});
+  if (!lastBrokenCh) { showToast(t().toastNoCh); return; }
+  const txt = `${lastBrokenCh.name}
+${lastBrokenCh.url}`;
+  navigator.clipboard?.writeText(txt).then(() => showToast(t().toastCopied)).catch(() => {});
 }
 
 let scrollLock = false;
@@ -1198,6 +1503,8 @@ window.addEventListener("scroll", () => {
 
 document.getElementById("search").oninput = () => { visibleCount = BATCH_SIZE; renderGrid(); };
 renderLangUI();
+renderCats();
+setSplash(35, t().loading);
 loadChannels(false);
 </script>
 </body>
