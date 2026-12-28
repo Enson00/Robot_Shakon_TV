@@ -972,8 +972,9 @@ function collapseSearch() {
   renderGrid();
 }
 function dismissSplash() {
+  if (typeof window.__hideSplash === "function") window.__hideSplash();
   const el = document.getElementById("splash-screen");
-  if (el) el.classList.add("hide");
+  if (el) { el.classList.add("hide"); el.style.display = "none"; }
 }
 
 
@@ -1376,5 +1377,48 @@ requestAnimationFrame(() => {
 });
 setTimeout(dismissSplash, 2600);
 </script>
+
+<script>
+(function() {
+  var done = false;
+  function hideSplashNow() {
+    if (done) return;
+    done = true;
+    var el = document.getElementById("splash-screen");
+    if (el) {
+      el.classList.add("hide");
+      el.style.opacity = "0";
+      el.style.visibility = "hidden";
+      el.style.pointerEvents = "none";
+      setTimeout(function() { if (el && el.parentNode) el.style.display = "none"; }, 350);
+    }
+  }
+  window.__hideSplash = hideSplashNow;
+  window.addEventListener("error", function() { setTimeout(hideSplashNow, 200); });
+  window.addEventListener("unhandledrejection", function() { setTimeout(hideSplashNow, 200); });
+  document.addEventListener("DOMContentLoaded", function() {
+    var bar = document.getElementById("splash-bar");
+    if (bar) {
+      bar.style.transition = "none";
+      bar.style.width = "0%";
+      void bar.offsetWidth;
+      bar.style.transition = "width 2.2s linear";
+      bar.style.width = "100%";
+    }
+    var skip = document.querySelector(".splash-skip");
+    if (skip) {
+      skip.onclick = function(e) { e.preventDefault(); e.stopPropagation(); hideSplashNow(); };
+    }
+    var splash = document.getElementById("splash-screen");
+    if (splash) {
+      splash.addEventListener("click", function(e) {
+        if (e.target === splash || e.target.classList.contains("splash-skip")) hideSplashNow();
+      });
+    }
+  });
+  setTimeout(hideSplashNow, 2400);
+})();
+</script>
+
 </body>
 </html>
