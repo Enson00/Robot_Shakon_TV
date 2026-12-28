@@ -9,14 +9,14 @@
 <style>
 :root {
   --bg: #050a14;
-  --glass: rgba(255, 255, 255, 0.12);
-  --glass-strong: rgba(255, 255, 255, 0.20);
-  --glass-dark: rgba(12, 19, 36, 0.90);
-  --border: rgba(255, 255, 255, 0.25);
-  --highlight: rgba(255, 255, 255, 0.36);
+  --glass: rgba(255, 255, 255, 0.14);
+  --glass-strong: rgba(255, 255, 255, 0.25);
+  --glass-dark: rgba(10, 18, 36, 0.90);
+  --border: rgba(255, 255, 255, 0.32);
+  --highlight: rgba(255, 255, 255, 0.52);
   --accent: #2589f5;
   --text: #f8fafc;
-  --muted: rgba(248, 250, 252, 0.72);
+  --muted: rgba(248, 250, 252, 0.78);
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -25,168 +25,399 @@ body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
   background:
-    radial-gradient(circle at 18% 6%, rgba(56, 189, 248, 0.26), transparent 45%),
-    radial-gradient(circle at 86% 20%, rgba(59, 130, 246, 0.22), transparent 50%),
+    radial-gradient(circle at 18% 6%, rgba(56, 189, 248, 0.28), transparent 45%),
+    radial-gradient(circle at 86% 20%, rgba(59, 130, 246, 0.24), transparent 50%),
     var(--bg);
   color: var(--text);
   min-height: 100vh;
-  padding-bottom: 118px;
+  padding-bottom: 136px;
 }
 
 .liquid-glass {
-  background: linear-gradient(145deg, var(--glass-strong), var(--glass));
-  backdrop-filter: blur(22px) saturate(165%);
-  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(150deg, var(--glass-strong), var(--glass));
+  backdrop-filter: blur(26px) saturate(185%);
+  -webkit-backdrop-filter: blur(26px) saturate(185%);
   border: 1px solid var(--border);
-  box-shadow: inset 0 1px 0 var(--highlight), 0 10px 28px rgba(0, 0, 0, 0.36);
+  box-shadow:
+    inset 0 1.5px 0 var(--highlight),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.12),
+    0 14px 34px rgba(0, 0, 0, 0.42);
 }
-
-/* Kirish ekrani (Skip tugmasiz, 5.5s animatsiya, keyin silliq yo'qoladi) */
-#splash {
-  position: fixed;
-  inset: 0;
-  z-index: 999999;
-  background: radial-gradient(circle at 50% 35%, #16499a 0%, #091d42 58%, #050d1f 100%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 18px;
-  padding: 24px;
-  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.65s ease, visibility 0.7s ease;
-}
-#splash.exit-up {
-  opacity: 0;
-  transform: translateY(-28%) scale(0.95);
-  filter: blur(10px);
-  visibility: hidden;
+.liquid-glass::before {
+  content: "";
+  position: absolute;
+  inset: -40% -20%;
+  background: radial-gradient(circle at 30% 15%, rgba(255, 255, 255, 0.26), transparent 55%);
   pointer-events: none;
 }
 
-.tv-frame {
-  position: relative;
-  width: min(320px, 84vw);
-  aspect-ratio: 16 / 10;
-  border-radius: 26px;
-  padding: 12px;
-  background: linear-gradient(145deg, rgba(148, 163, 184, 0.32), rgba(15, 23, 42, 0.85));
-  border: 1.5px solid rgba(255, 255, 255, 0.38);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 36px rgba(56, 189, 248, 0.28);
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  padding: 12px 14px;
   display: flex;
   align-items: center;
-  justify-content: center;
-  animation: tvEnter 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  gap: 8px;
+  background: rgba(8, 15, 30, 0.84);
+  backdrop-filter: blur(24px) saturate(170%);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  border-bottom: 1px solid var(--border);
 }
-.tv-screen {
+.brand-glass {
   position: relative;
-  width: 100%;
-  height: 100%;
-  border-radius: 18px;
   overflow: hidden;
-  background: radial-gradient(circle at 50% 45%, rgba(56, 189, 248, 0.28), rgba(6, 14, 34, 0.96) 72%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
+  padding: 11px 14px;
+  border-radius: 20px;
+  font-size: 14.5px;
+  font-weight: 900;
+  color: #7dd3fc;
+  background: rgba(8, 18, 40, 0.90);
+  border: 1.5px solid rgba(255, 255, 255, 0.38);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 8px 24px rgba(37, 137, 245, 0.25);
+  white-space: nowrap;
 }
-.tv-screen::after {
+.brand-glass::before {
   content: "";
   position: absolute;
-  inset: 0;
-  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.22) 50%, transparent 70%);
-  transform: translateX(-140%);
-  animation: sheenSlide 2.6s ease-in-out infinite;
+  inset: -70%;
+  background: conic-gradient(from 0deg, transparent, rgba(125,211,252,0.65), transparent, rgba(96,165,250,0.5), transparent);
+  animation: liquidSpin 5.5s linear infinite;
 }
-.tv-brand {
-  font-size: clamp(22px, 6.2vw, 32px);
-  font-weight: 900;
-  letter-spacing: 1.4px;
-  color: #7dd3fc;
-  animation: brandGlow 2.4s ease-in-out infinite;
+.brand-glass::after {
+  content: "";
+  position: absolute;
+  inset: 1.5px;
+  border-radius: 18.5px;
+  background: rgba(8, 18, 40, 0.88);
 }
-.tv-sub {
-  font-size: 11.5px;
-  letter-spacing: 2.2px;
-  color: rgba(224, 242, 254, 0.78);
-  animation: pulseFade 1.8s ease-in-out infinite;
-}
-.tv-stand { width: 78px; height: 7px; margin-top: -10px; border-radius: 999px; background: rgba(226,232,240,0.65); }
-
-@keyframes tvEnter { from { opacity: 0; transform: scale(0.8) translateY(20px); } to { opacity: 1; transform: scale(1) translateY(0); } }
-@keyframes sheenSlide { 0%, 35% { transform: translateX(-140%); } 75%, 100% { transform: translateX(140%); } }
-@keyframes brandGlow { 0%, 100% { filter: drop-shadow(0 0 8px rgba(56,189,248,0.45)); } 50% { filter: drop-shadow(0 0 20px rgba(96,165,250,0.9)); } }
-@keyframes pulseFade { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
-
-.loading-row { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; }
-.spinner { width: 22px; height: 22px; border-radius: 50%; border: 2.8px solid rgba(255,255,255,0.22); border-top-color: #38bdf8; animation: spin 0.85s linear infinite; }
-@keyframes spin { to { transform: rotate(360deg); } }
-.splash-bar { width: 230px; height: 7px; border-radius: 999px; background: rgba(255,255,255,0.16); overflow: hidden; }
-.splash-fill { height: 100%; width: 15%; border-radius: 999px; background: linear-gradient(90deg, #38bdf8, #60a5fa); transition: width 0.35s ease; }
-
-.top-bar { position: sticky; top: 0; z-index: 40; padding: 12px 14px; display: flex; align-items: center; gap: 10px; background: rgba(9, 15, 29, 0.82); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
-.brand-glass { position: relative; overflow: hidden; padding: 9px 14px; border-radius: 18px; font-size: 14.5px; font-weight: 900; color: #7dd3fc; background: rgba(8, 18, 40, 0.88); border: 1px solid rgba(255,255,255,0.34); }
-.brand-glass::before { content: ""; position: absolute; inset: -60%; background: conic-gradient(from 0deg, transparent, rgba(125,211,252,0.55), transparent, rgba(96,165,250,0.45), transparent); animation: liquidSpin 5.5s linear infinite; }
-.brand-glass::after { content: ""; position: absolute; inset: 1.5px; border-radius: 16.5px; background: rgba(8, 18, 40, 0.86); }
 .brand-glass span { position: relative; z-index: 1; }
 @keyframes liquidSpin { to { transform: rotate(360deg); } }
 
-.search-box { flex: 1; border-radius: 999px; padding: 9px 14px; display: flex; align-items: center; gap: 8px; }
-.search-box input { width: 100%; border: none; background: transparent; color: var(--text); font-size: 15px; outline: none; }
+.search-box {
+  flex: 1;
+  min-width: 0;
+  border-radius: 999px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.search-box span { position: relative; z-index: 1; }
+.search-box input {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 15px;
+  outline: none;
+}
+.search-btn {
+  padding: 11px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.38);
+  background: linear-gradient(135deg, #38bdf8, #2563eb);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 8px 20px rgba(37,99,235,0.38);
+}
+.search-btn:active { transform: scale(0.96); }
 
-.cats { display: flex; gap: 10px; padding: 14px; }
-.cat-btn { padding: 11px 20px; border-radius: 999px; color: #fff; font-weight: 700; background: linear-gradient(135deg, #38bdf8, #2563eb); border: none; }
-.meta-row { display: flex; justify-content: space-between; align-items: center; padding: 4px 14px 12px; font-size: 13.5px; color: var(--muted); }
-.g-btn { color: #fff; border-radius: 16px; padding: 9px 14px; font-weight: 700; cursor: pointer; }
+.cats { display: flex; gap: 10px; padding: 14px 14px 8px; }
+.cat-btn {
+  padding: 13px 24px;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #38bdf8, #2563eb);
+  border: 1px solid rgba(255,255,255,0.35);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 10px 24px rgba(37, 99, 235, 0.38);
+}
+.meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 14px 14px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.meta-right { display: flex; align-items: center; gap: 10px; }
+.g-btn {
+  color: #fff;
+  border-radius: 18px;
+  padding: 11px 18px;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.g-btn span { position: relative; z-index: 1; }
 
-.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; padding: 0 14px 18px; }
-.card { position: relative; border-radius: 24px; overflow: hidden; cursor: pointer; transition: transform 0.2s ease; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  padding: 0 14px 18px;
+}
+.card {
+  position: relative;
+  border-radius: 26px;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
 .card:active { transform: scale(0.975); }
 .card.featured { grid-column: 1 / -1; }
-.fav { position: absolute; top: 12px; right: 12px; z-index: 3; width: 42px; height: 42px; border-radius: 999px; color: #e2e8f0; cursor: pointer; }
+.fav {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 4;
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  color: #e2e8f0;
+  font-size: 19px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.fav span { position: relative; z-index: 1; }
 .fav.active { color: #fb7185; }
-.logo-area { width: 100%; aspect-ratio: 16 / 10; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(15, 23, 42, 0.55); }
-.emblem-name { text-align: center; font-size: 19px; font-weight: 800; padding: 10px 14px; border-radius: 16px; background: rgba(255,255,255,0.08); }
-.card-foot { padding: 12px 14px; background: rgba(9, 13, 24, 0.82); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.card-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.badge { font-size: 11px; padding: 4px 9px; border-radius: 999px; background: rgba(255,255,255,0.14); }
+.logo-area {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(15, 23, 42, 0.45);
+}
+.emblem-name {
+  text-align: center;
+  font-size: 20px;
+  font-weight: 800;
+  padding: 12px 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+.card-foot {
+  position: relative;
+  z-index: 1;
+  padding: 13px 15px;
+  background: rgba(8, 13, 25, 0.84);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.card-name { font-size: 14.5px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.badge { font-size: 11.5px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,0.16); }
 
 .settings-view { display: none; padding: 14px; gap: 14px; flex-direction: column; }
 .settings-view.open { display: flex; }
-.panel { border-radius: 24px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip { padding: 10px 14px; border-radius: 14px; border: 1px solid var(--border); background: rgba(255,255,255,0.08); color: #fff; font-weight: 700; cursor: pointer; }
-.chip.active { background: linear-gradient(135deg, #38bdf8, #2563eb); }
-.field { width: 100%; padding: 12px 14px; border-radius: 16px; border: 1px solid var(--border); background: rgba(6,12,26,0.65); color: #fff; outline: none; }
-.action-btn { padding: 14px 18px; border-radius: 18px; border: none; background: linear-gradient(135deg, #38bdf8, #2563eb); color: #fff; font-weight: 800; cursor: pointer; }
-.secondary-btn { flex: 1; padding: 12px 14px; border-radius: 16px; border: 1px solid var(--border); background: rgba(255,255,255,0.12); color: #fff; cursor: pointer; }
+.panel { border-radius: 26px; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+.panel > * { position: relative; z-index: 1; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip {
+  padding: 13px 18px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.10);
+  color: #fff;
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.chip.active {
+  background: linear-gradient(135deg, #38bdf8, #2563eb);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 8px 20px rgba(37, 99, 235, 0.35);
+}
+.field {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: rgba(6,12,26,0.72);
+  color: #fff;
+  font-size: 15px;
+  outline: none;
+}
+.action-btn {
+  padding: 16px 20px;
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.32);
+  background: linear-gradient(135deg, #38bdf8, #2563eb);
+  color: #fff;
+  font-size: 15.5px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 10px 24px rgba(37, 99, 235, 0.35);
+}
+.secondary-btn {
+  flex: 1;
+  padding: 15px 16px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.14);
+  color: #fff;
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
 .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
-.soon-badge { padding: 5px 12px; border-radius: 999px; background: rgba(250,204,21,0.18); color: #fde047; font-size: 12px; font-weight: 800; width: fit-content; }
+.soon-badge {
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(250,204,21,0.20);
+  border: 1px solid rgba(253,224,71,0.35);
+  color: #fde047;
+  font-size: 12.5px;
+  font-weight: 800;
+  width: fit-content;
+}
 
-.dock { position: fixed; left: 16px; right: 16px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 50; display: flex; padding: 8px; border-radius: 34px; }
-.dock-indicator { position: absolute; top: 8px; bottom: 8px; left: 8px; width: calc((100% - 16px) / 3); border-radius: 26px; background: linear-gradient(135deg, rgba(56,189,248,0.42), rgba(37,99,235,0.52)); transition: transform 0.3s ease; pointer-events: none; }
-.dock button { position: relative; z-index: 1; flex: 1; background: transparent; border: none; color: var(--muted); font-weight: 700; padding: 10px 8px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.hidden-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 280px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+.hidden-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: rgba(6, 12, 26, 0.65);
+  border: 1px solid var(--border);
+}
+.hidden-item-title {
+  font-size: 14px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.toggle-hide-btn {
+  padding: 9px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.32);
+  background: rgba(239, 68, 68, 0.25);
+  color: #fecaca;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.toggle-hide-btn.unhide {
+  background: rgba(34, 197, 94, 0.25);
+  color: #bbf7d0;
+}
+
+.dock {
+  position: fixed;
+  left: 14px;
+  right: 14px;
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  z-index: 50;
+  display: flex;
+  padding: 8px;
+  border-radius: 36px;
+  touch-action: none;
+  user-select: none;
+}
+.dock-indicator {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 8px;
+  width: calc((100% - 16px) / 3);
+  border-radius: 28px;
+  background: linear-gradient(145deg, rgba(125,211,252,0.58), rgba(37,99,235,0.68));
+  border: 1.2px solid rgba(255,255,255,0.52);
+  box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.75), 0 10px 26px rgba(37, 99, 235, 0.48);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 1;
+}
+.dock.dragging .dock-indicator {
+  transition: none;
+  transform: var(--drag-transform, translateX(0%)) scale(1.03);
+}
+.dock button {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 800;
+  padding: 12px 8px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
 .dock button.active { color: #fff; }
 
 #player-modal { position: fixed; inset: 0; z-index: 9999; background: #000; display: none; }
 #player-modal.open { display: block; }
 #modal-video { width: 100%; height: 100%; object-fit: contain; }
-.modal-top { position: absolute; top: 0; left: 0; right: 0; padding: 12px 14px; display: flex; align-items: center; gap: 10px; background: linear-gradient(180deg, rgba(0,0,0,0.7), transparent); }
-.icon-btn { color: #fff; border-radius: 16px; padding: 10px 14px; cursor: pointer; }
+.modal-top {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(180deg, rgba(0,0,0,0.75), transparent);
+}
+.icon-btn {
+  color: #fff;
+  border-radius: 18px;
+  padding: 12px 18px;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.icon-btn span { position: relative; z-index: 1; }
 
-.toast { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); background: rgba(12,19,36,0.95); border: 1px solid var(--border); color: #fff; padding: 10px 16px; border-radius: 999px; opacity: 0; pointer-events: none; z-index: 999999; transition: opacity 0.25s ease; }
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 112px;
+  transform: translateX(-50%);
+  background: rgba(12,19,36,0.95);
+  border: 1px solid var(--border);
+  color: #fff;
+  padding: 11px 18px;
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 999999;
+  transition: opacity 0.25s ease;
+}
 .toast.show { opacity: 1; }
 .empty { grid-column: 1 / -1; text-align: center; padding: 36px 14px; color: var(--muted); }
 </style>
 </head>
 <body>
-
-<div id="splash">
-  <div class="tv-frame"><div class="tv-screen"><div class="tv-brand">SHAKON TV</div><div class="tv-sub">LIVE STREAM</div></div></div>
-  <div class="tv-stand"></div>
-  <div class="loading-row"><div class="spinner"></div><span id="splash-status">Yuklanmoqda...</span></div>
-  <div class="splash-bar"><div class="splash-fill" id="splash-fill"></div></div>
-</div>
 
 <div class="top-bar">
   <div class="brand-glass"><span>Shakon TV</span></div>
@@ -194,33 +425,48 @@ body {
     <span>🔍</span>
     <input id="search" type="text" placeholder="Kanal qidirish">
   </div>
+  <button class="search-btn" id="search-btn" onclick="runSearch()">Qidirish</button>
 </div>
 
 <div id="tv-section">
   <div class="cats" id="cats"></div>
   <div class="meta-row">
     <span id="status-text">0</span>
-    <div><span id="shown-text">0</span> <button class="g-btn liquid-glass" onclick="loadChannels(true)">↻</button></div>
+    <div class="meta-right">
+      <span id="shown-text">0</span>
+      <button class="g-btn liquid-glass" onclick="loadChannels(true)"><span>↻</span></button>
+    </div>
   </div>
   <div class="grid" id="grid"><div class="empty">Yuklanmoqda...</div></div>
 </div>
 
 <section class="settings-view" id="settings-view">
   <div class="panel liquid-glass">
-    <div id="lbl-lang" style="font-weight:800;">Tilni tanlash</div>
+    <div id="lbl-hide-channels" style="font-weight:800;font-size:16px;">Kanallarni ko‘rsatmaslik</div>
+    <input class="field" id="hide-search" type="text" placeholder="Yashirish uchun kanal qidirish">
+    <div class="hidden-list" id="hidden-list"></div>
+    <div class="btn-row">
+      <button class="secondary-btn" onclick="clearHiddenChannels()">Yashirilganlarni tiklash</button>
+    </div>
+  </div>
+
+  <div class="panel liquid-glass">
+    <div id="lbl-lang" style="font-weight:800;font-size:16px;">Tilni tanlash</div>
     <div class="chips" id="lang-chips"></div>
   </div>
+
   <div class="panel liquid-glass">
-    <div id="lbl-support" style="font-weight:800;">Donat</div>
+    <div id="lbl-support" style="font-weight:800;font-size:16px;">Donat</div>
     <div class="soon-badge" id="lbl-idonate-soon">iDonate — Tez orada</div>
-    <div id="lbl-donate-desc" style="font-size:13.5px;color:var(--muted);">@Qaraken_TV_bot</div>
+    <div id="lbl-donate-desc" style="font-size:14px;color:var(--muted);">@Qaraken_TV_bot</div>
     <input class="field" id="don-name" type="text" placeholder="Ism (Anonim)">
     <input class="field" id="don-amount" type="number" placeholder="Summa">
     <input class="field" id="don-msg" type="text" placeholder="Xabar">
     <button class="action-btn" id="btn-donate-send" onclick="sendDonateToBot()">Yuborish</button>
   </div>
+
   <div class="panel liquid-glass">
-    <div id="lbl-cache" style="font-weight:800;">Kesh</div>
+    <div id="lbl-cache" style="font-weight:800;font-size:16px;">Kesh</div>
     <div class="btn-row">
       <button class="secondary-btn" id="btn-clear-cache" onclick="clearCacheAndReload()">Keshni tozalash</button>
       <button class="secondary-btn" id="btn-report-err" onclick="copyBrokenReport()">Xato</button>
@@ -228,7 +474,7 @@ body {
   </div>
 </section>
 
-<nav class="dock liquid-glass">
+<nav class="dock liquid-glass" id="dock">
   <div class="dock-indicator" id="dock-indicator"></div>
   <button id="d-tv" class="active" onclick="setMode('all')"><span>📺</span><span id="nav-tv">TV</span></button>
   <button id="d-fav" onclick="setMode('fav')"><span>❤️</span><span id="nav-fav">Sevimli</span></button>
@@ -238,8 +484,8 @@ body {
 <div id="player-modal">
   <video id="modal-video" autoplay playsinline controls></video>
   <div class="modal-top">
-    <button class="icon-btn liquid-glass" onclick="closeModal()">✕</button>
-    <div id="m-title" style="font-weight:800;">Kanal</div>
+    <button class="icon-btn liquid-glass" onclick="closeModal()"><span>✕</span></button>
+    <div id="m-title" style="font-weight:800;font-size:16px;">Kanal</div>
   </div>
 </div>
 
@@ -248,30 +494,50 @@ body {
 <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
 <script>
 const PLAYLIST_URL = "https://raw.githubusercontent.com/Dimonovich/TV/Dimonovich/FREE/TV?m3u8";
-const BATCH_SIZE = 12;
-const MIN_SPLASH_MS = 5500;
+const BATCH_SIZE = 24;
+
 const LANGS = [
-  { id: "uz", label: "O‘zbekcha" }, { id: "kaa", label: "Qaraqalpaqsha" },
-  { id: "ru", label: "Русский" }, { id: "en", label: "English" },
-  { id: "kk", label: "Қазақша" }, { id: "ky", label: "Кыргызча" },
-  { id: "tg", label: "Тоҷикӣ" }, { id: "tk", label: "Türkmençe" }
+  { id: "uz", label: "O‘zbekcha" },
+  { id: "uz_cyr", label: "Ўзбекча" },
+  { id: "kaa", label: "Qaraqalpaqsha" },
+  { id: "kaa_cyr", label: "Қарақалпақша" },
+  { id: "ru", label: "Русский" },
+  { id: "en", label: "English" },
+  { id: "kk", label: "Қазақша" },
+  { id: "ky", label: "Кыргызча" },
+  { id: "tg", label: "Тоҷикӣ" },
+  { id: "tk", label: "Türkmençe" }
 ];
+
 const I18N = {
-  uz: { rec: "Tavsiya etiladi", tv: "TV", fav: "Sevimli", set: "Sozlamalar", lang: "Tilni tanlash", don: "Donat", soon: "iDonate — Tez orada", send: "Yuborish", cache: "Kesh", clear: "Keshni tozalash", err: "Xato", search: "Kanal qidirish", loading: "Yuklanmoqda..." },
-  kaa: { rec: "Usınıs etiledi", tv: "TV", fav: "Súyikli", set: "Sazlawlar", lang: "Tildi tańlaw", don: "Donat", soon: "iDonate — Jaqın arada", send: "Jiberiw", cache: "Kesh", clear: "Keshti tazalaw", err: "Qáte", search: "Kanal izlew", loading: "Júklenbekte..." },
-  ru: { rec: "Рекомендуемые", tv: "ТВ", fav: "Избранное", set: "Настройки", lang: "Выбор языка", don: "Донат", soon: "iDonate — Скоро", send: "Отправить", cache: "Кэш", clear: "Очистить кэш", err: "Ошибка", search: "Поиск канала", loading: "Загрузка..." },
-  en: { rec: "Recommended", tv: "TV", fav: "Favorites", set: "Settings", lang: "Select language", don: "Donate", soon: "iDonate — Coming soon", send: "Send", cache: "Cache", clear: "Clear cache", err: "Error", search: "Search channel", loading: "Loading..." },
-  kk: { rec: "Ұсынылады", tv: "ТВ", fav: "Таңдаулы", set: "Баптаулар", lang: "Тілді таңдау", don: "Донат", soon: "iDonate — Жақында", send: "Жіберу", cache: "Кэш", clear: "Кэшті тазалау", err: "Қате", search: "Арна іздеу", loading: "Жүктелуде..." },
-  ky: { rec: "Сунушталат", tv: "ТВ", fav: "Тандалмалар", set: "Жөндөөлөр", lang: "Тилди тандоо", don: "Донат", soon: "iDonate — Жакында", send: "Жөнөтүү", cache: "Кэш", clear: "Кэшти тазалоо", err: "Ката", search: "Канал издөө", loading: "Жүктөлүүдө..." },
-  tg: { rec: "Тавсияшаванда", tv: "ТВ", fav: "Дӯстдошта", set: "Танзимот", lang: "Интихоби забон", don: "Донат", soon: "iDonate — Ба зудӣ", send: "Фиристодан", cache: "Кэш", clear: "Тоза кардани кэш", err: "Хато", search: "Ҷустуҷӯи шабака", loading: "Боргирӣ..." },
-  tk: { rec: "Maslahat berilýär", tv: "TV", fav: "Halanýanlar", set: "Sazlamalar", lang: "Dil saýlamak", don: "Donat", soon: "iDonate — Tizden", send: "Ugratmak", cache: "Keş", clear: "Keşi arassalamak", err: "Ýalňyşlyk", search: "Kanal gözlemek", loading: "Ýüklenýär..." }
+  uz: { rec: "Tavsiya etiladi", tv: "TV", fav: "Sevimli", set: "Sozlamalar", lang: "Tilni tanlash", don: "Donat", soon: "iDonate — Tez orada", send: "Yuborish", cache: "Kesh", clear: "Keshni tozalash", err: "Xato", search: "Kanal qidirish", hideTitle: "Kanallarni ko‘rsatmaslik", hideSearch: "Yashirish uchun kanal qidirish" },
+  uz_cyr: { rec: "Тавсия этилади", tv: "ТВ", fav: "Севимли", set: "Созламалар", lang: "Тилни танлаш", don: "Донат", soon: "iDonate — Тез орада", send: "Юбориш", cache: "Кэш", clear: "Кэшни тозалаш", err: "Хато", search: "Канал қидириш", hideTitle: "Каналларни кўрсатмаслик", hideSearch: "Яшириш учун канал қидириш" },
+  kaa: { rec: "Usınıs etiledi", tv: "TV", fav: "Súyikli", set: "Sazlawlar", lang: "Tildi tańlaw", don: "Donat", soon: "iDonate — Jaqın arada", send: "Jiberiw", cache: "Kesh", clear: "Keshti tazalaw", err: "Qáte", search: "Kanal izlew", hideTitle: "Kanallardı kórsetbew", hideSearch: "Jasırıw ushın kanal izlew" },
+  kaa_cyr: { rec: "Усыныс етиледи", tv: "ТВ", fav: "Сүйикли", set: "Сазлаўлар", lang: "Тилди таңлаў", don: "Донат", soon: "iDonate — Жақын арада", send: "Жибериў", cache: "Кеш", clear: "Кешти тазалаў", err: "Қәте", search: "Канал излеў", hideTitle: "Каналларды көрсетпеў", hideSearch: "Жасырыў ушын канал излеў" },
+  ru: { rec: "Рекомендуемые", tv: "ТВ", fav: "Избранное", set: "Настройки", lang: "Выбор языка", don: "Донат", soon: "iDonate — Скоро", send: "Отправить", cache: "Кэш", clear: "Очистить кэш", err: "Ошибка", search: "Поиск канала", hideTitle: "Скрывать каналы", hideSearch: "Поиск канала для скрытия" },
+  en: { rec: "Recommended", tv: "TV", fav: "Favorites", set: "Settings", lang: "Select language", don: "Donate", soon: "iDonate — Coming soon", send: "Send", cache: "Cache", clear: "Clear cache", err: "Error", search: "Search channel", hideTitle: "Hide channels", hideSearch: "Search channel to hide" },
+  kk: { rec: "Ұсынылады", tv: "ТВ", fav: "Таңдаулы", set: "Баптаулар", lang: "Тілді таңдау", don: "Донат", soon: "iDonate — Жақында", send: "Жіберу", cache: "Кэш", clear: "Кэшті тазалау", err: "Қате", search: "Арна іздеу", hideTitle: "Арналарды жасыру", hideSearch: "Жасыру үшін арна іздеу" },
+  ky: { rec: "Сунушталат", tv: "ТВ", fav: "Тандалмалар", set: "Жөндөөлөр", lang: "Тилди тандоо", don: "Донат", soon: "iDonate — Жакында", send: "Жөнөтүү", cache: "Кэш", clear: "Кэшти тазалоо", err: "Ката", search: "Канал издөө", hideTitle: "Каналдарды жашыруу", hideSearch: "Жашыруу үчүн канал издөө" },
+  tg: { rec: "Тавсияшаванда", tv: "ТВ", fav: "Дӯстдошта", set: "Танзимот", lang: "Интихоби забон", don: "Донат", soon: "iDonate — Ба зудӣ", send: "Фиристодан", cache: "Кэш", clear: "Тоза кардани кэш", err: "Хато", search: "Ҷустуҷӯи шабака", hideTitle: "Пинҳон кардани шабакаҳо", hideSearch: "Ҷустуҷӯ барои пинҳон кардан" },
+  tk: { rec: "Maslahat berilýär", tv: "TV", fav: "Halanýanlar", set: "Sazlamalar", lang: "Dil saýlamak", don: "Donat", soon: "iDonate — Tizden", send: "Ugratmak", cache: "Keş", clear: "Keşi arassalamak", err: "Ýalňyşlyk", search: "Kanal gözlemek", hideTitle: "Kanallary gizlemek", hideSearch: "Gizlemek üçin kanal gözlemek" }
 };
+
+const BLOCKED_PATTERNS = [
+  /xxx/i, /porn/i, /sex/i, /erotic/i, /adult/i, /18\+/i, /nsfw/i, /hentai/i, /cam/i, /onlyfans/i,
+  /uyatsiz/i, /порно/i, /секс/i, /эротик/i, /клубнич/i,
+  /объявлен/i, /обновлен/i, /реклам/i, /promo/i, /ads/i, /advert/i, /banner/i,
+  /info/i, /инфо/i, /android/i, /андроид/i, /посмотри/i, /внимание/i, /важно/i
+];
+
+function isAutoBlocked(name, url) {
+  const s = `${name || ""} ${url || ""}`.toLowerCase();
+  return BLOCKED_PATTERNS.some(re => re.test(s));
+}
 
 let channels = [], mode = "all", visible = BATCH_SIZE, currentCh = null, hls = null;
 let lang = localStorage.getItem("shakon_lang") || "uz";
 let favs = JSON.parse(localStorage.getItem("shakon_favs") || "[]");
-const splashStart = Date.now();
-let splashDone = false;
+let hiddenUrls = JSON.parse(localStorage.getItem("shakon_hidden") || "[]");
 
 function t() { return I18N[lang] || I18N.uz; }
 function toast(m) {
@@ -279,23 +545,12 @@ function toast(m) {
   el.textContent = m; el.classList.add("show");
   setTimeout(() => el.classList.remove("show"), 1800);
 }
-function hideSplash() {
-  if (splashDone) return;
-  splashDone = true;
-  const sp = document.getElementById("splash");
-  sp.classList.add("exit-up");
-  setTimeout(() => { sp.style.display = "none"; }, 700);
-}
-function scheduleSplash() {
-  const wait = Math.max(0, MIN_SPLASH_MS - (Date.now() - splashStart));
-  document.getElementById("splash-fill").style.width = "100%";
-  setTimeout(hideSplash, wait);
-}
 
 function renderLang() {
   const d = t();
-  document.getElementById("splash-status").textContent = d.loading;
   document.getElementById("search").placeholder = d.search;
+  document.getElementById("hide-search").placeholder = d.hideSearch;
+  document.getElementById("lbl-hide-channels").textContent = d.hideTitle;
   document.getElementById("nav-tv").textContent = d.tv;
   document.getElementById("nav-fav").textContent = d.fav;
   document.getElementById("nav-set").textContent = d.set;
@@ -314,7 +569,13 @@ function renderLang() {
     const b = document.createElement("button");
     b.className = "chip" + (item.id === lang ? " active" : "");
     b.textContent = item.label;
-    b.onclick = () => { lang = item.id; localStorage.setItem("shakon_lang", lang); renderLang(); renderGrid(); };
+    b.onclick = () => {
+      lang = item.id;
+      localStorage.setItem("shakon_lang", lang);
+      renderLang();
+      renderGrid();
+      renderHiddenManager();
+    };
     box.appendChild(b);
   });
 }
@@ -324,9 +585,14 @@ function parseM3U(text) {
   let name = "", list = [];
   for (let line of lines) {
     line = line.trim();
-    if (line.startsWith("#EXTINF")) name = (line.split(",")[1] || "Kanal").trim();
-    else if (line.startsWith("http") && (line.includes(".m3u8") || line.includes(".mp4"))) {
-      if (name) list.push({ name, url: line });
+    if (!line) continue;
+    if (line.startsWith("#EXTINF")) {
+      const idx = line.lastIndexOf(",");
+      name = (idx >= 0 ? line.slice(idx + 1) : "Kanal").trim();
+    } else if (/^https?:\/\//i.test(line)) {
+      if (name && !isAutoBlocked(name, line)) {
+        list.push({ name, url: line });
+      }
       name = "";
     }
   }
@@ -335,44 +601,100 @@ function parseM3U(text) {
 
 async function loadChannels(force = false) {
   try {
-    const cached = JSON.parse(localStorage.getItem("shakon_cache_v9") || "[]");
-    if (cached.length && !channels.length) { channels = cached; renderGrid(); }
+    const cached = JSON.parse(localStorage.getItem("shakon_cache_v12") || "[]");
+    const cleanCached = cached.filter(c => !isAutoBlocked(c.name, c.url));
+    if (cleanCached.length && !channels.length) {
+      channels = cleanCached;
+      renderGrid();
+      renderHiddenManager();
+    }
   } catch (_) {}
 
   const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 5000);
+  const timer = setTimeout(() => ctrl.abort(), 8000);
   try {
     const res = await fetch(PLAYLIST_URL + (force ? "&t=" + Date.now() : ""), { signal: ctrl.signal });
     clearTimeout(timer);
     const parsed = parseM3U(await res.text());
     if (parsed.length) {
       channels = parsed;
-      localStorage.setItem("shakon_cache_v9", JSON.stringify(parsed.slice(0, 1000)));
+      localStorage.setItem("shakon_cache_v12", JSON.stringify(parsed.slice(0, 3000)));
       renderGrid();
+      renderHiddenManager();
     }
   } catch (_) {
     clearTimeout(timer);
     if (!channels.length) document.getElementById("grid").innerHTML = '<div class="empty">↻</div>';
-  } finally {
-    scheduleSplash();
   }
+}
+
+function isHidden(url) { return hiddenUrls.includes(url); }
+
+function toggleHideChannel(url) {
+  hiddenUrls = isHidden(url) ? hiddenUrls.filter(u => u !== url) : [...hiddenUrls, url];
+  localStorage.setItem("shakon_hidden", JSON.stringify(hiddenUrls));
+  renderGrid();
+  renderHiddenManager();
+  toast(isHidden(url) ? "Yashirildi" : "Yoqildi");
+}
+
+function clearHiddenChannels() {
+  hiddenUrls = [];
+  localStorage.setItem("shakon_hidden", "[]");
+  renderGrid();
+  renderHiddenManager();
+  toast("Tiklandi");
+}
+
+function renderHiddenManager() {
+  const box = document.getElementById("hidden-list");
+  if (!box) return;
+  const q = document.getElementById("hide-search").value.trim().toLowerCase();
+  const pool = channels.filter(c => !q || c.name.toLowerCase().includes(q)).slice(0, 80);
+  box.innerHTML = "";
+  if (!pool.length) {
+    box.innerHTML = '<div class="empty">Kanal topilmadi</div>';
+    return;
+  }
+  pool.forEach(ch => {
+    const hidden = isHidden(ch.url);
+    const row = document.createElement("div");
+    row.className = "hidden-item";
+    row.innerHTML = `<span class="hidden-item-title">${ch.name}</span>`;
+    const btn = document.createElement("button");
+    btn.className = "toggle-hide-btn" + (hidden ? " unhide" : "");
+    btn.textContent = hidden ? "Ko‘rsatish" : "O‘chirish";
+    btn.onclick = () => toggleHideChannel(ch.url);
+    row.appendChild(btn);
+    box.appendChild(row);
+  });
 }
 
 function renderGrid() {
   const q = document.getElementById("search").value.trim().toLowerCase();
-  const list = channels.filter(c => (!q || c.name.toLowerCase().includes(q)) && (mode !== "fav" || favs.includes(c.url)));
+  const list = channels.filter(c =>
+    !isAutoBlocked(c.name, c.url) &&
+    !isHidden(c.url) &&
+    (!q || c.name.toLowerCase().includes(q)) &&
+    (mode !== "fav" || favs.includes(c.url))
+  );
   document.getElementById("status-text").textContent = list.length;
   document.getElementById("shown-text").textContent = Math.min(visible, list.length);
   const grid = document.getElementById("grid");
   grid.innerHTML = "";
-  list.slice(0, visible).forEach((ch, i) => {
+  const slice = list.slice(0, visible);
+  if (!slice.length) {
+    grid.innerHTML = '<div class="empty">Kanal topilmadi</div>';
+    return;
+  }
+  slice.forEach((ch, i) => {
     const card = document.createElement("div");
     card.className = "card liquid-glass" + (i % 5 === 0 ? " featured" : "");
     card.onclick = () => openChannel(ch);
     card.innerHTML = `<div class="logo-area"><div class="emblem-name">${ch.name}</div></div><div class="card-foot"><span class="card-name">${ch.name}</span><span class="badge">LIVE</span></div>`;
     const fav = document.createElement("button");
     fav.className = "fav liquid-glass" + (favs.includes(ch.url) ? " active" : "");
-    fav.textContent = "♥";
+    fav.innerHTML = "<span>♥</span>";
     fav.onclick = e => {
       e.stopPropagation();
       favs = favs.includes(ch.url) ? favs.filter(u => u !== ch.url) : [...favs, ch.url];
@@ -382,6 +704,22 @@ function renderGrid() {
     card.appendChild(fav);
     grid.appendChild(card);
   });
+  if (list.length > visible) {
+    const more = document.createElement("button");
+    more.className = "action-btn";
+    more.style.gridColumn = "1 / -1";
+    more.textContent = `+${Math.min(BATCH_SIZE, list.length - visible)}`;
+    more.onclick = () => { visible += BATCH_SIZE; renderGrid(); };
+    grid.appendChild(more);
+  }
+}
+
+function runSearch() {
+  visible = BATCH_SIZE;
+  if (mode === "settings") setMode("all");
+  else renderGrid();
+  const q = document.getElementById("search").value.trim();
+  if (q) toast(q);
 }
 
 function openChannel(ch) {
@@ -390,7 +728,7 @@ function openChannel(ch) {
   document.getElementById("player-modal").classList.add("open");
   const v = document.getElementById("modal-video");
   if (hls) { hls.destroy(); hls = null; }
-  if (window.Hls && Hls.isSupported()) {
+  if (window.Hls && Hls.isSupported() && ch.url.includes(".m3u8")) {
     hls = new Hls(); hls.loadSource(ch.url); hls.attachMedia(v);
     hls.on(Hls.Events.MANIFEST_PARSED, () => v.play().catch(() => {}));
   } else { v.src = ch.url; v.play().catch(() => {}); }
@@ -404,14 +742,54 @@ function closeModal() {
 function setMode(m) {
   mode = m;
   const idx = m === "all" ? 0 : (m === "fav" ? 1 : 2);
-  document.getElementById("dock-indicator").style.transform = `translateX(${idx * 100}%)`;
+  const ind = document.getElementById("dock-indicator");
+  ind.style.setProperty("--drag-transform", `translateX(${idx * 100}%)`);
+  ind.style.transform = `translateX(${idx * 100}%)`;
   document.querySelectorAll(".dock button").forEach(b => b.classList.remove("active"));
   document.getElementById(m === "all" ? "d-tv" : (m === "fav" ? "d-fav" : "d-set")).classList.add("active");
   const isSet = m === "settings";
   document.getElementById("tv-section").style.display = isSet ? "none" : "block";
   document.getElementById("settings-view").classList.toggle("open", isSet);
-  if (!isSet) renderGrid();
+  if (isSet) renderHiddenManager();
+  else renderGrid();
 }
+
+(function initDockDrag() {
+  const dock = document.getElementById("dock");
+  const ind = document.getElementById("dock-indicator");
+  const modes = ["all", "fav", "settings"];
+  let dragging = false, moved = false, startX = 0, basePct = 0, currentPct = 0;
+
+  function activeIdx() { return mode === "all" ? 0 : (mode === "fav" ? 1 : 2); }
+
+  dock.addEventListener("pointerdown", e => {
+    dragging = true;
+    moved = false;
+    dock.classList.add("dragging");
+    startX = e.clientX;
+    basePct = activeIdx() * 100;
+    currentPct = basePct;
+  });
+  window.addEventListener("pointermove", e => {
+    if (!dragging) return;
+    const dx = e.clientX - startX;
+    if (Math.abs(dx) > 6) moved = true;
+    const width = dock.clientWidth / 3;
+    const deltaPct = (dx / width) * 100;
+    currentPct = Math.max(0, Math.min(200, basePct + deltaPct));
+    ind.style.setProperty("--drag-transform", `translateX(${currentPct}%)`);
+    ind.style.transform = `translateX(${currentPct}%) scale(1.03)`;
+  });
+  window.addEventListener("pointerup", () => {
+    if (!dragging) return;
+    dragging = false;
+    dock.classList.remove("dragging");
+    ind.style.transform = "";
+    if (!moved) return;
+    const targetIdx = Math.round(currentPct / 100);
+    setMode(modes[Math.max(0, Math.min(2, targetIdx))]);
+  });
+})();
 
 function sendDonateToBot() {
   const name = document.getElementById("don-name").value.trim() || "Anonim";
@@ -424,7 +802,7 @@ function sendDonateToBot() {
 }
 
 function clearCacheAndReload() {
-  localStorage.removeItem("shakon_cache_v9");
+  localStorage.removeItem("shakon_cache_v12");
   toast("Kesh tozalandi");
   loadChannels(true);
 }
@@ -434,11 +812,9 @@ function copyBrokenReport() {
   navigator.clipboard?.writeText(`${currentCh.name}\n${currentCh.url}`).then(() => toast("Nusxalandi")).catch(() => {});
 }
 
-window.addEventListener("DOMContentLoaded", () => {
-  setTimeout(() => { document.getElementById("splash-fill").style.width = "65%"; }, 800);
-  setTimeout(hideSplash, 7500);
-});
+document.getElementById("search").addEventListener("keydown", e => { if (e.key === "Enter") runSearch(); });
 document.getElementById("search").oninput = () => { visible = BATCH_SIZE; renderGrid(); };
+document.getElementById("hide-search").oninput = () => renderHiddenManager();
 renderLang();
 loadChannels(false);
 </script>
