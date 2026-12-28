@@ -2,19 +2,21 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#071a3a">
 <title>Shakon TV</title>
 
 <style>
 :root {
   --bg: #050a14;
-  --glass: rgba(255, 255, 255, 0.10);
-  --glass-dark: rgba(12, 18, 32, 0.90);
-  --border: rgba(255, 255, 255, 0.16);
+  --glass: rgba(255, 255, 255, 0.12);
+  --glass-strong: rgba(255, 255, 255, 0.18);
+  --glass-dark: rgba(14, 22, 40, 0.86);
+  --border: rgba(255, 255, 255, 0.24);
+  --highlight: rgba(255, 255, 255, 0.34);
   --accent: #2589f5;
   --text: #f8fafc;
-  --muted: rgba(248, 250, 252, 0.65);
+  --muted: rgba(248, 250, 252, 0.72);
 }
 
 * {
@@ -24,14 +26,26 @@
 
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
   background:
-    radial-gradient(circle at 20% 8%, rgba(37, 137, 245, 0.25), transparent 45%),
-    radial-gradient(circle at 85% 22%, rgba(99, 102, 241, 0.18), transparent 48%),
+    radial-gradient(circle at 18% 6%, rgba(56, 189, 248, 0.28), transparent 45%),
+    radial-gradient(circle at 86% 20%, rgba(59, 130, 246, 0.24), transparent 50%),
+    radial-gradient(circle at 50% 85%, rgba(14, 165, 233, 0.14), transparent 55%),
     var(--bg);
   color: var(--text);
   min-height: 100vh;
-  padding-bottom: 92px;
+  padding-bottom: 108px;
+}
+
+/* Liquid Glass yordamchi sinf */
+.liquid-glass {
+  background: linear-gradient(145deg, var(--glass-strong), var(--glass));
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid var(--border);
+  box-shadow:
+    inset 0 1px 0 var(--highlight),
+    0 10px 28px rgba(0, 0, 0, 0.38);
 }
 
 /* Kirish (Splash) ekrani */
@@ -55,7 +69,7 @@ body {
 }
 
 .splash-logo {
-  font-size: 30px;
+  font-size: 32px;
   font-weight: 800;
   display: flex;
   align-items: center;
@@ -63,8 +77,8 @@ body {
 }
 
 .spinner {
-  width: 46px;
-  height: 46px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
   border: 3.5px solid rgba(255, 255, 255, 0.2);
   border-top-color: #ffffff;
@@ -76,13 +90,13 @@ body {
 }
 
 .splash-status {
-  font-size: 13px;
-  color: rgba(255, 255, 255, 0.85);
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.88);
 }
 
 .splash-bar {
-  width: 210px;
-  height: 5px;
+  width: 220px;
+  height: 6px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.16);
   overflow: hidden;
@@ -98,12 +112,11 @@ body {
 
 .skip-btn {
   margin-top: 6px;
-  background: rgba(255,255,255,0.14);
-  border: 1px solid rgba(255,255,255,0.25);
-  color: #fff;
-  padding: 7px 14px;
+  padding: 10px 20px;
   border-radius: 999px;
-  font-size: 12px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
   cursor: pointer;
 }
 
@@ -112,28 +125,26 @@ body {
   position: sticky;
   top: 0;
   z-index: 40;
-  padding: 10px 12px;
+  padding: 12px 14px;
   display: flex;
   align-items: center;
-  gap: 10px;
-  background: rgba(9, 14, 26, 0.78);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  gap: 12px;
+  background: rgba(9, 15, 29, 0.72);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
   border-bottom: 1px solid var(--border);
 }
 
 .title {
-  font-size: 17px;
-  font-weight: 700;
+  font-size: 20px;
+  font-weight: 800;
   white-space: nowrap;
 }
 
 .search-box {
   flex: 1;
-  background: var(--glass);
-  border: 1px solid var(--border);
   border-radius: 999px;
-  padding: 8px 14px;
+  padding: 11px 18px;
 }
 
 .search-box input {
@@ -141,15 +152,15 @@ body {
   border: none;
   background: transparent;
   color: var(--text);
-  font-size: 13.5px;
+  font-size: 15px;
   outline: none;
 }
 
 /* Kategoriyalar */
 .cats {
   display: flex;
-  gap: 8px;
-  padding: 12px 12px 8px;
+  gap: 10px;
+  padding: 14px 14px 10px;
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -157,37 +168,36 @@ body {
 
 .cat-btn {
   flex: 0 0 auto;
-  padding: 9px 16px;
+  padding: 13px 22px;
   border-radius: 999px;
-  border: 1px solid var(--border);
-  background: var(--glass);
   color: var(--text);
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 700;
   cursor: pointer;
+  transition: transform 0.14s ease, background 0.18s ease;
 }
+.cat-btn:active { transform: scale(0.96); }
 .cat-btn.active {
-  background: var(--accent);
-  border-color: transparent;
+  background: linear-gradient(135deg, #38bdf8, #2563eb);
+  border-color: rgba(255, 255, 255, 0.45);
+  box-shadow: 0 8px 24px rgba(37, 137, 245, 0.45);
 }
 
 .meta-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 2px 12px 10px;
-  font-size: 12px;
+  padding: 4px 14px 12px;
+  font-size: 13.5px;
   color: var(--muted);
 }
 
 .g-btn {
-  background: var(--glass);
-  border: 1px solid var(--border);
   color: var(--text);
-  border-radius: 11px;
-  padding: 6px 11px;
-  font-size: 12px;
-  font-weight: 600;
+  border-radius: 16px;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 700;
   cursor: pointer;
 }
 
@@ -195,34 +205,35 @@ body {
 .grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-  padding: 0 12px 16px;
+  gap: 14px;
+  padding: 0 14px 18px;
 }
 
 .card {
   position: relative;
-  border-radius: 20px;
+  border-radius: 24px;
   overflow: hidden;
-  background: var(--glass);
-  border: 1px solid var(--border);
   cursor: pointer;
+  transition: transform 0.16s ease;
 }
+.card:active { transform: scale(0.98); }
 
 .card.featured { grid-column: 1 / -1; }
 
 .fav {
   position: absolute;
-  top: 10px;
-  right: 10px;
+  top: 12px;
+  right: 12px;
   z-index: 3;
-  width: 34px;
-  height: 34px;
+  width: 44px;
+  height: 44px;
   border-radius: 999px;
-  border: 1px solid var(--border);
-  background: rgba(8, 12, 22, 0.72);
   color: #e2e8f0;
-  font-size: 15px;
+  font-size: 18px;
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .fav.active { color: #fb7185; }
 
@@ -244,9 +255,9 @@ body {
 }
 
 .card-foot {
-  padding: 11px 13px;
-  background: rgba(9, 13, 24, 0.72);
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 13px 15px;
+  background: rgba(9, 13, 24, 0.78);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -254,7 +265,7 @@ body {
 }
 
 .card-name {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
   white-space: nowrap;
   overflow: hidden;
@@ -262,52 +273,53 @@ body {
 }
 
 .badge {
-  font-size: 10.5px;
-  padding: 3px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.14);
   color: #e2e8f0;
   white-space: nowrap;
 }
 .badge.arch {
-  background: rgba(37, 137, 245, 0.28);
-  color: #93c5fd;
+  background: rgba(37, 137, 245, 0.34);
+  color: #bae6fd;
 }
 
-/* Pastki menyu */
+/* Pastki suzuvchi Liquid Glass menyu (Oxirgi olib tashlandi) */
 .dock {
   position: fixed;
-  left: 14px;
-  right: 14px;
-  bottom: 14px;
+  left: 16px;
+  right: 16px;
+  bottom: calc(14px + env(safe-area-inset-bottom));
   z-index: 50;
   display: flex;
   justify-content: space-around;
-  padding: 8px 6px;
-  border-radius: 28px;
-  background: rgba(20, 26, 40, 0.84);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--border);
+  padding: 10px 8px;
+  border-radius: 34px;
 }
 
 .dock button {
+  flex: 1;
   background: transparent;
   border: none;
   color: var(--muted);
-  font-size: 11px;
-  font-weight: 600;
+  font-size: 13px;
+  font-weight: 700;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  padding: 5px 12px;
-  border-radius: 18px;
+  gap: 4px;
+  padding: 10px 14px;
+  border-radius: 24px;
   cursor: pointer;
+  transition: all 0.18s ease;
 }
+.dock button span:first-child { font-size: 20px; line-height: 1; }
 .dock button.active {
-  color: #60a5fa;
-  background: rgba(255, 255, 255, 0.09);
+  color: #ffffff;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.36), rgba(37, 99, 235, 0.42));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
 /* Kanal ichidagi pleyer */
@@ -326,33 +338,38 @@ body {
   align-items: center;
   justify-content: space-between;
   padding: 12px 14px;
-  background: rgba(10, 14, 24, 0.92);
+  background: rgba(10, 16, 30, 0.88);
+  backdrop-filter: blur(18px);
   border-bottom: 1px solid var(--border);
   gap: 10px;
 }
 
 .modal-title {
   flex: 1;
-  font-size: 15px;
-  font-weight: 700;
+  font-size: 17px;
+  font-weight: 800;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .modal-clock {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--muted);
 }
 
 .icon-btn {
-  background: var(--glass);
-  border: 1px solid var(--border);
   color: #fff;
-  border-radius: 12px;
-  padding: 7px 11px;
-  font-size: 14px;
+  border-radius: 18px;
+  padding: 12px 16px;
+  font-size: 18px;
+  font-weight: 700;
   cursor: pointer;
+  min-width: 50px;
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .modal-stage {
@@ -376,52 +393,60 @@ body {
 .settings-popover {
   position: absolute;
   right: 14px;
-  bottom: 74px;
-  width: 285px;
+  bottom: 84px;
+  width: 310px;
+  max-width: calc(100vw - 28px);
   background: var(--glass-dark);
-  backdrop-filter: blur(16px);
+  backdrop-filter: blur(22px) saturate(170%);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
   border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 13px;
+  box-shadow: inset 0 1px 0 var(--highlight), 0 14px 36px rgba(0, 0, 0, 0.55);
+  border-radius: 24px;
+  padding: 16px;
   display: none;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
   z-index: 20;
 }
 .settings-popover.open { display: flex; }
 
-.set-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.set-col { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
-.set-label { font-size: 13px; font-weight: 600; color: #e2e8f0; }
-.set-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+.set-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.set-col { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.set-label { font-size: 14px; font-weight: 700; color: #f1f5f9; }
+.set-pills { display: flex; gap: 8px; flex-wrap: wrap; }
 
 .set-pill {
   border: 1px solid var(--border);
-  background: var(--glass);
+  background: linear-gradient(145deg, rgba(255,255,255,0.18), rgba(255,255,255,0.08));
   color: #fff;
-  border-radius: 9px;
-  padding: 5px 10px;
-  font-size: 12px;
-  font-weight: 600;
+  border-radius: 14px;
+  padding: 9px 14px;
+  font-size: 13.5px;
+  font-weight: 700;
   cursor: pointer;
 }
-.set-pill.active { background: var(--accent); border-color: transparent; }
+.set-pill.active {
+  background: linear-gradient(135deg, #38bdf8, #2563eb);
+  border-color: rgba(255,255,255,0.45);
+}
 
 .modal-controls {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 10px 14px;
-  background: rgba(10, 14, 24, 0.94);
+  padding: 12px 14px;
+  background: rgba(10, 16, 30, 0.90);
+  backdrop-filter: blur(18px);
   border-top: 1px solid var(--border);
+  flex-wrap: wrap;
 }
 
 /* Arxiv shkalasi — faqat arxivi bor kanalda ko'rinadi */
 .archive-bar {
   display: none;
   flex-direction: column;
-  gap: 6px;
-  padding: 10px 14px 14px;
+  gap: 8px;
+  padding: 12px 14px 16px;
   background: rgba(8, 12, 22, 0.96);
   border-top: 1px solid var(--border);
 }
@@ -429,21 +454,39 @@ body {
 
 .archive-track {
   width: 100%;
-  height: 5px;
+  height: 6px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.16);
   overflow: hidden;
   cursor: pointer;
 }
 .archive-fill { height: 100%; width: 100%; background: var(--accent); }
-.archive-times { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
-.archive-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.archive-times { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--muted); }
+.archive-btns { display: flex; gap: 10px; flex-wrap: wrap; }
 
 .empty {
   grid-column: 1 / -1;
   text-align: center;
-  padding: 32px 14px;
+  padding: 36px 14px;
   color: var(--muted);
+  font-size: 15px;
+}
+
+.load-more-wrap {
+  padding: 4px 14px 28px;
+  display: flex;
+  justify-content: center;
+}
+
+.load-more-btn {
+  width: 100%;
+  max-width: 420px;
+  padding: 15px 22px;
+  border-radius: 22px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
 }
 
 /* Fullscreen rejimda vaqt/sanoq ko'rsatkichlarini yashirish */
@@ -452,6 +495,15 @@ body {
 #player-modal:fullscreen .archive-times,
 #player-modal:-webkit-full-screen .archive-times {
   display: none !important;
+}
+
+/* Gorizontal (landscape) holatda pleyerni to'liq ekranga yoyish */
+@media (orientation: landscape) {
+  #player-modal.open .modal-top,
+  #player-modal.open .modal-controls,
+  #player-modal.open .archive-bar {
+    opacity: 0.92;
+  }
 }
 </style>
 </head>
@@ -462,12 +514,12 @@ body {
   <div class="spinner"></div>
   <div class="splash-status" id="splash-status">Kanallar yuklanmoqda...</div>
   <div class="splash-bar"><div class="splash-fill" id="splash-fill"></div></div>
-  <button class="skip-btn" onclick="hideSplash()">O‘tkazib yuborish</button>
+  <button class="skip-btn liquid-glass" onclick="hideSplash()">O‘tkazib yuborish</button>
 </div>
 
 <div class="top-bar">
   <div class="title">📺 TV</div>
-  <div class="search-box">
+  <div class="search-box liquid-glass">
     <input id="search" type="text" placeholder="Kanal qidirish...">
   </div>
 </div>
@@ -476,11 +528,9 @@ body {
 
 <div class="meta-row">
   <span id="status-text">Yuklanmoqda...</span>
-  <div style="display:flex;align-items:center;gap:6px;">
-    <button class="g-btn" onclick="page(-1)">◀</button>
-    <span id="page-text">1/1</span>
-    <button class="g-btn" onclick="page(1)">▶</button>
-    <button class="g-btn" onclick="loadChannels(true)">↻</button>
+  <div style="display:flex;align-items:center;gap:8px;">
+    <span id="shown-text">0 ta ko‘rinmoqda</span>
+    <button class="g-btn liquid-glass" onclick="loadChannels(true)">↻</button>
   </div>
 </div>
 
@@ -488,8 +538,11 @@ body {
   <div class="empty">Kanallar yuklanmoqda...</div>
 </div>
 
-<nav class="dock">
-  <button id="d-last" onclick="playLast()"><span>🏠</span><span>Oxirgi</span></button>
+<div class="load-more-wrap" id="load-more-wrap" style="display:none;">
+  <button class="load-more-btn liquid-glass" id="load-more-btn" onclick="showMoreChannels()">Yana kanallar yuklash</button>
+</div>
+
+<nav class="dock liquid-glass">
   <button id="d-tv" class="active" onclick="setMode('all')"><span>📺</span><span>TV</span></button>
   <button id="d-arch" onclick="setMode('archive')"><span>⏪</span><span>Arxivli</span></button>
   <button id="d-fav" onclick="setMode('fav')"><span>❤️</span><span>Sevimli</span></button>
@@ -497,7 +550,7 @@ body {
 
 <div id="player-modal">
   <div class="modal-top">
-    <button class="icon-btn" onclick="closeModal()">✕</button>
+    <button class="icon-btn liquid-glass" onclick="closeModal()">✕</button>
     <div class="modal-title" id="m-title">Kanal</div>
     <div class="modal-clock" id="m-clock">--:--</div>
   </div>
@@ -533,11 +586,12 @@ body {
   </div>
 
   <div class="modal-controls">
-    <button class="icon-btn" id="play-toggle" onclick="togglePlay()">⏸</button>
-    <input style="width:90px" type="range" min="0" max="1" step="0.05" value="1" oninput="modalVideo.volume = this.value">
+    <button class="icon-btn liquid-glass" id="play-toggle" onclick="togglePlay()">⏸</button>
+    <input style="width:92px" type="range" min="0" max="1" step="0.05" value="1" oninput="modalVideo.volume = this.value">
     <div style="flex:1;"></div>
-    <button class="icon-btn" onclick="toggleSettings()">⚙</button>
-    <button class="icon-btn" onclick="toggleModalFS()">⛶</button>
+    <button class="icon-btn liquid-glass" title="Gorizontal / Vertikal" onclick="toggleOrientation()">⟳</button>
+    <button class="icon-btn liquid-glass" title="Sozlamalar" onclick="toggleSettings()">⚙</button>
+    <button class="icon-btn liquid-glass" title="Katta ekran" onclick="toggleModalFS()">⛶</button>
   </div>
 
   <div class="archive-bar" id="archive-bar">
@@ -559,24 +613,21 @@ body {
 <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
 <script>
 const PLAYLIST_URL = "https://raw.githubusercontent.com/Dimonovich/TV/Dimonovich/FREE/TV?m3u8";
-const PAGE_SIZE = 18;
+const BATCH_SIZE = 10; // Ekranga sig'adigan boshlang'ich va har safar qo'shiladigan kanallar soni
 const ADS = ["обновление", "android tv", "free tv", "info", "посмотри", "t.me", "telegram", "vip-", "чат", "reklama", "реклама", "test", "тест", "vpn"];
 const FALLBACK_LOGO = "data:image/svg+xml;utf8," + encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="120"><rect width="240" height="120" rx="16" fill="#0f172a"/><text x="120" y="70" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="28" font-weight="700">SHAKON TV</text></svg>'
 );
 
-// Davlatlararo kanallarni tartiblangan kategoriya sifatida qo'lda belgilash (TEST/VPN yo'q)
+// Faqat so'ralgan kategoriyalar (O'zbekiston/Qozog'iston yo'q)
 const FIXED_CATEGORIES = [
   "Tavsiya etilgan",
-  "O'zbekiston",
-  "Rossiya",
-  "Qozog'iston",
-  "Turkiya",
-  "Kino",
   "Sport",
-  "Bolalar",
+  "Yangiliklar",
+  "Multfilmlar",
+  "Kino",
   "Musiqa",
-  "Yangiliklar"
+  "Rossiya"
 ];
 
 const splash = document.getElementById("splash");
@@ -588,18 +639,19 @@ const popover = document.getElementById("settings-popover");
 const archiveBar = document.getElementById("archive-bar");
 const archiveFill = document.getElementById("archive-fill");
 const grid = document.getElementById("grid");
+const loadMoreWrap = document.getElementById("load-more-wrap");
 
 let channels = [];
 let activeCat = "Tavsiya etilgan";
 let mode = "all";
-let curPage = 1;
+let visibleCount = BATCH_SIZE;
 let currentCh = null;
 let hls = null;
 let archiveOffsetSec = 0;
 let splashHidden = false;
+let isLandscapeLocked = false;
 
 let favs = JSON.parse(localStorage.getItem("shakon_favs") || "[]");
-let lastUrl = localStorage.getItem("shakon_last") || "";
 
 function updateClock() {
   document.getElementById("m-clock").textContent = new Date().toTimeString().slice(0, 5);
@@ -628,29 +680,20 @@ function mapToFixedCategory(name, rawGroup) {
   const g = (rawGroup || "").toLowerCase();
   const n = (name || "").toLowerCase();
 
-  if (g.includes("uz") || g.includes("узбе") || n.includes("uzb") || n.includes("mahalla") || n.includes("zo'r") || n.includes("sevimli") || n.includes("my5") || n.includes("kinoteatr")) {
-    return "O'zbekiston";
-  }
-  if (g.includes("kz") || g.includes("казах") || n.includes("qazaq") || n.includes("khabar")) {
-    return "Qozog'iston";
-  }
-  if (g.includes("tr") || g.includes("турц") || g.includes("turkey") || n.includes("trt")) {
-    return "Turkiya";
-  }
   if (g.includes("спорт") || g.includes("sport") || n.includes("match") || n.includes("eurosport") || n.includes("setanta")) {
     return "Sport";
   }
-  if (g.includes("дет") || g.includes("мульт") || g.includes("kids") || n.includes("disney") || n.includes("nickelodeon") || n.includes("cartoon") || n.includes("союзмульт")) {
-    return "Bolalar";
+  if (g.includes("новост") || g.includes("news") || n.includes("euronews") || n.includes("24") || n.includes("вести")) {
+    return "Yangiliklar";
   }
-  if (g.includes("кино") || g.includes("фильм") || g.includes("cinema") || g.includes("movie") || n.includes("tv1000") || n.includes("kino")) {
+  if (g.includes("дет") || g.includes("мульт") || g.includes("kids") || n.includes("disney") || n.includes("nickelodeon") || n.includes("cartoon") || n.includes("союзмульт") || n.includes("мульт")) {
+    return "Multfilmlar";
+  }
+  if (g.includes("кино") || g.includes("фильм") || g.includes("cinema") || g.includes("movie") || n.includes("tv1000") || n.includes("kino") || n.includes("amedia")) {
     return "Kino";
   }
-  if (g.includes("музык") || g.includes("music") || n.includes("music") || n.includes("rock") || n.includes("mtv") || n.includes("europa plus")) {
+  if (g.includes("музык") || g.includes("music") || n.includes("rock") || n.includes("mtv") || n.includes("europa plus")) {
     return "Musiqa";
-  }
-  if (g.includes("новост") || g.includes("news") || n.includes("news") || n.includes("euronews") || n.includes("24")) {
-    return "Yangiliklar";
   }
   return "Rossiya";
 }
@@ -683,6 +726,7 @@ function parseM3U(text) {
 function applyChannels(raw) {
   const seen = new Set();
   channels = raw.filter(c => !seen.has(c.url) && seen.add(c.url));
+  visibleCount = BATCH_SIZE;
   renderCats();
   renderGrid();
 }
@@ -695,7 +739,7 @@ async function loadChannels(showSplash = false) {
   }
 
   try {
-    const cached = JSON.parse(localStorage.getItem("shakon_cache_v3") || "[]");
+    const cached = JSON.parse(localStorage.getItem("shakon_cache_v4") || "[]");
     if (cached.length && !channels.length) {
       applyChannels(cached);
       setSplash(70, "Keshdan ochildi...");
@@ -713,7 +757,7 @@ async function loadChannels(showSplash = false) {
     if (!res.ok) throw new Error("HTTP");
     const raw = parseM3U(await res.text());
     if (raw.length) {
-      localStorage.setItem("shakon_cache_v3", JSON.stringify(raw.slice(0, 800)));
+      localStorage.setItem("shakon_cache_v4", JSON.stringify(raw.slice(0, 1200)));
       applyChannels(raw);
     }
   } catch (_) {
@@ -773,8 +817,6 @@ function setAudio(idx, el) {
 function openChannel(ch, customUrl = null, offsetSec = 0) {
   currentCh = ch;
   archiveOffsetSec = offsetSec;
-  localStorage.setItem("shakon_last", ch.url);
-  lastUrl = ch.url;
 
   modal.classList.add("open");
   popover.classList.remove("open");
@@ -831,6 +873,8 @@ function closeModal() {
   if (document.fullscreenElement) {
     document.exitFullscreen?.().catch(() => {});
   }
+  try { screen.orientation?.unlock?.(); } catch (_) {}
+  isLandscapeLocked = false;
   modal.classList.remove("open");
   popover.classList.remove("open");
   if (hls) { hls.destroy(); hls = null; }
@@ -855,9 +899,36 @@ function setQuality(level, el) {
 function setScale(modeName) {
   modalVideo.classList.remove("scale-16-9", "scale-fill");
   document.querySelectorAll("#sc-1-1, #sc-16-9, #sc-fill").forEach(b => b.classList.remove("active"));
-  if (modeName === "16:9") { modalVideo.classList.add("scale-16-9"); document.getElementById("sc-16-9").classList.add("active"); }
-  else if (modeName === "fill") { modalVideo.classList.add("scale-fill"); document.getElementById("sc-fill").classList.add("active"); }
-  else { document.getElementById("sc-1-1").classList.add("active"); }
+  if (modeName === "16:9") {
+    modalVideo.classList.add("scale-16-9");
+    document.getElementById("sc-16-9").classList.add("active");
+    if (!document.fullscreenElement) {
+      modal.requestFullscreen?.().catch(() => {});
+    }
+  } else if (modeName === "fill") {
+    modalVideo.classList.add("scale-fill");
+    document.getElementById("sc-fill").classList.add("active");
+  } else {
+    document.getElementById("sc-1-1").classList.add("active");
+  }
+}
+
+async function toggleOrientation() {
+  try {
+    if (!isLandscapeLocked) {
+      if (!document.fullscreenElement) {
+        await modal.requestFullscreen?.().catch(() => {});
+      }
+      await screen.orientation?.lock?.("landscape");
+      isLandscapeLocked = true;
+    } else {
+      await screen.orientation?.lock?.("portrait");
+      isLandscapeLocked = false;
+    }
+  } catch (_) {
+    try { screen.orientation?.unlock?.(); } catch (_) {}
+    isLandscapeLocked = !isLandscapeLocked;
+  }
 }
 
 function toggleModalFS() {
@@ -905,26 +976,21 @@ function scrubArchive(e) {
   seekArchive(-Math.round((1 - ratio) * 3600) - archiveOffsetSec);
 }
 
-function playLast() {
-  const ch = channels.find(c => c.url === lastUrl);
-  if (ch) openChannel(ch);
-}
-
 function renderCats() {
   const el = document.getElementById("cats");
   el.innerHTML = "";
   FIXED_CATEGORIES.forEach(cat => {
     const b = document.createElement("button");
-    b.className = "cat-btn" + (cat === activeCat ? " active" : "");
+    b.className = "cat-btn liquid-glass" + (cat === activeCat ? " active" : "");
     b.textContent = cat;
-    b.onclick = () => { activeCat = cat; curPage = 1; renderCats(); renderGrid(); };
+    b.onclick = () => { activeCat = cat; visibleCount = BATCH_SIZE; renderCats(); renderGrid(); };
     el.appendChild(b);
   });
 }
 
 function setMode(m) {
   mode = m;
-  curPage = 1;
+  visibleCount = BATCH_SIZE;
   document.getElementById("d-tv").classList.toggle("active", m === "all");
   document.getElementById("d-arch").classList.toggle("active", m === "archive");
   document.getElementById("d-fav").classList.toggle("active", m === "fav");
@@ -942,34 +1008,33 @@ function getFiltered() {
   });
 }
 
-function page(d) {
-  const total = Math.max(1, Math.ceil(getFiltered().length / PAGE_SIZE));
-  curPage = Math.min(total, Math.max(1, curPage + d));
+function showMoreChannels() {
+  const total = getFiltered().length;
+  visibleCount = Math.min(total, visibleCount + BATCH_SIZE);
   renderGrid();
 }
 
 function renderGrid() {
   const list = getFiltered();
-  const total = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
-  if (curPage > total) curPage = total;
-  const items = list.slice((curPage - 1) * PAGE_SIZE, curPage * PAGE_SIZE);
+  const items = list.slice(0, visibleCount);
 
   document.getElementById("status-text").textContent = `${list.length} ta kanal`;
-  document.getElementById("page-text").textContent = `${curPage}/${total}`;
+  document.getElementById("shown-text").textContent = `${items.length} ta ko‘rinmoqda`;
 
   if (!items.length) {
     grid.innerHTML = `<div class="empty">${mode === "archive" ? "Bu playlistda arxivli kanallar topilmadi." : "Kanallar topilmadi."}</div>`;
+    loadMoreWrap.style.display = "none";
     return;
   }
 
   const frag = document.createDocumentFragment();
   items.forEach((ch, idx) => {
     const card = document.createElement("div");
-    card.className = "card" + (idx % 5 === 0 ? " featured" : "");
+    card.className = "card liquid-glass" + (idx % 5 === 0 ? " featured" : "");
     card.onclick = () => openChannel(ch);
 
     const favBtn = document.createElement("button");
-    favBtn.className = "fav" + (favs.includes(ch.url) ? " active" : "");
+    favBtn.className = "fav liquid-glass" + (favs.includes(ch.url) ? " active" : "");
     favBtn.textContent = "♥";
     favBtn.onclick = (e) => {
       e.stopPropagation();
@@ -999,23 +1064,31 @@ function renderGrid() {
 
   grid.innerHTML = "";
   grid.appendChild(frag);
+
+  if (items.length < list.length) {
+    loadMoreWrap.style.display = "flex";
+    document.getElementById("load-more-btn").textContent = `Yana ${Math.min(BATCH_SIZE, list.length - items.length)} ta kanal ko‘rsatish`;
+  } else {
+    loadMoreWrap.style.display = "none";
+  }
 }
 
-let sx = 0, sy = 0;
-grid.addEventListener("touchstart", e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
-grid.addEventListener("touchend", e => {
-  const dx = e.changedTouches[0].clientX - sx;
-  const dy = e.changedTouches[0].clientY - sy;
-  if (Math.abs(dx) > 95 && Math.abs(dx) > Math.abs(dy) * 2 && mode === "all") {
-    const i = FIXED_CATEGORIES.indexOf(activeCat);
-    activeCat = FIXED_CATEGORIES[(i + (dx < 0 ? 1 : -1) + FIXED_CATEGORIES.length) % FIXED_CATEGORIES.length];
-    curPage = 1;
-    renderCats();
-    renderGrid();
+// Pastga tushganda avtomatik ravishda yana kanallar qo'shish (silliq infinite scroll)
+let scrollLock = false;
+window.addEventListener("scroll", () => {
+  if (scrollLock) return;
+  const nearBottom = window.innerHeight + window.scrollY >= document.body.offsetHeight - 420;
+  if (nearBottom && visibleCount < getFiltered().length) {
+    scrollLock = true;
+    requestAnimationFrame(() => {
+      visibleCount = Math.min(getFiltered().length, visibleCount + BATCH_SIZE);
+      renderGrid();
+      scrollLock = false;
+    });
   }
 }, { passive: true });
 
-document.getElementById("search").oninput = () => { curPage = 1; renderGrid(); };
+document.getElementById("search").oninput = () => { visibleCount = BATCH_SIZE; renderGrid(); };
 loadChannels(false);
 </script>
 </body>
