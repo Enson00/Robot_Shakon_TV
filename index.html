@@ -174,16 +174,20 @@ body {
 }
 .inline-lupa {
   border: none;
-  background: radial-gradient(circle, rgba(56,189,248,0.28), transparent 72%);
+  background: radial-gradient(circle, rgba(56,189,248,0.34), transparent 72%);
   color: #7dd3fc;
-  font-size: 24px;
+  font-size: 21px;
   line-height: 1;
-  padding: 0 2px;
-  margin: 0 -1px;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  margin: 0 1px;
+  border-radius: 999px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  vertical-align: middle;
 }
 .brand-merged.searching .brand-text { display: none; }
 .search-expand {
@@ -747,6 +751,25 @@ body {
 }
 .toast.show { opacity: 1; }
 .empty { grid-column: 1 / -1; text-align: center; padding: 36px 14px; color: var(--muted); }
+
+.site-footer {
+  max-width: 960px;
+  margin: 26px auto 12px;
+  padding: 16px 18px;
+  border-radius: 22px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  background: rgba(10, 20, 42, 0.72);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(18px);
+}
+.site-footer strong {
+  color: #e0f2fe;
+  font-weight: 800;
+}
+
 </style>
 </head>
 <body>
@@ -840,6 +863,12 @@ body {
   <button id="d-fav" onclick="setMode('fav')"><span>❤️</span><span id="nav-fav">Sevimli</span></button>
   <button id="d-set" onclick="setMode('settings')"><span>⚙</span><span id="nav-set">Sozlamalar</span></button>
 </nav>
+
+<footer class="site-footer">
+  <div><strong>© Shakon TV Pro</strong> — Barcha mualliflik huquqlari himoyalangan.</div>
+  <div style="margin-top:4px;opacity:0.85;">@Qaraken_TV_bot</div>
+</footer>
+
 
 <div id="player-modal">
   <div class="modal-top" id="modal-top">
@@ -1074,7 +1103,13 @@ async function loadChannels(force = false) {
     } catch (_) {}
   }
   if (!channels.length) {
-    document.getElementById("grid").innerHTML = '<div class="empty">Pleylist yuklanmadi — ↻ bosing</div>';
+    channels = [
+      { name: "Shakon Demo HLS", url: "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8" },
+      { name: "Big Buck Bunny", url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" }
+    ];
+    renderGrid();
+    renderHiddenManager();
+    toast("Zaxira ro‘yxat yuklandi");
   }
 }
 
