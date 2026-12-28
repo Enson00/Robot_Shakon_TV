@@ -11,12 +11,12 @@
   --bg: #050a14;
   --glass: rgba(255, 255, 255, 0.14);
   --glass-strong: rgba(255, 255, 255, 0.25);
-  --glass-dark: rgba(10, 18, 36, 0.92);
-  --border: rgba(255, 255, 255, 0.32);
-  --highlight: rgba(255, 255, 255, 0.52);
+  --border: rgba(255, 255, 255, 0.34);
+  --highlight: rgba(255, 255, 255, 0.56);
   --accent: #2589f5;
   --text: #f8fafc;
-  --muted: rgba(248, 250, 252, 0.78);
+  --muted: rgba(248, 250, 252, 0.80);
+  --ui-scale: 1;
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -25,31 +25,39 @@ body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
   background:
-    radial-gradient(circle at 18% 6%, rgba(56, 189, 248, 0.28), transparent 45%),
-    radial-gradient(circle at 86% 20%, rgba(59, 130, 246, 0.24), transparent 50%),
+    radial-gradient(circle at 15% 5%, rgba(56, 189, 248, 0.34), transparent 46%),
+    radial-gradient(circle at 88% 18%, rgba(59, 130, 246, 0.30), transparent 52%),
+    radial-gradient(circle at 50% 85%, rgba(14, 165, 233, 0.16), transparent 55%),
     var(--bg);
   color: var(--text);
   min-height: 100vh;
-  padding-bottom: 136px;
+  padding-bottom: 148px;
 }
 
+.ui-wrap {
+  zoom: var(--ui-scale);
+}
+
+/* Suyuq shaffof (Liquid Glass) */
 .liquid-glass {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(150deg, var(--glass-strong), var(--glass));
-  backdrop-filter: blur(26px) saturate(185%);
-  -webkit-backdrop-filter: blur(26px) saturate(185%);
+  background: linear-gradient(155deg, rgba(255,255,255,0.26), rgba(125,211,252,0.10) 45%, rgba(255,255,255,0.14));
+  backdrop-filter: blur(28px) saturate(200%) contrast(1.06);
+  -webkit-backdrop-filter: blur(28px) saturate(200%) contrast(1.06);
   border: 1px solid var(--border);
   box-shadow:
     inset 0 1.5px 0 var(--highlight),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.12),
-    0 14px 34px rgba(0, 0, 0, 0.42);
+    inset 0 -1.5px 0 rgba(125, 211, 252, 0.25),
+    0 16px 38px rgba(0, 0, 0, 0.48);
 }
 .liquid-glass::before {
   content: "";
   position: absolute;
-  inset: -40% -20%;
-  background: radial-gradient(circle at 30% 15%, rgba(255, 255, 255, 0.26), transparent 55%);
+  inset: -45% -25%;
+  background:
+    radial-gradient(circle at 25% 15%, rgba(255, 255, 255, 0.34), transparent 52%),
+    radial-gradient(circle at 80% 75%, rgba(56, 189, 248, 0.22), transparent 58%);
   pointer-events: none;
 }
 
@@ -57,93 +65,123 @@ body {
   position: sticky;
   top: 0;
   z-index: 40;
-  padding: 12px 14px;
+  padding: 13px 14px;
   display: flex;
   align-items: center;
-  gap: 8px;
-  background: rgba(8, 15, 30, 0.84);
-  backdrop-filter: blur(24px) saturate(170%);
-  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  gap: 10px;
+  background: linear-gradient(180deg, rgba(10, 20, 42, 0.78), rgba(7, 14, 30, 0.68));
+  backdrop-filter: blur(26px) saturate(190%);
+  -webkit-backdrop-filter: blur(26px) saturate(190%);
   border-bottom: 1px solid var(--border);
 }
+
 .brand-glass {
   position: relative;
   overflow: hidden;
-  padding: 11px 14px;
-  border-radius: 20px;
-  font-size: 14.5px;
+  padding: 12px 16px;
+  border-radius: 22px;
+  font-size: 15.5px;
   font-weight: 900;
-  color: #7dd3fc;
-  background: rgba(8, 18, 40, 0.90);
-  border: 1.5px solid rgba(255, 255, 255, 0.38);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 8px 24px rgba(37, 137, 245, 0.25);
+  color: #e0f2fe;
+  background: rgba(8, 20, 46, 0.85);
+  border: 1.5px solid rgba(255, 255, 255, 0.44);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.55), 0 8px 26px rgba(37, 137, 245, 0.32);
   white-space: nowrap;
 }
 .brand-glass::before {
   content: "";
   position: absolute;
-  inset: -70%;
-  background: conic-gradient(from 0deg, transparent, rgba(125,211,252,0.65), transparent, rgba(96,165,250,0.5), transparent);
+  inset: -75%;
+  background: conic-gradient(from 0deg, transparent, rgba(125,211,252,0.75), transparent, rgba(59,130,246,0.55), transparent);
   animation: liquidSpin 5.5s linear infinite;
 }
 .brand-glass::after {
   content: "";
   position: absolute;
   inset: 1.5px;
-  border-radius: 18.5px;
-  background: rgba(8, 18, 40, 0.88);
+  border-radius: 20.5px;
+  background: rgba(8, 20, 46, 0.86);
 }
 .brand-glass span { position: relative; z-index: 1; }
 @keyframes liquidSpin { to { transform: rotate(360deg); } }
 
-.search-box {
+.search-pill {
   flex: 1;
   min-width: 0;
+  height: 48px;
   border-radius: 999px;
-  padding: 10px 14px;
+  padding: 0 12px;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
+  transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.search-box span { position: relative; z-index: 1; }
-.search-box input {
+.search-pill.collapsed {
+  flex: 0 0 auto;
+  width: 48px;
+  padding: 0;
+  justify-content: center;
+  cursor: pointer;
+}
+.search-pill.collapsed input,
+.search-pill.collapsed .clear-search {
+  display: none;
+}
+.lupa-btn {
+  position: relative;
+  z-index: 1;
+  border: none;
+  background: transparent;
+  color: #e0f2fe;
+  font-size: 19px;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.search-pill input {
   position: relative;
   z-index: 1;
   width: 100%;
   border: none;
   background: transparent;
   color: var(--text);
-  font-size: 15px;
+  font-size: 15.5px;
+  font-weight: 500;
   outline: none;
 }
-.search-btn {
-  padding: 11px 16px;
-  border-radius: 999px;
-  border: 1px solid rgba(255,255,255,0.38);
-  background: linear-gradient(135deg, #38bdf8, #2563eb);
+.clear-search {
+  position: relative;
+  z-index: 1;
+  border: none;
+  background: rgba(255,255,255,0.16);
   color: #fff;
-  font-size: 14px;
-  font-weight: 800;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  font-size: 13px;
   cursor: pointer;
-  white-space: nowrap;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 8px 20px rgba(37,99,235,0.38);
+  flex-shrink: 0;
 }
-.search-btn:active { transform: scale(0.96); }
 
 .meta-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 12px 14px 14px;
-  font-size: 14px;
+  padding: 13px 14px 15px;
+  font-size: 15px;
+  font-weight: 700;
   color: var(--muted);
 }
 .meta-right { display: flex; align-items: center; gap: 10px; }
 .g-btn {
   color: #fff;
-  border-radius: 18px;
-  padding: 11px 18px;
-  font-size: 16px;
+  border-radius: 20px;
+  padding: 12px 20px;
+  font-size: 17px;
   font-weight: 800;
   cursor: pointer;
 }
@@ -152,12 +190,12 @@ body {
 .grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-  padding: 0 14px 18px;
+  gap: 15px;
+  padding: 0 14px 20px;
 }
 .card {
   position: relative;
-  border-radius: 26px;
+  border-radius: 28px;
   cursor: pointer;
   transition: transform 0.2s ease, border-color 0.2s ease;
 }
@@ -168,11 +206,11 @@ body {
   top: 12px;
   right: 12px;
   z-index: 4;
-  width: 48px;
-  height: 48px;
+  width: 50px;
+  height: 50px;
   border-radius: 999px;
   color: #e2e8f0;
-  font-size: 19px;
+  font-size: 20px;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -189,41 +227,41 @@ body {
   align-items: center;
   justify-content: center;
   padding: 18px;
-  background: rgba(15, 23, 42, 0.45);
+  background: rgba(15, 23, 42, 0.35);
 }
 .emblem-name {
   text-align: center;
-  font-size: 20px;
+  font-size: 21px;
   font-weight: 800;
-  padding: 12px 16px;
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.11);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 13px 18px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.13);
+  border: 1px solid rgba(255, 255, 255, 0.24);
 }
 .card-foot {
   position: relative;
   z-index: 1;
-  padding: 13px 15px;
-  background: rgba(8, 13, 25, 0.84);
+  padding: 14px 16px;
+  background: rgba(8, 13, 25, 0.78);
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 8px;
 }
-.card-name { font-size: 14.5px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.badge { font-size: 11.5px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,0.16); }
+.card-name { font-size: 15px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.badge { font-size: 12px; font-weight: 800; padding: 5px 11px; border-radius: 999px; background: rgba(56,189,248,0.24); border: 1px solid rgba(125,211,252,0.35); }
 
 /* Settings */
 .settings-view { display: none; padding: 14px; gap: 14px; flex-direction: column; }
 .settings-view.open { display: flex; }
-.panel { border-radius: 26px; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+.panel { border-radius: 28px; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
 .panel > * { position: relative; z-index: 1; }
 .chips { display: flex; flex-wrap: wrap; gap: 10px; }
 .chip {
   padding: 13px 18px;
   border-radius: 18px;
   border: 1px solid var(--border);
-  background: rgba(255,255,255,0.10);
+  background: rgba(255,255,255,0.12);
   color: #fff;
   font-size: 14.5px;
   font-weight: 700;
@@ -233,6 +271,30 @@ body {
   background: linear-gradient(135deg, #38bdf8, #2563eb);
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 8px 20px rgba(37, 99, 235, 0.35);
 }
+.size-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.size-btn {
+  flex: 1;
+  padding: 15px 14px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.14);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.size-val {
+  min-width: 72px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 900;
+  color: #7dd3fc;
+}
+
 .field {
   width: 100%;
   padding: 14px 16px;
@@ -246,7 +308,7 @@ body {
 .action-btn {
   padding: 16px 20px;
   border-radius: 20px;
-  border: 1px solid rgba(255,255,255,0.32);
+  border: 1px solid rgba(255,255,255,0.34);
   background: linear-gradient(135deg, #38bdf8, #2563eb);
   color: #fff;
   font-size: 15.5px;
@@ -338,9 +400,9 @@ body {
   left: 8px;
   width: calc((100% - 16px) / 3);
   border-radius: 28px;
-  background: linear-gradient(145deg, rgba(125,211,252,0.58), rgba(37,99,235,0.68));
-  border: 1.2px solid rgba(255,255,255,0.52);
-  box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.75), 0 10px 26px rgba(37, 99, 235, 0.48);
+  background: linear-gradient(145deg, rgba(125,211,252,0.62), rgba(37,99,235,0.72));
+  border: 1.2px solid rgba(255,255,255,0.58);
+  box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.78), 0 10px 26px rgba(37, 99, 235, 0.50);
   transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
   z-index: 1;
@@ -356,7 +418,7 @@ body {
   background: transparent;
   border: none;
   color: var(--muted);
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 800;
   padding: 12px 8px;
   cursor: pointer;
@@ -417,7 +479,6 @@ body {
   align-items: center;
   gap: 12px;
   background: linear-gradient(180deg, rgba(0,0,0,0.78), transparent);
-  transition: opacity 0.25s ease;
 }
 .icon-btn {
   color: #fff;
@@ -429,7 +490,6 @@ body {
 }
 .icon-btn span { position: relative; z-index: 1; }
 
-/* Quick Volume & Brightness HUD (2-3s / 3-4s auto-hide) */
 .quick-hud {
   position: absolute;
   right: 16px;
@@ -443,10 +503,7 @@ body {
   pointer-events: none;
   transition: opacity 0.28s ease;
 }
-.quick-hud.show {
-  opacity: 1;
-  pointer-events: auto;
-}
+.quick-hud.show { opacity: 1; pointer-events: auto; }
 .hud-box {
   background: rgba(12, 19, 36, 0.88);
   backdrop-filter: blur(16px);
@@ -460,28 +517,19 @@ body {
   min-width: 64px;
 }
 .hud-btn {
-  width: 44px;
-  height: 36px;
+  width: 44px; height: 36px;
   border-radius: 12px;
   border: 1px solid rgba(255,255,255,0.25);
   background: rgba(255,255,255,0.14);
   color: #fff;
-  font-size: 15px;
-  font-weight: 800;
+  font-size: 15px; font-weight: 800;
   cursor: pointer;
 }
-.hud-val {
-  font-size: 12px;
-  font-weight: 800;
-  color: #7dd3fc;
-}
+.hud-val { font-size: 12px; font-weight: 800; color: #7dd3fc; }
 
-/* Player settings sheet (rasmdagidek) */
 .player-sheet {
   position: fixed;
-  left: 14px;
-  right: 14px;
-  bottom: 84px;
+  left: 14px; right: 14px; bottom: 84px;
   z-index: 10005;
   background: rgba(12, 20, 38, 0.96);
   backdrop-filter: blur(24px);
@@ -494,12 +542,7 @@ body {
   box-shadow: 0 20px 50px rgba(0,0,0,0.75);
 }
 .player-sheet.open { display: flex; }
-.sheet-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
+.sheet-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .sheet-label { font-size: 15px; font-weight: 800; }
 .sheet-title { font-size: 14px; color: var(--muted); font-weight: 700; }
 .pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -508,36 +551,25 @@ body {
   border-radius: 16px;
   border: 1px solid rgba(255,255,255,0.22);
   background: rgba(255,255,255,0.10);
-  color: #fff;
-  font-size: 14px;
-  font-weight: 700;
+  color: #fff; font-size: 14px; font-weight: 700;
   cursor: pointer;
 }
-.pill.active {
-  background: linear-gradient(135deg, #38bdf8, #2563eb);
-  border-color: rgba(255,255,255,0.45);
-}
+.pill.active { background: linear-gradient(135deg, #38bdf8, #2563eb); border-color: rgba(255,255,255,0.45); }
 .save-pill {
   padding: 10px 18px;
   border-radius: 16px;
   border: 1px solid rgba(255,255,255,0.25);
   background: rgba(255,255,255,0.14);
-  color: #fff;
-  font-size: 14px;
-  font-weight: 800;
+  color: #fff; font-size: 14px; font-weight: 800;
   cursor: pointer;
 }
 
-/* Bottom player bar */
 .player-bottom {
   position: fixed;
   left: 0; right: 0; bottom: 0;
   z-index: 10002;
   padding: 12px 16px calc(14px + env(safe-area-inset-bottom));
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
   background: linear-gradient(0deg, rgba(0,0,0,0.88), transparent);
 }
 .p-ctrl-btn {
@@ -545,43 +577,29 @@ body {
   border-radius: 16px;
   border: 1px solid rgba(255,255,255,0.25);
   background: rgba(255,255,255,0.14);
-  color: #fff;
-  font-size: 18px;
-  font-weight: 800;
-  cursor: pointer;
-  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 18px; font-weight: 800;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
 }
 .live-pill {
   padding: 10px 16px;
   border-radius: 999px;
   border: 1px solid rgba(248,113,113,0.55);
   background: rgba(239,68,68,0.25);
-  color: #fecaca;
-  font-size: 13px;
-  font-weight: 900;
-  cursor: pointer;
-  letter-spacing: 0.5px;
+  color: #fecaca; font-size: 13px; font-weight: 900;
+  cursor: pointer; letter-spacing: 0.5px;
 }
-.live-pill.active {
-  background: #ef4444;
-  color: #fff;
-}
+.live-pill.active { background: #ef4444; color: #fff; }
 .p-right { display: flex; align-items: center; gap: 10px; }
 
 .toast {
   position: fixed;
-  left: 50%;
-  bottom: 112px;
+  left: 50%; bottom: 112px;
   transform: translateX(-50%);
   background: rgba(12,19,36,0.95);
   border: 1px solid var(--border);
-  color: #fff;
-  padding: 11px 18px;
-  border-radius: 999px;
-  opacity: 0;
-  pointer-events: none;
-  z-index: 999999;
-  transition: opacity 0.25s ease;
+  color: #fff; padding: 11px 18px;
+  border-radius: 999px; opacity: 0; pointer-events: none;
+  z-index: 999999; transition: opacity 0.25s ease;
 }
 .toast.show { opacity: 1; }
 .empty { grid-column: 1 / -1; text-align: center; padding: 36px 14px; color: var(--muted); }
@@ -591,59 +609,70 @@ body {
 
 <div class="brightness-overlay" id="brightness-overlay"></div>
 
-<div class="top-bar">
-  <div class="brand-glass"><span>Shakon TV</span></div>
-  <div class="search-box liquid-glass">
-    <span>🔍</span>
-    <input id="search" type="text" placeholder="Kanal qidirish">
+<div class="ui-wrap" id="ui-wrap">
+  <div class="top-bar">
+    <div class="brand-glass"><span>Shakon TV</span></div>
+    <div class="search-pill liquid-glass collapsed" id="search-pill" onclick="expandSearch()">
+      <button class="lupa-btn" type="button" onclick="event.stopPropagation(); expandSearch();" aria-label="Qidirish">🔍</button>
+      <input id="search" type="text" placeholder="Kanal qidiring">
+      <button class="clear-search" type="button" onclick="event.stopPropagation(); collapseSearch();" title="Yopish">✕</button>
+    </div>
   </div>
-  <button class="search-btn" id="search-btn" onclick="runSearch()">Qidirish</button>
+
+  <div id="tv-section">
+    <div class="meta-row">
+      <span id="status-text">0</span>
+      <div class="meta-right">
+        <span id="shown-text">0</span>
+        <button class="g-btn liquid-glass" onclick="loadChannels(true)"><span>↻</span></button>
+      </div>
+    </div>
+    <div class="grid" id="grid"><div class="empty">Yuklanmoqda...</div></div>
+  </div>
+
+  <section class="settings-view" id="settings-view">
+    <div class="panel liquid-glass">
+      <div id="lbl-ui-size" style="font-weight:800;font-size:16px;">Tugmalar va hajm</div>
+      <div class="size-row">
+        <button class="size-btn" onclick="stepUiScale(-0.1)">A- Kichik</button>
+        <div class="size-val" id="ui-scale-val">100%</div>
+        <button class="size-btn" onclick="stepUiScale(0.1)">A+ Katta</button>
+      </div>
+    </div>
+
+    <div class="panel liquid-glass">
+      <div id="lbl-hide-channels" style="font-weight:800;font-size:16px;">Kanallarni ko‘rsatmaslik</div>
+      <input class="field" id="hide-search" type="text" placeholder="Yashirish uchun kanal qidirish">
+      <div class="hidden-list" id="hidden-list"></div>
+      <div class="btn-row">
+        <button class="secondary-btn" onclick="clearHiddenChannels()">Yashirilganlarni tiklash</button>
+      </div>
+    </div>
+
+    <div class="panel liquid-glass">
+      <div id="lbl-lang" style="font-weight:800;font-size:16px;">Tilni tanlash</div>
+      <div class="chips" id="lang-chips"></div>
+    </div>
+
+    <div class="panel liquid-glass">
+      <div id="lbl-support" style="font-weight:800;font-size:16px;">Donat</div>
+      <div class="soon-badge" id="lbl-idonate-soon">iDonate — Tez orada</div>
+      <div id="lbl-donate-desc" style="font-size:14px;color:var(--muted);">@Qaraken_TV_bot</div>
+      <input class="field" id="don-name" type="text" placeholder="Ism (Anonim)">
+      <input class="field" id="don-amount" type="number" placeholder="Summa">
+      <input class="field" id="don-msg" type="text" placeholder="Xabar">
+      <button class="action-btn" id="btn-donate-send" onclick="sendDonateToBot()">Yuborish</button>
+    </div>
+
+    <div class="panel liquid-glass">
+      <div id="lbl-cache" style="font-weight:800;font-size:16px;">Kesh</div>
+      <div class="btn-row">
+        <button class="secondary-btn" id="btn-clear-cache" onclick="clearCacheAndReload()">Keshni tozalash</button>
+        <button class="secondary-btn" id="btn-report-err" onclick="copyBrokenReport()">Xato</button>
+      </div>
+    </div>
+  </section>
 </div>
-
-<div id="tv-section">
-  <div class="meta-row">
-    <span id="status-text">0</span>
-    <div class="meta-right">
-      <span id="shown-text">0</span>
-      <button class="g-btn liquid-glass" onclick="loadChannels(true)"><span>↻</span></button>
-    </div>
-  </div>
-  <div class="grid" id="grid"><div class="empty">Yuklanmoqda...</div></div>
-</div>
-
-<section class="settings-view" id="settings-view">
-  <div class="panel liquid-glass">
-    <div id="lbl-hide-channels" style="font-weight:800;font-size:16px;">Kanallarni ko‘rsatmaslik</div>
-    <input class="field" id="hide-search" type="text" placeholder="Yashirish uchun kanal qidirish">
-    <div class="hidden-list" id="hidden-list"></div>
-    <div class="btn-row">
-      <button class="secondary-btn" onclick="clearHiddenChannels()">Yashirilganlarni tiklash</button>
-    </div>
-  </div>
-
-  <div class="panel liquid-glass">
-    <div id="lbl-lang" style="font-weight:800;font-size:16px;">Tilni tanlash</div>
-    <div class="chips" id="lang-chips"></div>
-  </div>
-
-  <div class="panel liquid-glass">
-    <div id="lbl-support" style="font-weight:800;font-size:16px;">Donat</div>
-    <div class="soon-badge" id="lbl-idonate-soon">iDonate — Tez orada</div>
-    <div id="lbl-donate-desc" style="font-size:14px;color:var(--muted);">@Qaraken_TV_bot</div>
-    <input class="field" id="don-name" type="text" placeholder="Ism (Anonim)">
-    <input class="field" id="don-amount" type="number" placeholder="Summa">
-    <input class="field" id="don-msg" type="text" placeholder="Xabar">
-    <button class="action-btn" id="btn-donate-send" onclick="sendDonateToBot()">Yuborish</button>
-  </div>
-
-  <div class="panel liquid-glass">
-    <div id="lbl-cache" style="font-weight:800;font-size:16px;">Kesh</div>
-    <div class="btn-row">
-      <button class="secondary-btn" id="btn-clear-cache" onclick="clearCacheAndReload()">Keshni tozalash</button>
-      <button class="secondary-btn" id="btn-report-err" onclick="copyBrokenReport()">Xato</button>
-    </div>
-  </div>
-</section>
 
 <nav class="dock liquid-glass" id="dock">
   <div class="dock-indicator" id="dock-indicator"></div>
@@ -712,7 +741,10 @@ body {
 
 <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
 <script>
-const PLAYLIST_URL = "https://raw.githubusercontent.com/Dimonovich/TV/Dimonovich/FREE/TV?m3u8";
+const PLAYLIST_URLS = [
+  "https://raw.githubusercontent.com/Dimonovich/TV/Dimonovich/FREE/TV?m3u8",
+  "https://iptv-org.github.io/iptv/index.m3u"
+];
 const BATCH_SIZE = 24;
 
 const LANGS = [
@@ -729,23 +761,17 @@ const LANGS = [
 ];
 
 const I18N = {
-  uz: { tv: "TV", fav: "Sevimli", set: "Sozlamalar", lang: "Tilni tanlash", don: "Donat", soon: "iDonate — Tez orada", send: "Yuborish", cache: "Kesh", clear: "Keshni tozalash", err: "Xato", search: "Kanal qidirish", hideTitle: "Kanallarni ko‘rsatmaslik", hideSearch: "Yashirish uchun kanal qidirish" },
-  uz_cyr: { tv: "ТВ", fav: "Севимли", set: "Созламалар", lang: "Тилни танлаш", don: "Донат", soon: "iDonate — Тез орада", send: "Юбориш", cache: "Кэш", clear: "Кэшни тозалаш", err: "Хато", search: "Канал қидириш", hideTitle: "Каналларни кўрсатмаслик", hideSearch: "Яшириш учун канал қидириш" },
-  kaa: { tv: "TV", fav: "Súyikli", set: "Sazlawlar", lang: "Tildi tańlaw", don: "Donat", soon: "iDonate — Jaqın arada", send: "Jiberiw", cache: "Kesh", clear: "Keshti tazalaw", err: "Qáte", search: "Kanal izlew", hideTitle: "Kanallardı kórsetbew", hideSearch: "Jasırıw ushın kanal izlew" },
-  kaa_cyr: { tv: "ТВ", fav: "Сүйикли", set: "Сазлаўлар", lang: "Тилди таңлаў", don: "Донат", soon: "iDonate — Жақын арада", send: "Жибериў", cache: "Кеш", clear: "Кешти тазалаў", err: "Қәте", search: "Канал излеў", hideTitle: "Каналларды көрсетпеў", hideSearch: "Жасырыў ушын канал излеў" },
-  ru: { tv: "ТВ", fav: "Избранное", set: "Настройки", lang: "Выбор языка", don: "Донат", soon: "iDonate — Скоро", send: "Отправить", cache: "Кэш", clear: "Очистить кэш", err: "Ошибка", search: "Поиск канала", hideTitle: "Скрывать каналы", hideSearch: "Поиск канала для скрытия" },
-  en: { tv: "TV", fav: "Favorites", set: "Settings", lang: "Select language", don: "Donate", soon: "iDonate — Coming soon", send: "Send", cache: "Cache", clear: "Clear cache", err: "Error", search: "Search channel", hideTitle: "Hide channels", hideSearch: "Search channel to hide" },
-  kk: { tv: "ТВ", fav: "Таңдаулы", set: "Баптаулар", lang: "Тілді таңдау", don: "Донат", soon: "iDonate — Жақында", send: "Жіберу", cache: "Кэш", clear: "Кэшті тазалау", err: "Қате", search: "Арна іздеу", hideTitle: "Арналарды жасыру", hideSearch: "Жасыру үшін арна іздеу" },
-  ky: { tv: "ТВ", fav: "Тандалмалар", set: "Жөндөөлөр", lang: "Тилди тандоо", don: "Донат", soon: "iDonate — Жакында", send: "Жөнөтүү", cache: "Кэш", clear: "Кэшти тазалоо", err: "Ката", search: "Канал издөө", hideTitle: "Каналдарды жашыруу", hideSearch: "Жашыруу үчүн канал издөө" },
-  tg: { tv: "ТВ", fav: "Дӯстдошта", set: "Танзимот", lang: "Интихоби забон", don: "Донат", soon: "iDonate — Ба зудӣ", send: "Фиристодан", cache: "Кэш", clear: "Тоза кардани кэш", err: "Хато", search: "Ҷустуҷӯи шабака", hideTitle: "Пинҳон кардани шабакаҳо", hideSearch: "Ҷустуҷӯ барои пинҳон кардан" },
-  tk: { tv: "TV", fav: "Halanýanlar", set: "Sazlamalar", lang: "Dil saýlamak", don: "Donat", soon: "iDonate — Tizden", send: "Ugratmak", cache: "Keş", clear: "Keşi arassalamak", err: "Ýalňyşlyk", search: "Kanal gözlemek", hideTitle: "Kanallary gizlemek", hideSearch: "Gizlemek üçin kanal gözlemek" }
+  uz: { tv: "TV", fav: "Sevimli", set: "Sozlamalar", lang: "Tilni tanlash", don: "Donat", soon: "iDonate — Tez orada", send: "Yuborish", cache: "Kesh", clear: "Keshni tozalash", err: "Xato", search: "Kanal qidiring", hideTitle: "Kanallarni ko‘rsatmaslik", hideSearch: "Yashirish uchun kanal qidirish", sizeTitle: "Tugmalar va hajm" },
+  uz_cyr: { tv: "ТВ", fav: "Севимли", set: "Созламалар", lang: "Тилни танлаш", don: "Донат", soon: "iDonate — Тез орада", send: "Юбориш", cache: "Кэш", clear: "Кэшни тозалаш", err: "Хато", search: "Канал қидиринг", hideTitle: "Каналларни кўрсатмаслик", hideSearch: "Яшириш учун канал қидириш", sizeTitle: "Тугмалар ва ҳажм" },
+  kaa: { tv: "TV", fav: "Súyikli", set: "Sazlawlar", lang: "Tildi tańlaw", don: "Donat", soon: "iDonate — Jaqın arada", send: "Jiberiw", cache: "Kesh", clear: "Keshti tazalaw", err: "Qáte", search: "Kanal izleń", hideTitle: "Kanallardı kórsetbew", hideSearch: "Jasırıw ushın kanal izlew", sizeTitle: "Túymeler hám kólem" },
+  kaa_cyr: { tv: "ТВ", fav: "Сүйикли", set: "Сазлаўлар", lang: "Тилди таңлаў", don: "Донат", soon: "iDonate — Жақын арада", send: "Жибериў", cache: "Кеш", clear: "Кешти тазалаў", err: "Қәте", search: "Канал излең", hideTitle: "Каналларды көрсетпеў", hideSearch: "Жасырыў ушын канал излеў", sizeTitle: "Түймелер ҳәм көлем" },
+  ru: { tv: "ТВ", fav: "Избранное", set: "Настройки", lang: "Выбор языка", don: "Донат", soon: "iDonate — Скоро", send: "Отправить", cache: "Кэш", clear: "Очистить кэш", err: "Ошибка", search: "Ищите канал", hideTitle: "Скрывать каналы", hideSearch: "Поиск канала для скрытия", sizeTitle: "Размер кнопок" },
+  en: { tv: "TV", fav: "Favorites", set: "Settings", lang: "Select language", don: "Donate", soon: "iDonate — Coming soon", send: "Send", cache: "Cache", clear: "Clear cache", err: "Error", search: "Search channel", hideTitle: "Hide channels", hideSearch: "Search channel to hide", sizeTitle: "Button size" }
 };
 
 const BLOCKED_PATTERNS = [
   /xxx/i, /porn/i, /sex/i, /erotic/i, /adult/i, /18\+/i, /nsfw/i, /hentai/i, /cam/i, /onlyfans/i,
-  /uyatsiz/i, /порно/i, /секс/i, /эротик/i, /клубнич/i,
-  /объявлен/i, /обновлен/i, /реклам/i, /promo/i, /ads/i, /advert/i, /banner/i,
-  /info/i, /инфо/i, /android/i, /андроид/i, /посмотри/i, /внимание/i, /важно/i
+  /uyatsiz/i, /порно/i, /секс/i, /эротик/i, /клубнич/i
 ];
 
 function isAutoBlocked(name, url) {
@@ -757,7 +783,34 @@ let channels = [], mode = "all", visible = BATCH_SIZE, currentCh = null, hls = n
 let lang = localStorage.getItem("shakon_lang") || "uz";
 let favs = JSON.parse(localStorage.getItem("shakon_favs") || "[]");
 let hiddenUrls = JSON.parse(localStorage.getItem("shakon_hidden") || "[]");
+let uiScale = Number(localStorage.getItem("shakon_ui_scale") || "1.0");
 let brightness = 1.0, hudTimer = null, sheetOpen = false;
+
+function applyUiScale() {
+  uiScale = Math.max(0.8, Math.min(1.4, Number(uiScale.toFixed(2))));
+  localStorage.setItem("shakon_ui_scale", String(uiScale));
+  document.documentElement.style.setProperty("--ui-scale", String(uiScale));
+  document.getElementById("ui-scale-val").textContent = Math.round(uiScale * 100) + "%";
+}
+function stepUiScale(delta) {
+  uiScale += delta;
+  applyUiScale();
+}
+
+function expandSearch() {
+  const pill = document.getElementById("search-pill");
+  pill.classList.remove("collapsed");
+  const inp = document.getElementById("search");
+  setTimeout(() => inp.focus(), 40);
+  toast("Kanal qidiring");
+}
+function collapseSearch() {
+  const inp = document.getElementById("search");
+  inp.value = "";
+  document.getElementById("search-pill").classList.add("collapsed");
+  visible = BATCH_SIZE;
+  renderGrid();
+}
 
 function t() { return I18N[lang] || I18N.uz; }
 function toast(m) {
@@ -770,6 +823,7 @@ function renderLang() {
   const d = t();
   document.getElementById("search").placeholder = d.search;
   document.getElementById("hide-search").placeholder = d.hideSearch;
+  document.getElementById("lbl-ui-size").textContent = d.sizeTitle;
   document.getElementById("lbl-hide-channels").textContent = d.hideTitle;
   document.getElementById("nav-tv").textContent = d.tv;
   document.getElementById("nav-fav").textContent = d.fav;
@@ -791,9 +845,7 @@ function renderLang() {
     b.onclick = () => {
       lang = item.id;
       localStorage.setItem("shakon_lang", lang);
-      renderLang();
-      renderGrid();
-      renderHiddenManager();
+      renderLang(); renderGrid(); renderHiddenManager();
     };
     box.appendChild(b);
   });
@@ -817,32 +869,45 @@ function parseM3U(text) {
   return list;
 }
 
+async function fetchWithTimeout(url, ms = 7000) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), ms);
+  try {
+    const res = await fetch(url, { signal: ctrl.signal });
+    clearTimeout(timer);
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    return await res.text();
+  } catch (e) {
+    clearTimeout(timer);
+    throw e;
+  }
+}
+
 async function loadChannels(force = false) {
   try {
-    const cached = JSON.parse(localStorage.getItem("shakon_cache_v12") || "[]");
+    const cached = JSON.parse(localStorage.getItem("shakon_cache_v13") || "[]");
     const cleanCached = cached.filter(c => !isAutoBlocked(c.name, c.url));
     if (cleanCached.length && !channels.length) {
       channels = cleanCached;
-      renderGrid();
-      renderHiddenManager();
+      renderGrid(); renderHiddenManager();
     }
   } catch (_) {}
 
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 8000);
-  try {
-    const res = await fetch(PLAYLIST_URL + (force ? "&t=" + Date.now() : ""), { signal: ctrl.signal });
-    clearTimeout(timer);
-    const parsed = parseM3U(await res.text());
-    if (parsed.length) {
-      channels = parsed;
-      localStorage.setItem("shakon_cache_v12", JSON.stringify(parsed.slice(0, 3000)));
-      renderGrid();
-      renderHiddenManager();
-    }
-  } catch (_) {
-    clearTimeout(timer);
-    if (!channels.length) document.getElementById("grid").innerHTML = '<div class="empty">↻</div>';
+  for (const baseUrl of PLAYLIST_URLS) {
+    try {
+      const sep = baseUrl.includes("?") ? "&" : "?";
+      const txt = await fetchWithTimeout(baseUrl + (force ? sep + "t=" + Date.now() : ""));
+      const parsed = parseM3U(txt);
+      if (parsed.length) {
+        channels = parsed;
+        localStorage.setItem("shakon_cache_v13", JSON.stringify(parsed.slice(0, 3000)));
+        renderGrid(); renderHiddenManager();
+        return;
+      }
+    } catch (_) {}
+  }
+  if (!channels.length) {
+    document.getElementById("grid").innerHTML = '<div class="empty">Pleylist yuklanmadi — ↻ bosing</div>';
   }
 }
 
@@ -851,7 +916,6 @@ function toggleHideChannel(url) {
   hiddenUrls = isHidden(url) ? hiddenUrls.filter(u => u !== url) : [...hiddenUrls, url];
   localStorage.setItem("shakon_hidden", JSON.stringify(hiddenUrls));
   renderGrid(); renderHiddenManager();
-  toast(isHidden(url) ? "Yashirildi" : "Yoqildi");
 }
 function clearHiddenChannels() {
   hiddenUrls = [];
@@ -922,14 +986,6 @@ function renderGrid() {
   }
 }
 
-function runSearch() {
-  visible = BATCH_SIZE;
-  if (mode === "settings") setMode("all");
-  else renderGrid();
-  const q = document.getElementById("search").value.trim();
-  if (q) toast(q);
-}
-
 /* Player & HUD */
 function showHudTemp(ms = 3500) {
   const hud = document.getElementById("quick-hud");
@@ -937,12 +993,10 @@ function showHudTemp(ms = 3500) {
   clearTimeout(hudTimer);
   hudTimer = setTimeout(() => hud.classList.remove("show"), ms);
 }
-
 function onStageTap() {
   if (sheetOpen) { toggleSheet(false); return; }
   showHudTemp(3500);
 }
-
 function stepVolume(delta) {
   const v = document.getElementById("modal-video");
   v.volume = Math.max(0, Math.min(1, Number((v.volume + delta).toFixed(2))));
@@ -950,7 +1004,6 @@ function stepVolume(delta) {
   document.getElementById("hud-vol").textContent = Math.round(v.volume * 100) + "%";
   showHudTemp(3500);
 }
-
 function stepBrightness(delta) {
   brightness = Math.max(0.25, Math.min(1.0, Number((brightness + delta).toFixed(2))));
   document.getElementById("brightness-overlay").style.opacity = String(1 - brightness);
@@ -962,10 +1015,8 @@ function populateTracks() {
   const v = document.getElementById("modal-video");
   const audioBox = document.getElementById("audio-pills");
   const qualBox = document.getElementById("quality-pills");
-  audioBox.innerHTML = "";
-  qualBox.innerHTML = "";
+  audioBox.innerHTML = ""; qualBox.innerHTML = "";
 
-  // Audio / Til tracks
   const tracks = [];
   if (v.audioTracks && v.audioTracks.length) {
     for (let i = 0; i < v.audioTracks.length; i++) {
@@ -973,9 +1024,7 @@ function populateTracks() {
       tracks.push({ label: tr.language || tr.label || `Audio ${i + 1}`, idx: i, enabled: tr.enabled });
     }
   }
-  if (!tracks.length) {
-    tracks.push({ label: "Default", idx: -1, enabled: true });
-  }
+  if (!tracks.length) tracks.push({ label: "Default", idx: -1, enabled: true });
   tracks.forEach(tr => {
     const btn = document.createElement("button");
     btn.className = "pill" + (tr.enabled ? " active" : "");
@@ -990,7 +1039,6 @@ function populateTracks() {
     audioBox.appendChild(btn);
   });
 
-  // Sifat (HLS levels)
   const autoBtn = document.createElement("button");
   autoBtn.className = "pill active";
   autoBtn.textContent = "Auto";
@@ -1023,29 +1071,21 @@ function openChannel(ch) {
   document.getElementById("player-modal").classList.add("open");
   sheetOpen = false;
   document.getElementById("player-sheet").classList.remove("open");
-  updateSheetFav();
-  setScale("contain");
+  updateSheetFav(); setScale("contain");
 
   const v = document.getElementById("modal-video");
   if (hls) { hls.destroy(); hls = null; }
   if (window.Hls && Hls.isSupported() && ch.url.includes(".m3u8")) {
     hls = new Hls();
-    hls.loadSource(ch.url);
-    hls.attachMedia(v);
-    hls.on(Hls.Events.MANIFEST_PARSED, () => {
-      populateTracks();
-      v.play().catch(() => {});
-    });
+    hls.loadSource(ch.url); hls.attachMedia(v);
+    hls.on(Hls.Events.MANIFEST_PARSED, () => { populateTracks(); v.play().catch(() => {}); });
   } else {
-    v.src = ch.url;
-    populateTracks();
-    v.play().catch(() => {});
+    v.src = ch.url; populateTracks(); v.play().catch(() => {});
   }
   document.getElementById("play-toggle-btn").textContent = "❚❚";
   document.getElementById("live-pill-btn").classList.add("active");
   showHudTemp(2500);
 }
-
 function closeModal() {
   document.getElementById("player-modal").classList.remove("open");
   document.getElementById("player-sheet").classList.remove("open");
@@ -1056,14 +1096,12 @@ function closeModal() {
   const v = document.getElementById("modal-video");
   v.pause(); v.removeAttribute("src");
 }
-
 function togglePlay() {
   const v = document.getElementById("modal-video");
   const btn = document.getElementById("play-toggle-btn");
   if (v.paused) { v.play().catch(() => {}); btn.textContent = "❚❚"; }
   else { v.pause(); btn.textContent = "▶"; }
 }
-
 function goLive() {
   const v = document.getElementById("modal-video");
   if (hls && hls.liveSyncPosition) v.currentTime = hls.liveSyncPosition;
@@ -1073,37 +1111,28 @@ function goLive() {
   document.getElementById("live-pill-btn").classList.add("active");
   toast("LIVE");
 }
-
 function toggleSheet(force) {
   sheetOpen = typeof force === "boolean" ? force : !sheetOpen;
   document.getElementById("player-sheet").classList.toggle("open", sheetOpen);
   if (sheetOpen) populateTracks();
 }
-
 function setScale(modeScale) {
   const v = document.getElementById("modal-video");
   v.classList.remove("fit-16-9", "fit-1-1", "fit-fill");
   if (modeScale !== "contain") v.classList.add(modeScale);
-  document.querySelectorAll("#scale-pills .pill").forEach(p => {
-    p.classList.toggle("active", p.dataset.scale === modeScale);
-  });
+  document.querySelectorAll("#scale-pills .pill").forEach(p => p.classList.toggle("active", p.dataset.scale === modeScale));
 }
-
 function updateSheetFav() {
   const btn = document.getElementById("sheet-fav-btn");
   const active = currentCh && favs.includes(currentCh.url);
   btn.textContent = active ? "♥ Saqlangan" : "♥ Saqlash";
 }
-
 function toggleCurrentFav() {
   if (!currentCh) return;
   favs = favs.includes(currentCh.url) ? favs.filter(u => u !== currentCh.url) : [...favs, currentCh.url];
   localStorage.setItem("shakon_favs", JSON.stringify(favs));
-  updateSheetFav();
-  renderGrid();
-  toast(favs.includes(currentCh.url) ? "Sevimlilarga qo‘shildi" : "Olib tashlandi");
+  updateSheetFav(); renderGrid();
 }
-
 function toggleFullscreen() {
   const el = document.getElementById("player-modal");
   if (!document.fullscreenElement) el.requestFullscreen?.().catch(() => {});
@@ -1121,8 +1150,7 @@ function setMode(m) {
   const isSet = m === "settings";
   document.getElementById("tv-section").style.display = isSet ? "none" : "block";
   document.getElementById("settings-view").classList.toggle("open", isSet);
-  if (isSet) renderHiddenManager();
-  else renderGrid();
+  if (isSet) renderHiddenManager(); else renderGrid();
 }
 
 (function initDockDrag() {
@@ -1130,9 +1158,7 @@ function setMode(m) {
   const ind = document.getElementById("dock-indicator");
   const modes = ["all", "fav", "settings"];
   let dragging = false, moved = false, startX = 0, basePct = 0, currentPct = 0;
-
   function activeIdx() { return mode === "all" ? 0 : (mode === "fav" ? 1 : 2); }
-
   dock.addEventListener("pointerdown", e => {
     dragging = true; moved = false; dock.classList.add("dragging");
     startX = e.clientX; basePct = activeIdx() * 100; currentPct = basePct;
@@ -1164,7 +1190,7 @@ function sendDonateToBot() {
   window.open("https://t.me/Qaraken_TV_bot?start=donate", "_blank", "noopener");
 }
 function clearCacheAndReload() {
-  localStorage.removeItem("shakon_cache_v12");
+  localStorage.removeItem("shakon_cache_v13");
   toast("Kesh tozalandi");
   loadChannels(true);
 }
@@ -1173,9 +1199,9 @@ function copyBrokenReport() {
   navigator.clipboard?.writeText(`${currentCh.name}\n${currentCh.url}`).then(() => toast("Nusxalandi")).catch(() => {});
 }
 
-document.getElementById("search").addEventListener("keydown", e => { if (e.key === "Enter") runSearch(); });
 document.getElementById("search").oninput = () => { visible = BATCH_SIZE; renderGrid(); };
 document.getElementById("hide-search").oninput = () => renderHiddenManager();
+applyUiScale();
 renderLang();
 loadChannels(false);
 </script>
