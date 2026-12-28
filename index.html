@@ -1,64 +1,95 @@
 <!DOCTYPE html>
-<html>
+<html lang="uz">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shakon TV Pro</title>
+<meta name="theme-color" content="#0b0f19">
+<title>Shakon TV Pro v2.0</title>
 
 <style>
+:root {
+  --bg: #070b14;
+  --glass: rgba(15, 23, 42, 0.58);
+  --glass-strong: rgba(15, 23, 42, 0.82);
+  --border: rgba(148, 163, 184, 0.18);
+  --accent: #38bdf8;
+  --accent-2: #22c55e;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
 body {
   margin: 0;
-  font-family: 'Segoe UI', sans-serif;
-  background: #0b0f19;
-  color: white;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.16), transparent 40%),
+    radial-gradient(circle at 85% 20%, rgba(99, 102, 241, 0.14), transparent 45%),
+    var(--bg);
+  color: var(--text);
+  min-height: 100vh;
   -webkit-user-select: none;
 }
 
 header {
-  background: #0f172a;
-  padding: 14px;
-  text-align: center;
-  font-weight: bold;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--glass-strong);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  font-weight: 800;
   font-size: 16px;
-  letter-spacing: 1px;
-  border-bottom: 1px solid #1e293b;
+  letter-spacing: 0.8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
-#search {
-  width: 90%;
-  margin: 12px auto;
-  display: block;
-  padding: 12px;
-  border-radius: 8px;
-  border: 1px solid #1e293b;
-  background: #0f172a;
-  color: white;
-  outline: none;
-  font-size: 14px;
-}
-
-#search:focus {
-  border-color: #3b82f6;
+.now-playing-badge {
+  font-size: 12px;
+  color: var(--accent);
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  padding: 4px 10px;
+  border-radius: 999px;
+  max-width: 52%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .video-container {
   position: relative;
   width: 100%;
-  max-height: 230px;
-  background: black;
+  max-height: 245px;
+  background: #000;
+  border-bottom: 1px solid var(--border);
 }
 
 video {
   width: 100%;
   height: 100%;
-  max-height: 230px;
+  max-height: 245px;
   display: block;
+  background: #000;
 }
 
 .video-container.tv-fullscreen {
   position: fixed;
-  top: 0;
-  left: 0;
+  inset: 0;
   width: 100vw;
   height: 100vh;
   max-height: 100vh;
@@ -70,119 +101,263 @@ video {
   height: 100vh;
 }
 
-.exit-fs-btn {
-  display: none;
+.player-overlay {
   position: absolute;
-  top: 15px;
-  right: 15px;
-  background: rgba(239, 68, 68, 0.9);
-  color: white;
-  border: none;
-  padding: 10px 16px;
-  border-radius: 6px;
-  font-weight: bold;
-  cursor: pointer;
-  z-index: 100000;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+  z-index: 12;
 }
 
-.fullscreen-btn {
+.status-pill {
+  pointer-events: auto;
+  background: var(--glass-strong);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 11px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  display: none;
+}
+
+.player-controls {
   position: absolute;
   bottom: 10px;
   right: 10px;
-  background: rgba(15, 23, 42, 0.8);
-  color: #3b82f6;
-  border: 1px solid #3b82f6;
-  padding: 8px 12px;
-  border-radius: 6px;
+  display: flex;
+  gap: 8px;
+  z-index: 12;
+}
+
+.glass-btn {
+  background: var(--glass-strong);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 7px 11px;
+  border-radius: 10px;
   font-size: 12px;
+  font-weight: 600;
   cursor: pointer;
-  z-index: 10;
-  font-weight: bold;
+}
+
+.glass-btn:active {
+  transform: scale(0.96);
+}
+
+.exit-fs-btn {
+  display: none;
+  background: rgba(239, 68, 68, 0.88);
+  border-color: rgba(248, 113, 113, 0.5);
+  color: #fff;
+}
+
+select.quality-select {
+  background: var(--glass-strong);
+  backdrop-filter: blur(12px);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 6px 8px;
+  font-size: 12px;
+  outline: none;
+}
+
+.controls-panel {
+  padding: 12px 12px 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#search {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: var(--text);
+  outline: none;
+  font-size: 14px;
+}
+
+#search:focus {
+  border-color: var(--accent);
+}
+
+.categories {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  scrollbar-width: none;
+}
+
+.categories::-webkit-scrollbar {
+  display: none;
+}
+
+.cat-btn {
+  flex: 0 0 auto;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--glass);
+  backdrop-filter: blur(10px);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cat-btn.active {
+  color: #070b14;
+  background: var(--accent);
+  border-color: var(--accent);
 }
 
 #channels {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 12px;
-  padding: 12px;
+  padding: 10px 12px 28px;
 }
 
-/* Rasmdagi kabi chiroyli to'rtburchak kartochkalar */
 .channel {
-  background: #0f172a;
-  border-radius: 12px;
+  position: relative;
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 16px;
   text-align: center;
   cursor: pointer;
-  border: 1px solid #1e293b;
-  font-size: 13px;
+  border: 1px solid var(--border);
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
-  transition: transform 0.2s;
+  transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .channel:active {
-  transform: scale(0.96);
-  background: #1e293b;
+  transform: scale(0.97);
 }
 
-/* To'rtburchak logotip konteyneri */
+.channel.active {
+  border-color: var(--accent-2);
+  box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.45), 0 10px 24px rgba(34, 197, 94, 0.15);
+}
+
+.fav-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 4;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: rgba(2, 6, 23, 0.72);
+  color: #cbd5e1;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fav-btn.active {
+  color: #fb7185;
+  border-color: rgba(251, 113, 133, 0.5);
+}
+
 .logo-container {
   width: 100%;
-  aspect-ratio: 16 / 10; 
-  background: #020617;
+  aspect-ratio: 16 / 10;
+  background: rgba(2, 6, 23, 0.72);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 12px;
-  box-sizing: border-box;
-  border-bottom: 1px solid #1e293b;
-  position: relative;
+  border-bottom: 1px solid var(--border);
 }
 
-/* Orqa fonda silliq ochilish animatsiyasi */
 .logo-container img {
   max-width: 100%;
   max-height: 100%;
-  object-fit: contain; 
+  object-fit: contain;
   opacity: 0;
-  transition: opacity 0.3s ease-in-out;
+  transition: opacity 0.25s ease-in-out;
 }
 
 .logo-container img.loaded {
   opacity: 1;
 }
 
+.channel-meta {
+  padding: 9px 10px;
+}
+
 .channel-name {
-  padding: 10px;
+  font-size: 13px;
   font-weight: 600;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  color: #e2e8f0;
+}
+
+.channel-group {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .loading {
   text-align: center;
-  padding: 20px;
+  padding: 28px 16px;
   font-size: 14px;
-  color: #94a3b8;
+  color: var(--muted);
 }
 </style>
 </head>
 
 <body>
 
-<header>📺 SHAKON TV</header>
+<header>
+  <div class="brand">📺 SHAKON TV PRO</div>
+  <div class="now-playing-badge" id="now-playing">Kanal tanlanmagan</div>
+</header>
 
 <div class="video-container" id="v-container">
   <video id="player" controls autoplay muted playsinline></video>
-  <button class="fullscreen-btn" id="fs-btn" onclick="toggleTVFullscreen()">🔲 Katta Ekran</button>
-  <button class="exit-fs-btn" id="exit-btn" onclick="toggleTVFullscreen()">❌ Chiqish</button>
+
+  <div class="player-overlay">
+    <div class="status-pill" id="status-pill"></div>
+  </div>
+
+  <div class="player-controls">
+    <select class="quality-select" id="quality-select" title="Sifat" onchange="changeQuality(this.value)">
+      <option value="-1">Avto</option>
+    </select>
+    <button class="glass-btn" id="fs-btn" onclick="toggleTVFullscreen()">🔲 Katta Ekran</button>
+    <button class="glass-btn exit-fs-btn" id="exit-btn" onclick="toggleTVFullscreen()">❌ Chiqish</button>
+  </div>
 </div>
 
-<input type="text" id="search" placeholder="Kanal nomini qidirish...">
+<div class="controls-panel">
+  <input type="text" id="search" placeholder="Kanal nomini qidirish...">
+  <div class="categories" id="categories"></div>
+</div>
 
 <div id="loading" class="loading">Kanallar yuklanmoqda...</div>
 <div id="channels"></div>
@@ -190,108 +365,280 @@ video {
 <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
 
 <script>
-const playlistURL = "https://raw.githubusercontent.com/Dimonovich/TV/Dimonovich/FREE/TV?m3u8";
-let channels = [];
-let video = document.getElementById("player");
-let container = document.getElementById("v-container");
-let fsBtn = document.getElementById("fs-btn");
-let exitBtn = document.getElementById("exit-btn");
-let hls = null;
+const PLAYLIST_URLS = [
+  "https://raw.githubusercontent.com/Dimonovich/TV/Dimonovich/FREE/TV?m3u8",
+  "https://iptv-org.github.io/iptv/index.m3u"
+];
 
-// Sifati yuqori standart TV logotip
 const defaultLogo = "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?q=80&w=200&auto=format&fit=crop";
-const adKeywords = ["обновление", "android tv", "free tv", "info", "посмотри", "t.me", "t.me/", "telegram", "vip-", "чат", "reklama", "реклама"];
+const adKeywords = ["обновление", "android tv", "free tv", "info", "посмотри", "t.me", "telegram", "vip-", "чат", "reklama", "реклама"];
 
-function play(url){
-  if (hls) hls.destroy();
+const video = document.getElementById("player");
+const container = document.getElementById("v-container");
+const fsBtn = document.getElementById("fs-btn");
+const exitBtn = document.getElementById("exit-btn");
+const statusPill = document.getElementById("status-pill");
+const qualitySelect = document.getElementById("quality-select");
+const nowPlayingEl = document.getElementById("now-playing");
+
+let channels = [];
+let activeCategory = "Hammasi";
+let activeUrl = "";
+let hls = null;
+let retryCount = 0;
+
+let favorites = JSON.parse(localStorage.getItem("shakon_favs") || "[]");
+let lastChannelUrl = localStorage.getItem("shakon_last_url") || "";
+
+function setStatus(msg, show = true) {
+  statusPill.textContent = msg;
+  statusPill.style.display = show ? "block" : "none";
+}
+
+function resetQualitySelect() {
+  qualitySelect.innerHTML = '<option value="-1">Avto</option>';
+}
+
+function changeQuality(levelIndex) {
+  if (!hls) return;
+  hls.currentLevel = Number(levelIndex);
+}
+
+function play(url, name = "Kanal", isRetry = false) {
+  activeUrl = url;
+  if (!isRetry) retryCount = 0;
+
+  localStorage.setItem("shakon_last_url", url);
+  nowPlayingEl.textContent = name;
+  setStatus("Yuklanmoqda...");
+
+  if (hls) {
+    hls.destroy();
+    hls = null;
+  }
+
   video.muted = false;
   video.volume = 1.0;
+  resetQualitySelect();
 
   if (Hls.isSupported()) {
-    hls = new Hls();
+    hls = new Hls({ enableWorker: true, lowLatencyMode: true });
     hls.loadSource(url);
     hls.attachMedia(video);
-    hls.on(Hls.Events.MANIFEST_PARSED, () => {
-      video.play();
-      window.scrollTo(0,0);
+
+    hls.on(Hls.Events.MANIFEST_PARSED, (_, data) => {
+      setStatus("Jonli efir", true);
+      setTimeout(() => setStatus("", false), 2000);
+
+      if (data.levels && data.levels.length > 1) {
+        data.levels.forEach((lvl, idx) => {
+          const opt = document.createElement("option");
+          opt.value = idx;
+          opt.textContent = lvl.height ? `${lvl.height}p` : `Stream ${idx + 1}`;
+          qualitySelect.appendChild(opt);
+        });
+      }
+
+      video.play().catch(() => {});
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
-  } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+
+    hls.on(Hls.Events.ERROR, (_, data) => {
+      if (!data.fatal) return;
+
+      if (retryCount < 3) {
+        retryCount++;
+        setStatus(`Qayta ulanilmoqda (${retryCount}/3)...`);
+        setTimeout(() => play(url, name, true), 1500);
+      } else {
+        setStatus("Kanal vaqtincha ishlamayapti");
+      }
+    });
+  } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
     video.src = url;
-    video.play();
+    video.play().catch(() => {});
+    setStatus("", false);
   }
+
+  highlightActiveCard();
+}
+
+function highlightActiveCard() {
+  document.querySelectorAll(".channel").forEach(card => {
+    card.classList.toggle("active", card.dataset.url === activeUrl);
+  });
 }
 
 function toggleTVFullscreen() {
-  if (!container.classList.contains("tv-fullscreen")) {
-    container.classList.add("tv-fullscreen");
-    exitBtn.style.display = "block";
-    fsBtn.style.display = "none";
-  } else {
-    container.classList.remove("tv-fullscreen");
-    exitBtn.style.display = "none";
-    fsBtn.style.display = "block";
+  const enter = !container.classList.contains("tv-fullscreen");
+  container.classList.toggle("tv-fullscreen", enter);
+  exitBtn.style.display = enter ? "inline-block" : "none";
+  fsBtn.style.display = enter ? "none" : "inline-block";
+
+  if (screen.orientation && screen.orientation.lock) {
+    if (enter) {
+      screen.orientation.lock("landscape").catch(() => {});
+    } else if (screen.orientation.unlock) {
+      screen.orientation.unlock();
+    }
   }
 }
 
-fetch(playlistURL)
-.then(res => res.text())
-.then(data => {
-  let lines = data.split("\n");
+function parseM3U(text, limit = 1500) {
+  const lines = text.split("\n");
   let currentName = "";
   let currentLogo = "";
+  let currentGroup = "Umumiy";
+  const parsed = [];
 
-  lines.forEach(line => {
+  for (let line of lines) {
     line = line.trim();
-    if(line.startsWith("#EXTINF")){
-      let parts = line.split(",");
-      currentName = parts[1] || "Kanal";
-      
-      let logoMatch = line.match(/tvg-logo="([^"]+)"/);
-      currentLogo = logoMatch ? logoMatch[1] : "";
-    }
-    else if(line.startsWith("http")){
-      if(line.includes(".m3u8") || line.includes(".mp4")){
-        let lowerName = currentName.toLowerCase();
-        let isAd = adKeywords.some(keyword => lowerName.includes(keyword));
+    if (line.startsWith("#EXTINF")) {
+      const parts = line.split(",");
+      currentName = (parts[1] || "Kanal").trim();
 
-        if (!isAd && currentName !== "") {
-          channels.push({ name: currentName, url: line, logo: currentLogo });
+      const logoMatch = line.match(/tvg-logo="([^"]+)"/);
+      currentLogo = logoMatch ? logoMatch[1] : "";
+
+      const groupMatch = line.match(/group-title="([^"]+)"/);
+      currentGroup = groupMatch && groupMatch[1].trim() ? groupMatch[1].trim() : "Umumiy";
+    } else if (line.startsWith("http")) {
+      if (line.includes(".m3u8") || line.includes(".mp4")) {
+        const lowerName = currentName.toLowerCase();
+        const isAd = adKeywords.some(k => lowerName.includes(k));
+        if (!isAd && currentName) {
+          parsed.push({
+            name: currentName,
+            url: line,
+            logo: currentLogo,
+            group: currentGroup
+          });
+          if (parsed.length >= limit) break;
         }
         currentName = "";
         currentLogo = "";
+        currentGroup = "Umumiy";
       }
     }
+  }
+  return parsed;
+}
+
+async function loadPlaylists() {
+  let loaded = [];
+  for (let i = 0; i < PLAYLIST_URLS.length; i++) {
+    try {
+      const res = await fetch(PLAYLIST_URLS[i]);
+      if (!res.ok) continue;
+      const text = await res.text();
+      loaded = parseM3U(text, i === 0 ? 1500 : 400);
+      if (loaded.length > 0) break;
+    } catch (_) {}
+  }
+
+  // Dublikatlarni olib tashlash
+  const seen = new Set();
+  channels = loaded.filter(ch => {
+    if (seen.has(ch.url)) return false;
+    seen.add(ch.url);
+    return true;
   });
 
-  document.getElementById("loading").style.display = "none";
-  showChannels(channels);
-});
+  document.getElementById("loading").style.display = channels.length ? "none" : "block";
+  if (!channels.length) {
+    document.getElementById("loading").textContent = "Playlist yuklab bo‘lmadi.";
+    return;
+  }
 
-function showChannels(list){
-  let chContainer = document.getElementById("channels");
-  chContainer.innerHTML = "";
-  
-  list.forEach(ch => {
-    let div = document.createElement('div');
-    div.className = 'channel';
-    div.onclick = () => play(ch.url);
+  renderCategories();
+  applyFilters();
 
-    let imgURL = ch.logo ? ch.logo : defaultLogo;
+  if (lastChannelUrl) {
+    const found = channels.find(c => c.url === lastChannelUrl);
+    if (found) nowPlayingEl.textContent = "Oxirgi: " + found.name;
+  }
+}
 
-    div.innerHTML = `
-      <div class="logo-container">
-        <img src="${imgURL}" loading="lazy" onload="this.classList.add('loaded')" onerror="this.src='${defaultLogo}'">
-      </div>
-      <div class="channel-name">${ch.name}</div>
-    `;
-    chContainer.appendChild(div);
+function renderCategories() {
+  const catBox = document.getElementById("categories");
+  const groups = new Set(["Hammasi", "Sevimlilar"]);
+  channels.forEach(c => groups.add(c.group));
+
+  catBox.innerHTML = "";
+  [...groups].slice(0, 14).forEach(cat => {
+    const btn = document.createElement("button");
+    btn.className = "cat-btn" + (cat === activeCategory ? " active" : "");
+    btn.textContent = cat === "Sevimlilar" ? "❤️ Sevimlilar" : cat;
+    btn.onclick = () => {
+      activeCategory = cat;
+      renderCategories();
+      applyFilters();
+    };
+    catBox.appendChild(btn);
   });
 }
 
-document.getElementById('search').oninput = (e) => {
-  let val = e.target.value.toLowerCase();
-  showChannels(channels.filter(ch => ch.name.toLowerCase().includes(val)));
-};
+function toggleFavorite(e, url) {
+  e.stopPropagation();
+  if (favorites.includes(url)) {
+    favorites = favorites.filter(u => u !== url);
+  } else {
+    favorites.push(url);
+  }
+  localStorage.setItem("shakon_favs", JSON.stringify(favorites));
+  applyFilters();
+}
+
+function applyFilters() {
+  const q = document.getElementById("search").value.trim().toLowerCase();
+  const filtered = channels.filter(ch => {
+    const matchesSearch = !q || ch.name.toLowerCase().includes(q);
+    const matchesCat =
+      activeCategory === "Hammasi" ||
+      (activeCategory === "Sevimlilar" && favorites.includes(ch.url)) ||
+      ch.group === activeCategory;
+    return matchesSearch && matchesCat;
+  });
+  showChannels(filtered);
+}
+
+function showChannels(list) {
+  const containerEl = document.getElementById("channels");
+  containerEl.innerHTML = "";
+
+  if (!list.length) {
+    containerEl.innerHTML = '<div class="loading" style="grid-column:1/-1">Mos kanal topilmadi.</div>';
+    return;
+  }
+
+  list.forEach(ch => {
+    const card = document.createElement("div");
+    card.className = "channel" + (ch.url === activeUrl ? " active" : "");
+    card.dataset.url = ch.url;
+    card.onclick = () => play(ch.url, ch.name);
+
+    const isFav = favorites.includes(ch.url);
+    const imgURL = ch.logo || defaultLogo;
+
+    card.innerHTML = `
+      <button class="fav-btn ${isFav ? "active" : ""}" title="Sevimli">♥</button>
+      <div class="logo-container">
+        <img src="${imgURL}" loading="lazy" onload="this.classList.add('loaded')" onerror="this.src='${defaultLogo}'">
+      </div>
+      <div class="channel-meta">
+        <div class="channel-name">${ch.name}</div>
+        <div class="channel-group">${ch.group}</div>
+      </div>
+    `;
+
+    card.querySelector(".fav-btn").onclick = (e) => toggleFavorite(e, ch.url);
+    containerEl.appendChild(card);
+  });
+}
+
+document.getElementById("search").oninput = applyFilters;
+
+loadPlaylists();
 </script>
 
 </body>
