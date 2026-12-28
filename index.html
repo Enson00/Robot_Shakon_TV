@@ -11,7 +11,7 @@
   --bg: #050a14;
   --glass: rgba(255, 255, 255, 0.14);
   --glass-strong: rgba(255, 255, 255, 0.25);
-  --glass-dark: rgba(10, 18, 36, 0.90);
+  --glass-dark: rgba(10, 18, 36, 0.92);
   --border: rgba(255, 255, 255, 0.32);
   --highlight: rgba(255, 255, 255, 0.52);
   --accent: #2589f5;
@@ -130,22 +130,11 @@ body {
 }
 .search-btn:active { transform: scale(0.96); }
 
-.cats { display: flex; gap: 10px; padding: 14px 14px 8px; }
-.cat-btn {
-  padding: 13px 24px;
-  border-radius: 999px;
-  color: #fff;
-  font-size: 15px;
-  font-weight: 800;
-  background: linear-gradient(135deg, #38bdf8, #2563eb);
-  border: 1px solid rgba(255,255,255,0.35);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 10px 24px rgba(37, 99, 235, 0.38);
-}
 .meta-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 6px 14px 14px;
+  padding: 12px 14px 14px;
   font-size: 14px;
   color: var(--muted);
 }
@@ -224,6 +213,7 @@ body {
 .card-name { font-size: 14.5px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .badge { font-size: 11.5px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,0.16); }
 
+/* Settings */
 .settings-view { display: none; padding: 14px; gap: 14px; flex-direction: column; }
 .settings-view.open { display: flex; }
 .panel { border-radius: 26px; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
@@ -328,6 +318,7 @@ body {
   color: #bbf7d0;
 }
 
+/* Liquid Glass Dock */
 .dock {
   position: fixed;
   left: 14px;
@@ -376,17 +367,57 @@ body {
 }
 .dock button.active { color: #fff; }
 
-#player-modal { position: fixed; inset: 0; z-index: 9999; background: #000; display: none; }
-#player-modal.open { display: block; }
-#modal-video { width: 100%; height: 100%; object-fit: contain; }
+/* Player modal */
+#player-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #000;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+#player-modal.open { display: flex; }
+.video-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+#modal-video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.22s ease, filter 0.2s ease;
+}
+#modal-video.fit-16-9 { aspect-ratio: 16 / 9; height: auto; object-fit: cover; }
+#modal-video.fit-1-1 { aspect-ratio: 1 / 1; width: min(100vw, 100vh); height: auto; object-fit: cover; }
+#modal-video.fit-fill { width: 100%; height: 100%; object-fit: cover; }
+
+.brightness-overlay {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 9998;
+  transition: opacity 0.2s ease;
+}
+
 .modal-top {
   position: absolute;
   top: 0; left: 0; right: 0;
+  z-index: 10002;
   padding: 14px;
   display: flex;
   align-items: center;
   gap: 12px;
-  background: linear-gradient(180deg, rgba(0,0,0,0.75), transparent);
+  background: linear-gradient(180deg, rgba(0,0,0,0.78), transparent);
+  transition: opacity 0.25s ease;
 }
 .icon-btn {
   color: #fff;
@@ -397,6 +428,145 @@ body {
   cursor: pointer;
 }
 .icon-btn span { position: relative; z-index: 1; }
+
+/* Quick Volume & Brightness HUD (2-3s / 3-4s auto-hide) */
+.quick-hud {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10003;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+}
+.quick-hud.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+.hud-box {
+  background: rgba(12, 19, 36, 0.88);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 20px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 64px;
+}
+.hud-btn {
+  width: 44px;
+  height: 36px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.25);
+  background: rgba(255,255,255,0.14);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.hud-val {
+  font-size: 12px;
+  font-weight: 800;
+  color: #7dd3fc;
+}
+
+/* Player settings sheet (rasmdagidek) */
+.player-sheet {
+  position: fixed;
+  left: 14px;
+  right: 14px;
+  bottom: 84px;
+  z-index: 10005;
+  background: rgba(12, 20, 38, 0.96);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(255,255,255,0.22);
+  border-radius: 28px;
+  padding: 18px;
+  display: none;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.75);
+}
+.player-sheet.open { display: flex; }
+.sheet-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.sheet-label { font-size: 15px; font-weight: 800; }
+.sheet-title { font-size: 14px; color: var(--muted); font-weight: 700; }
+.pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill {
+  padding: 10px 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.22);
+  background: rgba(255,255,255,0.10);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pill.active {
+  background: linear-gradient(135deg, #38bdf8, #2563eb);
+  border-color: rgba(255,255,255,0.45);
+}
+.save-pill {
+  padding: 10px 18px;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.25);
+  background: rgba(255,255,255,0.14);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* Bottom player bar */
+.player-bottom {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 10002;
+  padding: 12px 16px calc(14px + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: linear-gradient(0deg, rgba(0,0,0,0.88), transparent);
+}
+.p-ctrl-btn {
+  width: 48px; height: 48px;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.25);
+  background: rgba(255,255,255,0.14);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.live-pill {
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(248,113,113,0.55);
+  background: rgba(239,68,68,0.25);
+  color: #fecaca;
+  font-size: 13px;
+  font-weight: 900;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+}
+.live-pill.active {
+  background: #ef4444;
+  color: #fff;
+}
+.p-right { display: flex; align-items: center; gap: 10px; }
 
 .toast {
   position: fixed;
@@ -419,6 +589,8 @@ body {
 </head>
 <body>
 
+<div class="brightness-overlay" id="brightness-overlay"></div>
+
 <div class="top-bar">
   <div class="brand-glass"><span>Shakon TV</span></div>
   <div class="search-box liquid-glass">
@@ -429,7 +601,6 @@ body {
 </div>
 
 <div id="tv-section">
-  <div class="cats" id="cats"></div>
   <div class="meta-row">
     <span id="status-text">0</span>
     <div class="meta-right">
@@ -482,10 +653,58 @@ body {
 </nav>
 
 <div id="player-modal">
-  <video id="modal-video" autoplay playsinline controls></video>
-  <div class="modal-top">
+  <div class="modal-top" id="modal-top">
     <button class="icon-btn liquid-glass" onclick="closeModal()"><span>✕</span></button>
     <div id="m-title" style="font-weight:800;font-size:16px;">Kanal</div>
+  </div>
+
+  <div class="video-stage" id="video-stage" onclick="onStageTap()">
+    <video id="modal-video" autoplay playsinline></video>
+  </div>
+
+  <div class="quick-hud" id="quick-hud" onclick="event.stopPropagation()">
+    <div class="hud-box">
+      <button class="hud-btn" onclick="stepVolume(0.1)">🔊+</button>
+      <span class="hud-val" id="hud-vol">100%</span>
+      <button class="hud-btn" onclick="stepVolume(-0.1)">🔉-</button>
+    </div>
+    <div class="hud-box">
+      <button class="hud-btn" onclick="stepBrightness(0.1)">☀+</button>
+      <span class="hud-val" id="hud-bright">100%</span>
+      <button class="hud-btn" onclick="stepBrightness(-0.1)">🌙-</button>
+    </div>
+  </div>
+
+  <div class="player-sheet" id="player-sheet" onclick="event.stopPropagation()">
+    <div class="sheet-row">
+      <span class="sheet-label">Sevimlilar</span>
+      <button class="save-pill" id="sheet-fav-btn" onclick="toggleCurrentFav()">♥ Saqlash</button>
+    </div>
+    <div>
+      <div class="sheet-title">Audio / Til</div>
+      <div class="pill-row" id="audio-pills" style="margin-top:8px;"></div>
+    </div>
+    <div>
+      <div class="sheet-title">Sifat</div>
+      <div class="pill-row" id="quality-pills" style="margin-top:8px;"></div>
+    </div>
+    <div>
+      <div class="sheet-title">Masshtab</div>
+      <div class="pill-row" id="scale-pills" style="margin-top:8px;">
+        <button class="pill active" data-scale="contain" onclick="setScale('contain')">1:1</button>
+        <button class="pill" data-scale="fit-16-9" onclick="setScale('fit-16-9')">16:9</button>
+        <button class="pill" data-scale="fit-fill" onclick="setScale('fit-fill')">Fill</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="player-bottom" id="player-bottom">
+    <button class="p-ctrl-btn" id="play-toggle-btn" onclick="togglePlay()">❚❚</button>
+    <button class="live-pill active" id="live-pill-btn" onclick="goLive()">● LIVE</button>
+    <div class="p-right">
+      <button class="p-ctrl-btn" onclick="toggleSheet()">⚙</button>
+      <button class="p-ctrl-btn" onclick="toggleFullscreen()">⛶</button>
+    </div>
   </div>
 </div>
 
@@ -510,16 +729,16 @@ const LANGS = [
 ];
 
 const I18N = {
-  uz: { rec: "Tavsiya etiladi", tv: "TV", fav: "Sevimli", set: "Sozlamalar", lang: "Tilni tanlash", don: "Donat", soon: "iDonate — Tez orada", send: "Yuborish", cache: "Kesh", clear: "Keshni tozalash", err: "Xato", search: "Kanal qidirish", hideTitle: "Kanallarni ko‘rsatmaslik", hideSearch: "Yashirish uchun kanal qidirish" },
-  uz_cyr: { rec: "Тавсия этилади", tv: "ТВ", fav: "Севимли", set: "Созламалар", lang: "Тилни танлаш", don: "Донат", soon: "iDonate — Тез орада", send: "Юбориш", cache: "Кэш", clear: "Кэшни тозалаш", err: "Хато", search: "Канал қидириш", hideTitle: "Каналларни кўрсатмаслик", hideSearch: "Яшириш учун канал қидириш" },
-  kaa: { rec: "Usınıs etiledi", tv: "TV", fav: "Súyikli", set: "Sazlawlar", lang: "Tildi tańlaw", don: "Donat", soon: "iDonate — Jaqın arada", send: "Jiberiw", cache: "Kesh", clear: "Keshti tazalaw", err: "Qáte", search: "Kanal izlew", hideTitle: "Kanallardı kórsetbew", hideSearch: "Jasırıw ushın kanal izlew" },
-  kaa_cyr: { rec: "Усыныс етиледи", tv: "ТВ", fav: "Сүйикли", set: "Сазлаўлар", lang: "Тилди таңлаў", don: "Донат", soon: "iDonate — Жақын арада", send: "Жибериў", cache: "Кеш", clear: "Кешти тазалаў", err: "Қәте", search: "Канал излеў", hideTitle: "Каналларды көрсетпеў", hideSearch: "Жасырыў ушын канал излеў" },
-  ru: { rec: "Рекомендуемые", tv: "ТВ", fav: "Избранное", set: "Настройки", lang: "Выбор языка", don: "Донат", soon: "iDonate — Скоро", send: "Отправить", cache: "Кэш", clear: "Очистить кэш", err: "Ошибка", search: "Поиск канала", hideTitle: "Скрывать каналы", hideSearch: "Поиск канала для скрытия" },
-  en: { rec: "Recommended", tv: "TV", fav: "Favorites", set: "Settings", lang: "Select language", don: "Donate", soon: "iDonate — Coming soon", send: "Send", cache: "Cache", clear: "Clear cache", err: "Error", search: "Search channel", hideTitle: "Hide channels", hideSearch: "Search channel to hide" },
-  kk: { rec: "Ұсынылады", tv: "ТВ", fav: "Таңдаулы", set: "Баптаулар", lang: "Тілді таңдау", don: "Донат", soon: "iDonate — Жақында", send: "Жіберу", cache: "Кэш", clear: "Кэшті тазалау", err: "Қате", search: "Арна іздеу", hideTitle: "Арналарды жасыру", hideSearch: "Жасыру үшін арна іздеу" },
-  ky: { rec: "Сунушталат", tv: "ТВ", fav: "Тандалмалар", set: "Жөндөөлөр", lang: "Тилди тандоо", don: "Донат", soon: "iDonate — Жакында", send: "Жөнөтүү", cache: "Кэш", clear: "Кэшти тазалоо", err: "Ката", search: "Канал издөө", hideTitle: "Каналдарды жашыруу", hideSearch: "Жашыруу үчүн канал издөө" },
-  tg: { rec: "Тавсияшаванда", tv: "ТВ", fav: "Дӯстдошта", set: "Танзимот", lang: "Интихоби забон", don: "Донат", soon: "iDonate — Ба зудӣ", send: "Фиристодан", cache: "Кэш", clear: "Тоза кардани кэш", err: "Хато", search: "Ҷустуҷӯи шабака", hideTitle: "Пинҳон кардани шабакаҳо", hideSearch: "Ҷустуҷӯ барои пинҳон кардан" },
-  tk: { rec: "Maslahat berilýär", tv: "TV", fav: "Halanýanlar", set: "Sazlamalar", lang: "Dil saýlamak", don: "Donat", soon: "iDonate — Tizden", send: "Ugratmak", cache: "Keş", clear: "Keşi arassalamak", err: "Ýalňyşlyk", search: "Kanal gözlemek", hideTitle: "Kanallary gizlemek", hideSearch: "Gizlemek üçin kanal gözlemek" }
+  uz: { tv: "TV", fav: "Sevimli", set: "Sozlamalar", lang: "Tilni tanlash", don: "Donat", soon: "iDonate — Tez orada", send: "Yuborish", cache: "Kesh", clear: "Keshni tozalash", err: "Xato", search: "Kanal qidirish", hideTitle: "Kanallarni ko‘rsatmaslik", hideSearch: "Yashirish uchun kanal qidirish" },
+  uz_cyr: { tv: "ТВ", fav: "Севимли", set: "Созламалар", lang: "Тилни танлаш", don: "Донат", soon: "iDonate — Тез орада", send: "Юбориш", cache: "Кэш", clear: "Кэшни тозалаш", err: "Хато", search: "Канал қидириш", hideTitle: "Каналларни кўрсатмаслик", hideSearch: "Яшириш учун канал қидириш" },
+  kaa: { tv: "TV", fav: "Súyikli", set: "Sazlawlar", lang: "Tildi tańlaw", don: "Donat", soon: "iDonate — Jaqın arada", send: "Jiberiw", cache: "Kesh", clear: "Keshti tazalaw", err: "Qáte", search: "Kanal izlew", hideTitle: "Kanallardı kórsetbew", hideSearch: "Jasırıw ushın kanal izlew" },
+  kaa_cyr: { tv: "ТВ", fav: "Сүйикли", set: "Сазлаўлар", lang: "Тилди таңлаў", don: "Донат", soon: "iDonate — Жақын арада", send: "Жибериў", cache: "Кеш", clear: "Кешти тазалаў", err: "Қәте", search: "Канал излеў", hideTitle: "Каналларды көрсетпеў", hideSearch: "Жасырыў ушын канал излеў" },
+  ru: { tv: "ТВ", fav: "Избранное", set: "Настройки", lang: "Выбор языка", don: "Донат", soon: "iDonate — Скоро", send: "Отправить", cache: "Кэш", clear: "Очистить кэш", err: "Ошибка", search: "Поиск канала", hideTitle: "Скрывать каналы", hideSearch: "Поиск канала для скрытия" },
+  en: { tv: "TV", fav: "Favorites", set: "Settings", lang: "Select language", don: "Donate", soon: "iDonate — Coming soon", send: "Send", cache: "Cache", clear: "Clear cache", err: "Error", search: "Search channel", hideTitle: "Hide channels", hideSearch: "Search channel to hide" },
+  kk: { tv: "ТВ", fav: "Таңдаулы", set: "Баптаулар", lang: "Тілді таңдау", don: "Донат", soon: "iDonate — Жақында", send: "Жіберу", cache: "Кэш", clear: "Кэшті тазалау", err: "Қате", search: "Арна іздеу", hideTitle: "Арналарды жасыру", hideSearch: "Жасыру үшін арна іздеу" },
+  ky: { tv: "ТВ", fav: "Тандалмалар", set: "Жөндөөлөр", lang: "Тилди тандоо", don: "Донат", soon: "iDonate — Жакында", send: "Жөнөтүү", cache: "Кэш", clear: "Кэшти тазалоо", err: "Ката", search: "Канал издөө", hideTitle: "Каналдарды жашыруу", hideSearch: "Жашыруу үчүн канал издөө" },
+  tg: { tv: "ТВ", fav: "Дӯстдошта", set: "Танзимот", lang: "Интихоби забон", don: "Донат", soon: "iDonate — Ба зудӣ", send: "Фиристодан", cache: "Кэш", clear: "Тоза кардани кэш", err: "Хато", search: "Ҷустуҷӯи шабака", hideTitle: "Пинҳон кардани шабакаҳо", hideSearch: "Ҷустуҷӯ барои пинҳон кардан" },
+  tk: { tv: "TV", fav: "Halanýanlar", set: "Sazlamalar", lang: "Dil saýlamak", don: "Donat", soon: "iDonate — Tizden", send: "Ugratmak", cache: "Keş", clear: "Keşi arassalamak", err: "Ýalňyşlyk", search: "Kanal gözlemek", hideTitle: "Kanallary gizlemek", hideSearch: "Gizlemek üçin kanal gözlemek" }
 };
 
 const BLOCKED_PATTERNS = [
@@ -538,6 +757,7 @@ let channels = [], mode = "all", visible = BATCH_SIZE, currentCh = null, hls = n
 let lang = localStorage.getItem("shakon_lang") || "uz";
 let favs = JSON.parse(localStorage.getItem("shakon_favs") || "[]");
 let hiddenUrls = JSON.parse(localStorage.getItem("shakon_hidden") || "[]");
+let brightness = 1.0, hudTimer = null, sheetOpen = false;
 
 function t() { return I18N[lang] || I18N.uz; }
 function toast(m) {
@@ -561,7 +781,6 @@ function renderLang() {
   document.getElementById("lbl-cache").textContent = d.cache;
   document.getElementById("btn-clear-cache").textContent = d.clear;
   document.getElementById("btn-report-err").textContent = d.err;
-  document.getElementById("cats").innerHTML = `<button class="cat-btn">${d.rec}</button>`;
 
   const box = document.getElementById("lang-chips");
   box.innerHTML = "";
@@ -581,7 +800,8 @@ function renderLang() {
 }
 
 function parseM3U(text) {
-  const lines = text.split(/\r?\n/);
+  const lines = text.split(/?
+/);
   let name = "", list = [];
   for (let line of lines) {
     line = line.trim();
@@ -590,9 +810,7 @@ function parseM3U(text) {
       const idx = line.lastIndexOf(",");
       name = (idx >= 0 ? line.slice(idx + 1) : "Kanal").trim();
     } else if (/^https?:\/\//i.test(line)) {
-      if (name && !isAutoBlocked(name, line)) {
-        list.push({ name, url: line });
-      }
+      if (name && !isAutoBlocked(name, line)) list.push({ name, url: line });
       name = "";
     }
   }
@@ -629,20 +847,16 @@ async function loadChannels(force = false) {
 }
 
 function isHidden(url) { return hiddenUrls.includes(url); }
-
 function toggleHideChannel(url) {
   hiddenUrls = isHidden(url) ? hiddenUrls.filter(u => u !== url) : [...hiddenUrls, url];
   localStorage.setItem("shakon_hidden", JSON.stringify(hiddenUrls));
-  renderGrid();
-  renderHiddenManager();
+  renderGrid(); renderHiddenManager();
   toast(isHidden(url) ? "Yashirildi" : "Yoqildi");
 }
-
 function clearHiddenChannels() {
   hiddenUrls = [];
   localStorage.setItem("shakon_hidden", "[]");
-  renderGrid();
-  renderHiddenManager();
+  renderGrid(); renderHiddenManager();
   toast("Tiklandi");
 }
 
@@ -652,10 +866,7 @@ function renderHiddenManager() {
   const q = document.getElementById("hide-search").value.trim().toLowerCase();
   const pool = channels.filter(c => !q || c.name.toLowerCase().includes(q)).slice(0, 80);
   box.innerHTML = "";
-  if (!pool.length) {
-    box.innerHTML = '<div class="empty">Kanal topilmadi</div>';
-    return;
-  }
+  if (!pool.length) { box.innerHTML = '<div class="empty">Kanal topilmadi</div>'; return; }
   pool.forEach(ch => {
     const hidden = isHidden(ch.url);
     const row = document.createElement("div");
@@ -683,10 +894,7 @@ function renderGrid() {
   const grid = document.getElementById("grid");
   grid.innerHTML = "";
   const slice = list.slice(0, visible);
-  if (!slice.length) {
-    grid.innerHTML = '<div class="empty">Kanal topilmadi</div>';
-    return;
-  }
+  if (!slice.length) { grid.innerHTML = '<div class="empty">Kanal topilmadi</div>'; return; }
   slice.forEach((ch, i) => {
     const card = document.createElement("div");
     card.className = "card liquid-glass" + (i % 5 === 0 ? " featured" : "");
@@ -722,21 +930,184 @@ function runSearch() {
   if (q) toast(q);
 }
 
+/* Player & HUD */
+function showHudTemp(ms = 3500) {
+  const hud = document.getElementById("quick-hud");
+  hud.classList.add("show");
+  clearTimeout(hudTimer);
+  hudTimer = setTimeout(() => hud.classList.remove("show"), ms);
+}
+
+function onStageTap() {
+  if (sheetOpen) { toggleSheet(false); return; }
+  showHudTemp(3500);
+}
+
+function stepVolume(delta) {
+  const v = document.getElementById("modal-video");
+  v.volume = Math.max(0, Math.min(1, Number((v.volume + delta).toFixed(2))));
+  v.muted = v.volume === 0;
+  document.getElementById("hud-vol").textContent = Math.round(v.volume * 100) + "%";
+  showHudTemp(3500);
+}
+
+function stepBrightness(delta) {
+  brightness = Math.max(0.25, Math.min(1.0, Number((brightness + delta).toFixed(2))));
+  document.getElementById("brightness-overlay").style.opacity = String(1 - brightness);
+  document.getElementById("hud-bright").textContent = Math.round(brightness * 100) + "%";
+  showHudTemp(3500);
+}
+
+function populateTracks() {
+  const v = document.getElementById("modal-video");
+  const audioBox = document.getElementById("audio-pills");
+  const qualBox = document.getElementById("quality-pills");
+  audioBox.innerHTML = "";
+  qualBox.innerHTML = "";
+
+  // Audio / Til tracks
+  const tracks = [];
+  if (v.audioTracks && v.audioTracks.length) {
+    for (let i = 0; i < v.audioTracks.length; i++) {
+      const tr = v.audioTracks[i];
+      tracks.push({ label: tr.language || tr.label || `Audio ${i + 1}`, idx: i, enabled: tr.enabled });
+    }
+  }
+  if (!tracks.length) {
+    tracks.push({ label: "Default", idx: -1, enabled: true });
+  }
+  tracks.forEach(tr => {
+    const btn = document.createElement("button");
+    btn.className = "pill" + (tr.enabled ? " active" : "");
+    btn.textContent = tr.label;
+    btn.onclick = () => {
+      if (v.audioTracks && tr.idx >= 0) {
+        for (let i = 0; i < v.audioTracks.length; i++) v.audioTracks[i].enabled = (i === tr.idx);
+      }
+      audioBox.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+    };
+    audioBox.appendChild(btn);
+  });
+
+  // Sifat (HLS levels)
+  const autoBtn = document.createElement("button");
+  autoBtn.className = "pill active";
+  autoBtn.textContent = "Auto";
+  autoBtn.onclick = () => {
+    if (hls) hls.currentLevel = -1;
+    qualBox.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+    autoBtn.classList.add("active");
+  };
+  qualBox.appendChild(autoBtn);
+
+  if (hls && hls.levels && hls.levels.length) {
+    hls.levels.forEach((lvl, i) => {
+      const label = lvl.height ? `${lvl.height}p` : `Q${i + 1}`;
+      const btn = document.createElement("button");
+      btn.className = "pill";
+      btn.textContent = label;
+      btn.onclick = () => {
+        hls.currentLevel = i;
+        qualBox.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+      };
+      qualBox.appendChild(btn);
+    });
+  }
+}
+
 function openChannel(ch) {
   currentCh = ch;
   document.getElementById("m-title").textContent = ch.name;
   document.getElementById("player-modal").classList.add("open");
+  sheetOpen = false;
+  document.getElementById("player-sheet").classList.remove("open");
+  updateSheetFav();
+  setScale("contain");
+
   const v = document.getElementById("modal-video");
   if (hls) { hls.destroy(); hls = null; }
   if (window.Hls && Hls.isSupported() && ch.url.includes(".m3u8")) {
-    hls = new Hls(); hls.loadSource(ch.url); hls.attachMedia(v);
-    hls.on(Hls.Events.MANIFEST_PARSED, () => v.play().catch(() => {}));
-  } else { v.src = ch.url; v.play().catch(() => {}); }
+    hls = new Hls();
+    hls.loadSource(ch.url);
+    hls.attachMedia(v);
+    hls.on(Hls.Events.MANIFEST_PARSED, () => {
+      populateTracks();
+      v.play().catch(() => {});
+    });
+  } else {
+    v.src = ch.url;
+    populateTracks();
+    v.play().catch(() => {});
+  }
+  document.getElementById("play-toggle-btn").textContent = "❚❚";
+  document.getElementById("live-pill-btn").classList.add("active");
+  showHudTemp(2500);
 }
+
 function closeModal() {
   document.getElementById("player-modal").classList.remove("open");
+  document.getElementById("player-sheet").classList.remove("open");
+  document.getElementById("quick-hud").classList.remove("show");
+  document.getElementById("brightness-overlay").style.opacity = "0";
+  clearTimeout(hudTimer);
   if (hls) { hls.destroy(); hls = null; }
-  const v = document.getElementById("modal-video"); v.pause(); v.removeAttribute("src");
+  const v = document.getElementById("modal-video");
+  v.pause(); v.removeAttribute("src");
+}
+
+function togglePlay() {
+  const v = document.getElementById("modal-video");
+  const btn = document.getElementById("play-toggle-btn");
+  if (v.paused) { v.play().catch(() => {}); btn.textContent = "❚❚"; }
+  else { v.pause(); btn.textContent = "▶"; }
+}
+
+function goLive() {
+  const v = document.getElementById("modal-video");
+  if (hls && hls.liveSyncPosition) v.currentTime = hls.liveSyncPosition;
+  else if (v.seekable && v.seekable.length) v.currentTime = v.seekable.end(v.seekable.length - 1);
+  v.play().catch(() => {});
+  document.getElementById("play-toggle-btn").textContent = "❚❚";
+  document.getElementById("live-pill-btn").classList.add("active");
+  toast("LIVE");
+}
+
+function toggleSheet(force) {
+  sheetOpen = typeof force === "boolean" ? force : !sheetOpen;
+  document.getElementById("player-sheet").classList.toggle("open", sheetOpen);
+  if (sheetOpen) populateTracks();
+}
+
+function setScale(modeScale) {
+  const v = document.getElementById("modal-video");
+  v.classList.remove("fit-16-9", "fit-1-1", "fit-fill");
+  if (modeScale !== "contain") v.classList.add(modeScale);
+  document.querySelectorAll("#scale-pills .pill").forEach(p => {
+    p.classList.toggle("active", p.dataset.scale === modeScale);
+  });
+}
+
+function updateSheetFav() {
+  const btn = document.getElementById("sheet-fav-btn");
+  const active = currentCh && favs.includes(currentCh.url);
+  btn.textContent = active ? "♥ Saqlangan" : "♥ Saqlash";
+}
+
+function toggleCurrentFav() {
+  if (!currentCh) return;
+  favs = favs.includes(currentCh.url) ? favs.filter(u => u !== currentCh.url) : [...favs, currentCh.url];
+  localStorage.setItem("shakon_favs", JSON.stringify(favs));
+  updateSheetFav();
+  renderGrid();
+  toast(favs.includes(currentCh.url) ? "Sevimlilarga qo‘shildi" : "Olib tashlandi");
+}
+
+function toggleFullscreen() {
+  const el = document.getElementById("player-modal");
+  if (!document.fullscreenElement) el.requestFullscreen?.().catch(() => {});
+  else document.exitFullscreen?.().catch(() => {});
 }
 
 function setMode(m) {
@@ -763,31 +1134,23 @@ function setMode(m) {
   function activeIdx() { return mode === "all" ? 0 : (mode === "fav" ? 1 : 2); }
 
   dock.addEventListener("pointerdown", e => {
-    dragging = true;
-    moved = false;
-    dock.classList.add("dragging");
-    startX = e.clientX;
-    basePct = activeIdx() * 100;
-    currentPct = basePct;
+    dragging = true; moved = false; dock.classList.add("dragging");
+    startX = e.clientX; basePct = activeIdx() * 100; currentPct = basePct;
   });
   window.addEventListener("pointermove", e => {
     if (!dragging) return;
     const dx = e.clientX - startX;
     if (Math.abs(dx) > 6) moved = true;
     const width = dock.clientWidth / 3;
-    const deltaPct = (dx / width) * 100;
-    currentPct = Math.max(0, Math.min(200, basePct + deltaPct));
+    currentPct = Math.max(0, Math.min(200, basePct + (dx / width) * 100));
     ind.style.setProperty("--drag-transform", `translateX(${currentPct}%)`);
     ind.style.transform = `translateX(${currentPct}%) scale(1.03)`;
   });
   window.addEventListener("pointerup", () => {
     if (!dragging) return;
-    dragging = false;
-    dock.classList.remove("dragging");
-    ind.style.transform = "";
+    dragging = false; dock.classList.remove("dragging"); ind.style.transform = "";
     if (!moved) return;
-    const targetIdx = Math.round(currentPct / 100);
-    setMode(modes[Math.max(0, Math.min(2, targetIdx))]);
+    setMode(modes[Math.max(0, Math.min(2, Math.round(currentPct / 100)))]);
   });
 })();
 
@@ -800,13 +1163,11 @@ function sendDonateToBot() {
   toast("@Qaraken_TV_bot");
   window.open("https://t.me/Qaraken_TV_bot?start=donate", "_blank", "noopener");
 }
-
 function clearCacheAndReload() {
   localStorage.removeItem("shakon_cache_v12");
   toast("Kesh tozalandi");
   loadChannels(true);
 }
-
 function copyBrokenReport() {
   if (!currentCh) { toast("Kanal tanlanmagan"); return; }
   navigator.clipboard?.writeText(`${currentCh.name}\n${currentCh.url}`).then(() => toast("Nusxalandi")).catch(() => {});
