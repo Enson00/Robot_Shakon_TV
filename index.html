@@ -19,10 +19,7 @@
   --muted: rgba(248, 250, 252, 0.72);
 }
 
-* {
-  box-sizing: border-box;
-  -webkit-tap-highlight-color: transparent;
-}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
 body {
   margin: 0;
@@ -30,7 +27,6 @@ body {
   background:
     radial-gradient(circle at 18% 6%, rgba(56, 189, 248, 0.26), transparent 45%),
     radial-gradient(circle at 86% 20%, rgba(59, 130, 246, 0.22), transparent 50%),
-    radial-gradient(circle at 50% 85%, rgba(14, 165, 233, 0.13), transparent 55%),
     var(--bg);
   color: var(--text);
   min-height: 100vh;
@@ -42,12 +38,10 @@ body {
   backdrop-filter: blur(22px) saturate(165%);
   -webkit-backdrop-filter: blur(22px) saturate(165%);
   border: 1px solid var(--border);
-  box-shadow:
-    inset 0 1px 0 var(--highlight),
-    0 10px 28px rgba(0, 0, 0, 0.36);
+  box-shadow: inset 0 1px 0 var(--highlight), 0 10px 28px rgba(0, 0, 0, 0.36);
 }
 
-/* Splash (minimum 5-6s, zamonaviy TV + SHAKON TV animatsiya, keyin tepaga/ochib-yonib yo'qolish) */
+/* Kirish ekrani (Skip tugmasiz, 5.5s animatsiya, keyin silliq yo'qoladi) */
 #splash {
   position: fixed;
   inset: 0;
@@ -59,12 +53,11 @@ body {
   justify-content: center;
   gap: 18px;
   padding: 24px;
-  transform-origin: top center;
   transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.65s ease, visibility 0.7s ease;
 }
 #splash.exit-up {
   opacity: 0;
-  transform: translateY(-38%) scale(0.94);
+  transform: translateY(-28%) scale(0.95);
   filter: blur(10px);
   visibility: hidden;
   pointer-events: none;
@@ -78,14 +71,11 @@ body {
   padding: 12px;
   background: linear-gradient(145deg, rgba(148, 163, 184, 0.32), rgba(15, 23, 42, 0.85));
   border: 1.5px solid rgba(255, 255, 255, 0.38);
-  box-shadow:
-    0 24px 60px rgba(0, 0, 0, 0.55),
-    0 0 36px rgba(56, 189, 248, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 36px rgba(56, 189, 248, 0.28);
   display: flex;
   align-items: center;
   justify-content: center;
-  animation: tvEnter 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: tvEnter 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 .tv-screen {
   position: relative;
@@ -99,7 +89,6 @@ body {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
 }
 .tv-screen::after {
   content: "";
@@ -108,591 +97,138 @@ body {
   background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.22) 50%, transparent 70%);
   transform: translateX(-140%);
   animation: sheenSlide 2.6s ease-in-out infinite;
-  pointer-events: none;
 }
 .tv-brand {
   font-size: clamp(22px, 6.2vw, 32px);
   font-weight: 900;
   letter-spacing: 1.4px;
-  background: linear-gradient(90deg, #e0f2fe, #38bdf8, #93c5fd, #e0f2fe);
-  background-size: 220% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: textGlow 2.4s ease-in-out infinite, brandPop 1.1s ease both;
+  color: #7dd3fc;
+  animation: brandGlow 2.4s ease-in-out infinite;
 }
 .tv-sub {
   font-size: 11.5px;
   letter-spacing: 2.2px;
-  text-transform: uppercase;
   color: rgba(224, 242, 254, 0.78);
   animation: pulseFade 1.8s ease-in-out infinite;
 }
-.tv-stand {
-  width: 78px;
-  height: 7px;
-  margin-top: -10px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, rgba(148,163,184,0.2), rgba(226,232,240,0.75), rgba(148,163,184,0.2));
-  box-shadow: 0 4px 16px rgba(56, 189, 248, 0.35);
-}
+.tv-stand { width: 78px; height: 7px; margin-top: -10px; border-radius: 999px; background: rgba(226,232,240,0.65); }
 
-@keyframes tvEnter {
-  0% { opacity: 0; transform: scale(0.76) translateY(24px); }
-  100% { opacity: 1; transform: scale(1) translateY(0); }
-}
-@keyframes brandPop {
-  0% { opacity: 0; letter-spacing: 8px; transform: scale(0.82); }
-  100% { opacity: 1; letter-spacing: 1.4px; transform: scale(1); }
-}
-@keyframes sheenSlide {
-  0%, 35% { transform: translateX(-140%); }
-  75%, 100% { transform: translateX(140%); }
-}
-@keyframes textGlow {
-  0%, 100% { background-position: 0% 50%; filter: drop-shadow(0 0 8px rgba(56,189,248,0.45)); }
-  50% { background-position: 100% 50%; filter: drop-shadow(0 0 20px rgba(96,165,250,0.9)); }
-}
-@keyframes pulseFade {
-  0%, 100% { opacity: 0.45; }
-  50% { opacity: 1; }
-}
+@keyframes tvEnter { from { opacity: 0; transform: scale(0.8) translateY(20px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+@keyframes sheenSlide { 0%, 35% { transform: translateX(-140%); } 75%, 100% { transform: translateX(140%); } }
+@keyframes brandGlow { 0%, 100% { filter: drop-shadow(0 0 8px rgba(56,189,248,0.45)); } 50% { filter: drop-shadow(0 0 20px rgba(96,165,250,0.9)); } }
+@keyframes pulseFade { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
 
-.loading-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 14px;
-  font-weight: 700;
-  color: rgba(255,255,255,0.92);
-}
-.spinner {
-  width: 22px; height: 22px; border-radius: 50%;
-  border: 2.8px solid rgba(255,255,255,0.22);
-  border-top-color: #38bdf8;
-  animation: spin 0.85s linear infinite;
-}
+.loading-row { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; }
+.spinner { width: 22px; height: 22px; border-radius: 50%; border: 2.8px solid rgba(255,255,255,0.22); border-top-color: #38bdf8; animation: spin 0.85s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .splash-bar { width: 230px; height: 7px; border-radius: 999px; background: rgba(255,255,255,0.16); overflow: hidden; }
-.splash-fill { height: 100%; width: 12%; border-radius: 999px; background: linear-gradient(90deg, #38bdf8, #60a5fa); transition: width 0.35s ease; }
-.skip-btn { padding: 10px 20px; border-radius: 999px; color: #fff; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+.splash-fill { height: 100%; width: 15%; border-radius: 999px; background: linear-gradient(90deg, #38bdf8, #60a5fa); transition: width 0.35s ease; }
 
-/* Top bar */
-.top-bar {
-  position: sticky;
-  top: 0;
-  z-index: 40;
-  padding: 12px 14px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  background: rgba(9, 15, 29, 0.76);
-  backdrop-filter: blur(20px) saturate(160%);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
-  border-bottom: 1px solid var(--border);
-}
-
-/* Suyuq shisha animatsiyali Shakon TV brend belgisi */
-.brand-glass {
-  position: relative;
-  overflow: hidden;
-  padding: 9px 14px;
-  border-radius: 18px;
-  font-size: 14.5px;
-  font-weight: 900;
-  letter-spacing: 0.4px;
-  white-space: nowrap;
-  color: #f0f9ff;
-  background: linear-gradient(135deg, rgba(56,189,248,0.26), rgba(37,99,235,0.26));
-  border: 1px solid rgba(255,255,255,0.34);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.5), 0 0 18px rgba(56,189,248,0.26);
-  animation: liquidPulse 3.2s ease-in-out infinite;
-}
-.brand-glass::before {
-  content: "";
-  position: absolute;
-  inset: -60%;
-  background: conic-gradient(from 0deg, transparent, rgba(125,211,252,0.55), transparent, rgba(96,165,250,0.45), transparent);
-  animation: liquidSpin 5.5s linear infinite;
-  z-index: 0;
-}
-.brand-glass::after {
-  content: "";
-  position: absolute;
-  inset: 1.5px;
-  border-radius: 16.5px;
-  background: rgba(8, 18, 40, 0.82);
-  z-index: 0;
-}
-.brand-glass span {
-  position: relative;
-  z-index: 1;
-  background: linear-gradient(90deg, #ffffff, #7dd3fc, #ffffff);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: textGlow 2.8s ease-in-out infinite;
-}
+.top-bar { position: sticky; top: 0; z-index: 40; padding: 12px 14px; display: flex; align-items: center; gap: 10px; background: rgba(9, 15, 29, 0.82); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
+.brand-glass { position: relative; overflow: hidden; padding: 9px 14px; border-radius: 18px; font-size: 14.5px; font-weight: 900; color: #7dd3fc; background: rgba(8, 18, 40, 0.88); border: 1px solid rgba(255,255,255,0.34); }
+.brand-glass::before { content: ""; position: absolute; inset: -60%; background: conic-gradient(from 0deg, transparent, rgba(125,211,252,0.55), transparent, rgba(96,165,250,0.45), transparent); animation: liquidSpin 5.5s linear infinite; }
+.brand-glass::after { content: ""; position: absolute; inset: 1.5px; border-radius: 16.5px; background: rgba(8, 18, 40, 0.86); }
+.brand-glass span { position: relative; z-index: 1; }
 @keyframes liquidSpin { to { transform: rotate(360deg); } }
-@keyframes liquidPulse {
-  0%, 100% { box-shadow: inset 0 1px 0 rgba(255,255,255,0.5), 0 0 14px rgba(56,189,248,0.22); }
-  50% { box-shadow: inset 0 1px 0 rgba(255,255,255,0.85), 0 0 26px rgba(56,189,248,0.55); }
-}
 
-.search-box {
-  flex: 1;
-  border-radius: 999px;
-  padding: 9px 14px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.search-icon {
-  font-size: 16px;
-  line-height: 1;
-  cursor: pointer;
-  opacity: 0.9;
-}
-.search-box input {
-  width: 100%;
-  border: none;
-  background: transparent;
-  color: var(--text);
-  font-size: 15px;
-  outline: none;
-}
+.search-box { flex: 1; border-radius: 999px; padding: 9px 14px; display: flex; align-items: center; gap: 8px; }
+.search-box input { width: 100%; border: none; background: transparent; color: var(--text); font-size: 15px; outline: none; }
 
-/* Faqat Tavsiya etiladi kategoriyasi */
-.cats {
-  display: flex;
-  gap: 10px;
-  padding: 14px 14px 10px;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-.cats::-webkit-scrollbar { display: none; }
-.cat-btn {
-  flex: 0 0 auto;
-  padding: 12px 22px;
-  border-radius: 999px;
-  color: var(--text);
-  font-size: 14.5px;
-  font-weight: 700;
-  cursor: pointer;
-  background: linear-gradient(135deg, #38bdf8, #2563eb);
-  border-color: rgba(255,255,255,0.45);
-}
+.cats { display: flex; gap: 10px; padding: 14px; }
+.cat-btn { padding: 11px 20px; border-radius: 999px; color: #fff; font-weight: 700; background: linear-gradient(135deg, #38bdf8, #2563eb); border: none; }
+.meta-row { display: flex; justify-content: space-between; align-items: center; padding: 4px 14px 12px; font-size: 13.5px; color: var(--muted); }
+.g-btn { color: #fff; border-radius: 16px; padding: 9px 14px; font-weight: 700; cursor: pointer; }
 
-.meta-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 4px 14px 12px;
-  font-size: 13.5px;
-  color: var(--muted);
-}
-.g-btn { color: var(--text); border-radius: 16px; padding: 10px 16px; font-size: 14px; font-weight: 700; cursor: pointer; }
-
-/* Grid */
-.grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-  padding: 0 14px 18px;
-}
-.card {
-  position: relative;
-  border-radius: 24px;
-  overflow: hidden;
-  cursor: pointer;
-  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
-}
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; padding: 0 14px 18px; }
+.card { position: relative; border-radius: 24px; overflow: hidden; cursor: pointer; transition: transform 0.2s ease; }
 .card:active { transform: scale(0.975); }
 .card.featured { grid-column: 1 / -1; }
-
-.fav {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  z-index: 3;
-  width: 44px;
-  height: 44px;
-  border-radius: 999px;
-  color: #e2e8f0;
-  font-size: 18px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
+.fav { position: absolute; top: 12px; right: 12px; z-index: 3; width: 42px; height: 42px; border-radius: 999px; color: #e2e8f0; cursor: pointer; }
 .fav.active { color: #fb7185; }
+.logo-area { width: 100%; aspect-ratio: 16 / 10; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(15, 23, 42, 0.55); }
+.emblem-name { text-align: center; font-size: 19px; font-weight: 800; padding: 10px 14px; border-radius: 16px; background: rgba(255,255,255,0.08); }
+.card-foot { padding: 12px 14px; background: rgba(9, 13, 24, 0.82); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.card-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.badge { font-size: 11px; padding: 4px 9px; border-radius: 999px; background: rgba(255,255,255,0.14); }
 
-.logo-area {
-  width: 100%;
-  aspect-ratio: 16 / 10.5;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 18px;
-  background: linear-gradient(160deg, rgba(56, 189, 248, 0.12), rgba(15, 23, 42, 0.55));
-}
-.card.featured .logo-area { aspect-ratio: 16 / 8.2; }
-
-.emblem-name {
-  text-align: center;
-  font-size: 20px;
-  font-weight: 800;
-  letter-spacing: 0.2px;
-  color: #f8fafc;
-  padding: 12px 16px;
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-}
-.card.featured .emblem-name { font-size: 26px; }
-
-.card-foot {
-  padding: 13px 15px;
-  background: rgba(9, 13, 24, 0.78);
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-}
-.card-name { font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.badge { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.14); color: #e2e8f0; }
-
-.load-more-wrap { padding: 4px 14px 24px; display: flex; justify-content: center; }
-.load-more-btn { width: 100%; max-width: 420px; padding: 15px 22px; border-radius: 22px; color: #fff; font-size: 15px; font-weight: 800; cursor: pointer; }
-
-/* Settings section */
-.settings-view {
-  display: none;
-  padding: 14px;
-  gap: 14px;
-  flex-direction: column;
-  opacity: 0;
-  transform: translateY(10px);
-  transition: opacity 0.28s ease, transform 0.28s ease;
-}
-.settings-view.open {
-  display: flex;
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.panel {
-  border-radius: 24px;
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.panel-title { font-size: 16px; font-weight: 800; color: #fff; }
-.panel-desc { font-size: 13.5px; color: var(--muted); line-height: 1.45; }
-
+.settings-view { display: none; padding: 14px; gap: 14px; flex-direction: column; }
+.settings-view.open { display: flex; }
+.panel { border-radius: 24px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip {
-  padding: 10px 14px;
-  border-radius: 14px;
-  border: 1px solid var(--border);
-  background: rgba(255,255,255,0.08);
-  color: #fff;
-  font-size: 13.5px;
-  font-weight: 700;
-  cursor: pointer;
-}
-.chip.active {
-  background: linear-gradient(135deg, #38bdf8, #2563eb);
-  border-color: rgba(255,255,255,0.45);
-}
-
-.field {
-  width: 100%;
-  padding: 12px 14px;
-  border-radius: 16px;
-  border: 1px solid var(--border);
-  background: rgba(6, 12, 26, 0.65);
-  color: #fff;
-  font-size: 14.5px;
-  outline: none;
-}
-
+.chip { padding: 10px 14px; border-radius: 14px; border: 1px solid var(--border); background: rgba(255,255,255,0.08); color: #fff; font-weight: 700; cursor: pointer; }
+.chip.active { background: linear-gradient(135deg, #38bdf8, #2563eb); }
+.field { width: 100%; padding: 12px 14px; border-radius: 16px; border: 1px solid var(--border); background: rgba(6,12,26,0.65); color: #fff; outline: none; }
+.action-btn { padding: 14px 18px; border-radius: 18px; border: none; background: linear-gradient(135deg, #38bdf8, #2563eb); color: #fff; font-weight: 800; cursor: pointer; }
+.secondary-btn { flex: 1; padding: 12px 14px; border-radius: 16px; border: 1px solid var(--border); background: rgba(255,255,255,0.12); color: #fff; cursor: pointer; }
 .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
-.action-btn {
-  flex: 1;
-  min-width: 160px;
-  padding: 14px 18px;
-  border-radius: 18px;
-  border: 1px solid var(--border);
-  background: linear-gradient(135deg, #38bdf8, #2563eb);
-  color: #fff;
-  font-size: 15px;
-  font-weight: 800;
-  cursor: pointer;
-  text-decoration: none;
-  text-align: center;
-}
-.secondary-btn {
-  flex: 1;
-  min-width: 140px;
-  padding: 13px 16px;
-  border-radius: 18px;
-  border: 1px solid var(--border);
-  background: rgba(255,255,255,0.12);
-  color: #fff;
-  font-size: 14.5px;
-  font-weight: 700;
-  cursor: pointer;
-}
+.soon-badge { padding: 5px 12px; border-radius: 999px; background: rgba(250,204,21,0.18); color: #fde047; font-size: 12px; font-weight: 800; width: fit-content; }
 
-.soon-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: rgba(250, 204, 21, 0.18);
-  border: 1px solid rgba(250, 204, 21, 0.45);
-  color: #fde047;
-  font-size: 12px;
-  font-weight: 800;
-  width: fit-content;
-}
-
-.footer-note {
-  font-size: 12.5px;
-  color: var(--muted);
-  line-height: 1.5;
-  padding: 4px 4px 12px;
-}
-
-/* Dock (3 bo'lim: TV, Sevimli, Sozlamalar) */
-.dock {
-  position: fixed;
-  left: 16px;
-  right: 16px;
-  bottom: calc(14px + env(safe-area-inset-bottom));
-  z-index: 50;
-  display: flex;
-  justify-content: space-around;
-  padding: 8px;
-  border-radius: 34px;
-  touch-action: none;
-  user-select: none;
-}
-.dock-indicator {
-  position: absolute;
-  top: 8px;
-  bottom: 8px;
-  left: 8px;
-  width: calc((100% - 16px) / 3);
-  border-radius: 26px;
-  background: linear-gradient(135deg, rgba(56, 189, 248, 0.42), rgba(37, 99, 235, 0.52));
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.42), 0 6px 18px rgba(37, 137, 245, 0.35);
-  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
-  pointer-events: none;
-  z-index: 0;
-}
-.dock.dragging .dock-indicator { transition: none; }
-.dock button {
-  position: relative;
-  z-index: 1;
-  flex: 1;
-  background: transparent;
-  border: none;
-  color: var(--muted);
-  font-size: 12.5px;
-  font-weight: 700;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  padding: 10px 8px;
-  border-radius: 26px;
-  cursor: pointer;
-}
-.dock button span:first-child { font-size: 20px; line-height: 1; }
+.dock { position: fixed; left: 16px; right: 16px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 50; display: flex; padding: 8px; border-radius: 34px; }
+.dock-indicator { position: absolute; top: 8px; bottom: 8px; left: 8px; width: calc((100% - 16px) / 3); border-radius: 26px; background: linear-gradient(135deg, rgba(56,189,248,0.42), rgba(37,99,235,0.52)); transition: transform 0.3s ease; pointer-events: none; }
+.dock button { position: relative; z-index: 1; flex: 1; background: transparent; border: none; color: var(--muted); font-weight: 700; padding: 10px 8px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; }
 .dock button.active { color: #fff; }
 
-/* Player modal */
-#player-modal {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  background: #000;
-  display: none;
-  overflow: hidden;
-}
+#player-modal { position: fixed; inset: 0; z-index: 9999; background: #000; display: none; }
 #player-modal.open { display: block; }
+#modal-video { width: 100%; height: 100%; object-fit: contain; }
+.modal-top { position: absolute; top: 0; left: 0; right: 0; padding: 12px 14px; display: flex; align-items: center; gap: 10px; background: linear-gradient(180deg, rgba(0,0,0,0.7), transparent); }
+.icon-btn { color: #fff; border-radius: 16px; padding: 10px 14px; cursor: pointer; }
 
-#modal-video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  background: #000;
-}
-#modal-video.scale-16-9 { object-fit: cover; }
-#modal-video.scale-fill { object-fit: fill; }
-
-.modal-top,
-.modal-controls {
-  position: absolute;
-  left: 0;
-  right: 0;
-  z-index: 15;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 14px;
-  transition: opacity 0.45s ease, transform 0.45s ease;
-}
-.modal-top { top: 0; background: linear-gradient(180deg, rgba(6,12,26,0.72), transparent); }
-.modal-controls { bottom: 0; padding-bottom: calc(14px + env(safe-area-inset-bottom)); background: linear-gradient(0deg, rgba(6,12,26,0.78), transparent); }
-#player-modal.ui-hidden .modal-top { opacity: 0; transform: translateY(-14px); pointer-events: none; }
-#player-modal.ui-hidden .modal-controls { opacity: 0; transform: translateY(14px); pointer-events: none; }
-
-.modal-title { flex: 1; font-size: 17px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.icon-btn { color: #fff; border-radius: 18px; padding: 11px 15px; font-size: 18px; font-weight: 700; cursor: pointer; min-width: 48px; min-height: 46px; display: inline-flex; align-items: center; justify-content: center; }
-
-.settings-popover {
-  position: absolute;
-  right: 14px;
-  bottom: calc(78px + env(safe-area-inset-bottom));
-  width: 310px;
-  max-width: calc(100vw - 28px);
-  background: var(--glass-dark);
-  backdrop-filter: blur(24px) saturate(175%);
-  border: 1px solid var(--border);
-  border-radius: 24px;
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  z-index: 25;
-  opacity: 0;
-  transform: translateY(12px) scale(0.97);
-  pointer-events: none;
-  transition: opacity 0.35s ease, transform 0.35s ease;
-}
-.settings-popover.open { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
-.set-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.set-col { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
-.set-label { font-size: 14px; font-weight: 700; }
-.set-pills { display: flex; gap: 8px; flex-wrap: wrap; }
-.set-pill { border: 1px solid var(--border); background: rgba(255,255,255,0.14); color: #fff; border-radius: 14px; padding: 9px 14px; font-size: 13.5px; font-weight: 700; cursor: pointer; }
-.set-pill.active { background: linear-gradient(135deg, #38bdf8, #2563eb); }
-
-.toast {
-  position: fixed;
-  left: 50%;
-  bottom: calc(96px + env(safe-area-inset-bottom));
-  transform: translateX(-50%) translateY(16px);
-  background: rgba(12, 19, 36, 0.94);
-  border: 1px solid var(--border);
-  color: #fff;
-  padding: 10px 16px;
-  border-radius: 999px;
-  font-size: 13.5px;
-  font-weight: 700;
-  opacity: 0;
-  pointer-events: none;
-  z-index: 99999;
-  transition: opacity 0.25s ease, transform 0.25s ease;
-}
-.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-.empty { grid-column: 1 / -1; text-align: center; padding: 36px 14px; color: var(--muted); font-size: 15px; }
+.toast { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); background: rgba(12,19,36,0.95); border: 1px solid var(--border); color: #fff; padding: 10px 16px; border-radius: 999px; opacity: 0; pointer-events: none; z-index: 999999; transition: opacity 0.25s ease; }
+.toast.show { opacity: 1; }
+.empty { grid-column: 1 / -1; text-align: center; padding: 36px 14px; color: var(--muted); }
 </style>
 </head>
 <body>
 
 <div id="splash">
-  <div class="tv-frame">
-    <div class="tv-screen">
-      <div class="tv-brand">SHAKON TV</div>
-      <div class="tv-sub">LIVE STREAM</div>
-    </div>
-  </div>
+  <div class="tv-frame"><div class="tv-screen"><div class="tv-brand">SHAKON TV</div><div class="tv-sub">LIVE STREAM</div></div></div>
   <div class="tv-stand"></div>
-  <div class="loading-row">
-    <div class="spinner"></div>
-    <span id="splash-status">Loading...</span>
-  </div>
+  <div class="loading-row"><div class="spinner"></div><span id="splash-status">Yuklanmoqda...</span></div>
   <div class="splash-bar"><div class="splash-fill" id="splash-fill"></div></div>
-  <button class="skip-btn liquid-glass" id="skip-btn" onclick="forceHideSplash()">Skip</button>
 </div>
 
 <div class="top-bar">
   <div class="brand-glass"><span>Shakon TV</span></div>
   <div class="search-box liquid-glass">
-    <span class="search-icon" onclick="document.getElementById('search').focus()" aria-hidden="true">🔍</span>
-    <input id="search" type="text" placeholder="Kanal qidirish...">
+    <span>🔍</span>
+    <input id="search" type="text" placeholder="Kanal qidirish">
   </div>
 </div>
 
 <div id="tv-section">
   <div class="cats" id="cats"></div>
   <div class="meta-row">
-    <span id="status-text">Loading...</span>
-    <div style="display:flex;align-items:center;gap:8px;">
-      <span id="shown-text">0</span>
-      <button class="g-btn liquid-glass" onclick="loadChannels(true)">↻</button>
-    </div>
+    <span id="status-text">0</span>
+    <div><span id="shown-text">0</span> <button class="g-btn liquid-glass" onclick="loadChannels(true)">↻</button></div>
   </div>
-  <div class="grid" id="grid">
-    <div class="empty">Loading...</div>
-  </div>
-  <div class="load-more-wrap" id="load-more-wrap" style="display:none;">
-    <button class="load-more-btn liquid-glass" id="load-more-btn" onclick="showMoreChannels()">+</button>
-  </div>
+  <div class="grid" id="grid"><div class="empty">Yuklanmoqda...</div></div>
 </div>
 
 <section class="settings-view" id="settings-view">
   <div class="panel liquid-glass">
-    <div class="panel-title" id="lbl-lang">Tilni tanlash</div>
+    <div id="lbl-lang" style="font-weight:800;">Tilni tanlash</div>
     <div class="chips" id="lang-chips"></div>
   </div>
-
   <div class="panel liquid-glass">
-    <div class="panel-title" id="lbl-support">Donat</div>
+    <div id="lbl-support" style="font-weight:800;">Donat</div>
     <div class="soon-badge" id="lbl-idonate-soon">iDonate — Tez orada</div>
-    <div class="panel-desc" id="lbl-donate-desc">
-      Ixtiyoriy yordam. @Qaraken_TV_bot orqali yuboring.
-    </div>
+    <div id="lbl-donate-desc" style="font-size:13.5px;color:var(--muted);">@Qaraken_TV_bot</div>
     <input class="field" id="don-name" type="text" placeholder="Ism (Anonim)">
-    <input class="field" id="don-amount" type="number" min="1000" step="1000" placeholder="Summa">
+    <input class="field" id="don-amount" type="number" placeholder="Summa">
     <input class="field" id="don-msg" type="text" placeholder="Xabar">
-    <div class="btn-row">
-      <button class="action-btn" id="btn-donate-send" onclick="sendDonateToBot()">Yuborish</button>
-    </div>
+    <button class="action-btn" id="btn-donate-send" onclick="sendDonateToBot()">Yuborish</button>
   </div>
-
   <div class="panel liquid-glass">
-    <div class="panel-title" id="lbl-cache">Kesh</div>
+    <div id="lbl-cache" style="font-weight:800;">Kesh</div>
     <div class="btn-row">
       <button class="secondary-btn" id="btn-clear-cache" onclick="clearCacheAndReload()">Keshni tozalash</button>
       <button class="secondary-btn" id="btn-report-err" onclick="copyBrokenReport()">Xato</button>
     </div>
   </div>
-
-  <div class="footer-note" id="lbl-footer">
-    © Shakon TV Pro · @Qaraken_TV_bot
-  </div>
 </section>
 
-<nav class="dock liquid-glass" id="dock">
+<nav class="dock liquid-glass">
   <div class="dock-indicator" id="dock-indicator"></div>
   <button id="d-tv" class="active" onclick="setMode('all')"><span>📺</span><span id="nav-tv">TV</span></button>
   <button id="d-fav" onclick="setMode('fav')"><span>❤️</span><span id="nav-fav">Sevimli</span></button>
@@ -700,46 +236,10 @@ body {
 </nav>
 
 <div id="player-modal">
-  <video id="modal-video" autoplay playsinline></video>
-  <div class="modal-top" onclick="event.stopPropagation(); bumpControlsTimer();">
+  <video id="modal-video" autoplay playsinline controls></video>
+  <div class="modal-top">
     <button class="icon-btn liquid-glass" onclick="closeModal()">✕</button>
-    <div class="modal-title" id="m-title">Kanal</div>
-  </div>
-
-  <div class="settings-popover" id="settings-popover" onclick="event.stopPropagation(); bumpControlsTimer();">
-    <div class="set-row">
-      <span class="set-label" id="lbl-fav-row">Sevimlilar</span>
-      <button class="set-pill" id="m-fav-btn" onclick="toggleCurrentFav()">🔖</button>
-    </div>
-    <div class="set-col">
-      <span class="set-label">Audio</span>
-      <div class="set-pills" id="audio-pills">
-        <button class="set-pill active" onclick="setAudio(-1, this)">Default</button>
-      </div>
-    </div>
-    <div class="set-col">
-      <span class="set-label" id="lbl-quality">Sifat</span>
-      <div class="set-pills" id="quality-pills">
-        <button class="set-pill active" onclick="setQuality(-1, this)">Auto</button>
-      </div>
-    </div>
-    <div class="set-col">
-      <span class="set-label" id="lbl-scale">Masshtab</span>
-      <div class="set-pills">
-        <button class="set-pill active" id="sc-1-1" onclick="setScale('1:1')">1:1</button>
-        <button class="set-pill" id="sc-16-9" onclick="setScale('16:9')">16:9</button>
-        <button class="set-pill" id="sc-fill" onclick="setScale('fill')">Fill</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="modal-controls" onclick="event.stopPropagation(); bumpControlsTimer();">
-    <button class="icon-btn liquid-glass" id="play-toggle" onclick="togglePlay()">⏸</button>
-    <input style="width:96px" type="range" min="0" max="1" step="0.05" value="1" oninput="modalVideo.volume = this.value; bumpControlsTimer();">
-    <div style="flex:1;"></div>
-    <button class="icon-btn liquid-glass" onclick="toggleOrientation()">⟳</button>
-    <button class="icon-btn liquid-glass" onclick="toggleSettings()">⚙</button>
-    <button class="icon-btn liquid-glass" onclick="toggleModalFS()">⛶</button>
+    <div id="m-title" style="font-weight:800;">Kanal</div>
   </div>
 </div>
 
@@ -748,763 +248,198 @@ body {
 <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
 <script>
 const PLAYLIST_URL = "https://raw.githubusercontent.com/Dimonovich/TV/Dimonovich/FREE/TV?m3u8";
-const BATCH_SIZE = 10;
+const BATCH_SIZE = 12;
 const MIN_SPLASH_MS = 5500;
-const ADS = ["обновление", "android tv", "free tv", "info", "посмотри", "t.me", "telegram", "vip-", "чат", "reklama", "реклама", "test", "тест", "vpn"];
-
-// 8 til (har biri o'z tilida, alifbo tanlash yo'q)
 const LANGS = [
-  { id: "uz", label: "O‘zbekcha" },
-  { id: "kaa", label: "Qaraqalpaqsha" },
-  { id: "ru", label: "Русский" },
-  { id: "en", label: "English" },
-  { id: "kk", label: "Қазақша" },
-  { id: "ky", label: "Кыргызча" },
-  { id: "tg", label: "Тоҷикӣ" },
-  { id: "tk", label: "Türkmençe" }
+  { id: "uz", label: "O‘zbekcha" }, { id: "kaa", label: "Qaraqalpaqsha" },
+  { id: "ru", label: "Русский" }, { id: "en", label: "English" },
+  { id: "kk", label: "Қазақша" }, { id: "ky", label: "Кыргызча" },
+  { id: "tg", label: "Тоҷикӣ" }, { id: "tk", label: "Türkmençe" }
 ];
-
 const I18N = {
-  uz: {
-    loading: "Loading...",
-    skip: "O‘tkazib yuborish",
-    search: "Kanal qidirish",
-    recommended: "Tavsiya etiladi",
-    tv: "TV",
-    fav: "Sevimli",
-    set: "Sozlamalar",
-    langTitle: "Tilni tanlash",
-    donateTitle: "Donat",
-    idonateSoon: "iDonate — Tez orada",
-    donateDesc: "Ixtiyoriy yordam. @Qaraken_TV_bot orqali yuboring.",
-    namePh: "Ism (Anonim)",
-    amountPh: "Summa",
-    msgPh: "Xabar",
-    send: "Yuborish",
-    cacheTitle: "Kesh",
-    clearCache: "Keshni tozalash",
-    reportErr: "Xato",
-    channelsCount: "ta kanal",
-    shownCount: "ta",
-    empty: "Kanallar topilmadi.",
-    toastSent: "Botga o‘tilmoqda...",
-    toastCleared: "Kesh tozalandi",
-    toastNoCh: "Kanal tanlanmagan",
-    toastCopied: "Nusxalandi",
-    quality: "Sifat",
-    scale: "Masshtab",
-    favRow: "Sevimlilar",
-    footer: "© Shakon TV Pro · @Qaraken_TV_bot"
-  },
-  kaa: {
-    loading: "Loading...",
-    skip: "Ótkazip jiberiw",
-    search: "Kanal izlew",
-    recommended: "Usınıs etiledi",
-    tv: "TV",
-    fav: "Súyikli",
-    set: "Sazlawlar",
-    langTitle: "Tildi tańlaw",
-    donateTitle: "Donat",
-    idonateSoon: "iDonate — Jaqın arada",
-    donateDesc: "Íqtıyarlı járdem. @Qaraken_TV_bot arqalı jiberiń.",
-    namePh: "Atı (Anonim)",
-    amountPh: "Summa",
-    msgPh: "Xabar",
-    send: "Jiberiw",
-    cacheTitle: "Kesh",
-    clearCache: "Keshti tazalaw",
-    reportErr: "Qáte",
-    channelsCount: "kanal",
-    shownCount: "dana",
-    empty: "Kanallar tabılmadı.",
-    toastSent: "Botqa ótilmekte...",
-    toastCleared: "Kesh tazalandı",
-    toastNoCh: "Kanal saylanbaǵan",
-    toastCopied: "Kóshirildi",
-    quality: "Sapa",
-    scale: "Masshtab",
-    favRow: "Súyikliler",
-    footer: "© Shakon TV Pro · @Qaraken_TV_bot"
-  },
-  ru: {
-    loading: "Loading...",
-    skip: "Пропустить",
-    search: "Поиск канала",
-    recommended: "Рекомендуемые",
-    tv: "ТВ",
-    fav: "Избранное",
-    set: "Настройки",
-    langTitle: "Выбор языка",
-    donateTitle: "Донат",
-    idonateSoon: "iDonate — Скоро",
-    donateDesc: "Добровольная помощь. Отправьте через @Qaraken_TV_bot.",
-    namePh: "Имя (Аноним)",
-    amountPh: "Сумма",
-    msgPh: "Сообщение",
-    send: "Отправить",
-    cacheTitle: "Кэш",
-    clearCache: "Очистить кэш",
-    reportErr: "Ошибка",
-    channelsCount: "каналов",
-    shownCount: "шт.",
-    empty: "Каналы не найдены.",
-    toastSent: "Переход в бот...",
-    toastCleared: "Кэш очищен",
-    toastNoCh: "Канал не выбран",
-    toastCopied: "Скопировано",
-    quality: "Качество",
-    scale: "Масштаб",
-    favRow: "Избранное",
-    footer: "© Shakon TV Pro · @Qaraken_TV_bot"
-  },
-  en: {
-    loading: "Loading...",
-    skip: "Skip",
-    search: "Search channel",
-    recommended: "Recommended",
-    tv: "TV",
-    fav: "Favorites",
-    set: "Settings",
-    langTitle: "Select language",
-    donateTitle: "Donate",
-    idonateSoon: "iDonate — Coming soon",
-    donateDesc: "Voluntary support. Send via @Qaraken_TV_bot.",
-    namePh: "Name (Anonymous)",
-    amountPh: "Amount",
-    msgPh: "Message",
-    send: "Send",
-    cacheTitle: "Cache",
-    clearCache: "Clear cache",
-    reportErr: "Error",
-    channelsCount: "channels",
-    shownCount: "shown",
-    empty: "No channels found.",
-    toastSent: "Opening bot...",
-    toastCleared: "Cache cleared",
-    toastNoCh: "No channel selected",
-    toastCopied: "Copied",
-    quality: "Quality",
-    scale: "Scale",
-    favRow: "Favorites",
-    footer: "© Shakon TV Pro · @Qaraken_TV_bot"
-  },
-  kk: {
-    loading: "Loading...",
-    skip: "Өткізу",
-    search: "Арна іздеу",
-    recommended: "Ұсынылады",
-    tv: "ТВ",
-    fav: "Таңдаулы",
-    set: "Баптаулар",
-    langTitle: "Тілді таңдау",
-    donateTitle: "Донат",
-    idonateSoon: "iDonate — Жақында",
-    donateDesc: "Ерікті көмек. @Qaraken_TV_bot арқылы жіберіңіз.",
-    namePh: "Аты (Аноним)",
-    amountPh: "Сома",
-    msgPh: "Хабар",
-    send: "Жіберу",
-    cacheTitle: "Кэш",
-    clearCache: "Кэшті тазалау",
-    reportErr: "Қате",
-    channelsCount: "арна",
-    shownCount: "дана",
-    empty: "Арналар табылмады.",
-    toastSent: "Ботқа өту...",
-    toastCleared: "Кэш тазаланды",
-    toastNoCh: "Арна таңдалмаған",
-    toastCopied: "Көшірілді",
-    quality: "Сапа",
-    scale: "Масштаб",
-    favRow: "Таңдаулылар",
-    footer: "© Shakon TV Pro · @Qaraken_TV_bot"
-  },
-  ky: {
-    loading: "Loading...",
-    skip: "Өткөрүү",
-    search: "Канал издөө",
-    recommended: "Сунушталат",
-    tv: "ТВ",
-    fav: "Тандалмалар",
-    set: "Жөндөөлөр",
-    langTitle: "Тилди тандоо",
-    donateTitle: "Донат",
-    idonateSoon: "iDonate — Жакында",
-    donateDesc: "Ыктыярдуу жардам. @Qaraken_TV_bot аркылуу жөнөтүңүз.",
-    namePh: "Аты (Аноним)",
-    amountPh: "Сумма",
-    msgPh: "Кабар",
-    send: "Жөнөтүү",
-    cacheTitle: "Кэш",
-    clearCache: "Кэшти тазалоо",
-    reportErr: "Ката",
-    channelsCount: "канал",
-    shownCount: "дана",
-    empty: "Каналдар табылган жок.",
-    toastSent: "Ботко өтүү...",
-    toastCleared: "Кэш тазаланды",
-    toastNoCh: "Канал тандалган жок",
-    toastCopied: "Көчүрүлдү",
-    quality: "Сапат",
-    scale: "Масштаб",
-    favRow: "Тандалмалар",
-    footer: "© Shakon TV Pro · @Qaraken_TV_bot"
-  },
-  tg: {
-    loading: "Loading...",
-    skip: "Гузаштан",
-    search: "Ҷустуҷӯи шабака",
-    recommended: "Тавсияшаванда",
-    tv: "ТВ",
-    fav: "Дӯстдошта",
-    set: "Танзимот",
-    langTitle: "Интихоби забон",
-    donateTitle: "Донат",
-    idonateSoon: "iDonate — Ба зудӣ",
-    donateDesc: "Кӯмаки ихтиёрӣ. Тавассути @Qaraken_TV_bot фиристед.",
-    namePh: "Ном (Аноним)",
-    amountPh: "Маблағ",
-    msgPh: "Паём",
-    send: "Фиристодан",
-    cacheTitle: "Кэш",
-    clearCache: "Тоза кардани кэш",
-    reportErr: "Хато",
-    channelsCount: "шабака",
-    shownCount: "адад",
-    empty: "Шабакаҳо ёфт нашуданд.",
-    toastSent: "Гузариш ба бот...",
-    toastCleared: "Кэш тоза шуд",
-    toastNoCh: "Шабака интихоб нашудааст",
-    toastCopied: "Нусхабардорӣ шуд",
-    quality: "Сифат",
-    scale: "Миқёс",
-    favRow: "Дӯстдоштаҳо",
-    footer: "© Shakon TV Pro · @Qaraken_TV_bot"
-  },
-  tk: {
-    loading: "Loading...",
-    skip: "Geçmek",
-    search: "Kanal gözlemek",
-    recommended: "Maslahat berilýär",
-    tv: "TV",
-    fav: "Halanýanlar",
-    set: "Sazlamalar",
-    langTitle: "Dil saýlamak",
-    donateTitle: "Donat",
-    idonateSoon: "iDonate — Tizden",
-    donateDesc: "Meýletin kömek. @Qaraken_TV_bot arkaly ugradyň.",
-    namePh: "Ady (Anonim)",
-    amountPh: "Mukdar",
-    msgPh: "Habar",
-    send: "Ugratmak",
-    cacheTitle: "Keş",
-    clearCache: "Keşi arassalamak",
-    reportErr: "Ýalňyşlyk",
-    channelsCount: "kanal",
-    shownCount: "sany",
-    empty: "Kanallar tapylmady.",
-    toastSent: "Bota geçilýär...",
-    toastCleared: "Keş arassalandy",
-    toastNoCh: "Kanal saýlanmady",
-    toastCopied: "Göçürildi",
-    quality: "Hil",
-    scale: "Masştab",
-    favRow: "Halanýanlar",
-    footer: "© Shakon TV Pro · @Qaraken_TV_bot"
-  }
+  uz: { rec: "Tavsiya etiladi", tv: "TV", fav: "Sevimli", set: "Sozlamalar", lang: "Tilni tanlash", don: "Donat", soon: "iDonate — Tez orada", send: "Yuborish", cache: "Kesh", clear: "Keshni tozalash", err: "Xato", search: "Kanal qidirish", loading: "Yuklanmoqda..." },
+  kaa: { rec: "Usınıs etiledi", tv: "TV", fav: "Súyikli", set: "Sazlawlar", lang: "Tildi tańlaw", don: "Donat", soon: "iDonate — Jaqın arada", send: "Jiberiw", cache: "Kesh", clear: "Keshti tazalaw", err: "Qáte", search: "Kanal izlew", loading: "Júklenbekte..." },
+  ru: { rec: "Рекомендуемые", tv: "ТВ", fav: "Избранное", set: "Настройки", lang: "Выбор языка", don: "Донат", soon: "iDonate — Скоро", send: "Отправить", cache: "Кэш", clear: "Очистить кэш", err: "Ошибка", search: "Поиск канала", loading: "Загрузка..." },
+  en: { rec: "Recommended", tv: "TV", fav: "Favorites", set: "Settings", lang: "Select language", don: "Donate", soon: "iDonate — Coming soon", send: "Send", cache: "Cache", clear: "Clear cache", err: "Error", search: "Search channel", loading: "Loading..." },
+  kk: { rec: "Ұсынылады", tv: "ТВ", fav: "Таңдаулы", set: "Баптаулар", lang: "Тілді таңдау", don: "Донат", soon: "iDonate — Жақында", send: "Жіберу", cache: "Кэш", clear: "Кэшті тазалау", err: "Қате", search: "Арна іздеу", loading: "Жүктелуде..." },
+  ky: { rec: "Сунушталат", tv: "ТВ", fav: "Тандалмалар", set: "Жөндөөлөр", lang: "Тилди тандоо", don: "Донат", soon: "iDonate — Жакында", send: "Жөнөтүү", cache: "Кэш", clear: "Кэшти тазалоо", err: "Ката", search: "Канал издөө", loading: "Жүктөлүүдө..." },
+  tg: { rec: "Тавсияшаванда", tv: "ТВ", fav: "Дӯстдошта", set: "Танзимот", lang: "Интихоби забон", don: "Донат", soon: "iDonate — Ба зудӣ", send: "Фиристодан", cache: "Кэш", clear: "Тоза кардани кэш", err: "Хато", search: "Ҷустуҷӯи шабака", loading: "Боргирӣ..." },
+  tk: { rec: "Maslahat berilýär", tv: "TV", fav: "Halanýanlar", set: "Sazlamalar", lang: "Dil saýlamak", don: "Donat", soon: "iDonate — Tizden", send: "Ugratmak", cache: "Keş", clear: "Keşi arassalamak", err: "Ýalňyşlyk", search: "Kanal gözlemek", loading: "Ýüklenýär..." }
 };
 
-const splash = document.getElementById("splash");
-const splashStatus = document.getElementById("splash-status");
-const splashFill = document.getElementById("splash-fill");
-const modal = document.getElementById("player-modal");
-const modalVideo = document.getElementById("modal-video");
-const popover = document.getElementById("settings-popover");
-const grid = document.getElementById("grid");
-const loadMoreWrap = document.getElementById("load-more-wrap");
-const dock = document.getElementById("dock");
-const dockIndicator = document.getElementById("dock-indicator");
-const tvSection = document.getElementById("tv-section");
-const settingsView = document.getElementById("settings-view");
-
-let channels = [];
-let mode = "all";
-let visibleCount = BATCH_SIZE;
-let currentCh = null;
-let lastBrokenCh = null;
-let hls = null;
-let splashHidden = false;
-let splashStart = Date.now();
-let splashExitTimer = null;
-let isLandscapeLocked = false;
-let hideUiTimer = null;
-
-let favs = JSON.parse(localStorage.getItem("shakon_favs") || "[]");
+let channels = [], mode = "all", visible = BATCH_SIZE, currentCh = null, hls = null;
 let lang = localStorage.getItem("shakon_lang") || "uz";
+let favs = JSON.parse(localStorage.getItem("shakon_favs") || "[]");
+const splashStart = Date.now();
+let splashDone = false;
 
 function t() { return I18N[lang] || I18N.uz; }
-
-function showToast(msg) {
+function toast(m) {
   const el = document.getElementById("toast");
-  el.textContent = msg;
-  el.classList.add("show");
-  clearTimeout(el._tm);
-  el._tm = setTimeout(() => el.classList.remove("show"), 1800);
+  el.textContent = m; el.classList.add("show");
+  setTimeout(() => el.classList.remove("show"), 1800);
+}
+function hideSplash() {
+  if (splashDone) return;
+  splashDone = true;
+  const sp = document.getElementById("splash");
+  sp.classList.add("exit-up");
+  setTimeout(() => { sp.style.display = "none"; }, 700);
+}
+function scheduleSplash() {
+  const wait = Math.max(0, MIN_SPLASH_MS - (Date.now() - splashStart));
+  document.getElementById("splash-fill").style.width = "100%";
+  setTimeout(hideSplash, wait);
 }
 
-function setSplash(pct, text) {
-  splashFill.style.width = Math.min(100, Math.max(8, pct)) + "%";
-  if (text) splashStatus.textContent = text;
-}
-
-function scheduleSplashHide() {
-  if (splashHidden || splashExitTimer) return;
-  const elapsed = Date.now() - splashStart;
-  const wait = Math.max(0, MIN_SPLASH_MS - elapsed);
-  splashExitTimer = setTimeout(() => {
-    splashHidden = true;
-    setSplash(100, "Loading...");
-    splash.classList.add("exit-up");
-  }, wait);
-}
-
-function forceHideSplash() {
-  clearTimeout(splashExitTimer);
-  splashExitTimer = null;
-  splashHidden = true;
-  setSplash(100, "Loading...");
-  splash.classList.add("exit-up");
-}
-
-function renderLangUI() {
+function renderLang() {
   const d = t();
-  document.getElementById("skip-btn").textContent = d.skip;
+  document.getElementById("splash-status").textContent = d.loading;
   document.getElementById("search").placeholder = d.search;
   document.getElementById("nav-tv").textContent = d.tv;
   document.getElementById("nav-fav").textContent = d.fav;
   document.getElementById("nav-set").textContent = d.set;
-  document.getElementById("lbl-lang").textContent = d.langTitle;
-  document.getElementById("lbl-support").textContent = d.donateTitle;
-  document.getElementById("lbl-idonate-soon").textContent = d.idonateSoon;
-  document.getElementById("lbl-donate-desc").textContent = d.donateDesc;
-  document.getElementById("don-name").placeholder = d.namePh;
-  document.getElementById("don-amount").placeholder = d.amountPh;
-  document.getElementById("don-msg").placeholder = d.msgPh;
+  document.getElementById("lbl-lang").textContent = d.lang;
+  document.getElementById("lbl-support").textContent = d.don;
+  document.getElementById("lbl-idonate-soon").textContent = d.soon;
   document.getElementById("btn-donate-send").textContent = d.send;
-  document.getElementById("lbl-cache").textContent = d.cacheTitle;
-  document.getElementById("btn-clear-cache").textContent = d.clearCache;
-  document.getElementById("btn-report-err").textContent = d.reportErr;
-  document.getElementById("lbl-quality").textContent = d.quality;
-  document.getElementById("lbl-scale").textContent = d.scale;
-  document.getElementById("lbl-fav-row").textContent = d.favRow;
-  document.getElementById("lbl-footer").textContent = d.footer;
+  document.getElementById("lbl-cache").textContent = d.cache;
+  document.getElementById("btn-clear-cache").textContent = d.clear;
+  document.getElementById("btn-report-err").textContent = d.err;
+  document.getElementById("cats").innerHTML = `<button class="cat-btn">${d.rec}</button>`;
 
-  if (!splashHidden) splashStatus.textContent = d.loading;
-
-  const chips = document.getElementById("lang-chips");
-  chips.innerHTML = "";
+  const box = document.getElementById("lang-chips");
+  box.innerHTML = "";
   LANGS.forEach(item => {
     const b = document.createElement("button");
     b.className = "chip" + (item.id === lang ? " active" : "");
     b.textContent = item.label;
-    b.onclick = () => {
-      lang = item.id;
-      localStorage.setItem("shakon_lang", lang);
-      renderLangUI();
-      renderCats();
-      renderGrid();
-      if (mode === "settings") {
-        document.getElementById("lbl-lang").scrollIntoView({ behavior: "smooth", block: "nearest" });
-      }
-    };
-    chips.appendChild(b);
+    b.onclick = () => { lang = item.id; localStorage.setItem("shakon_lang", lang); renderLang(); renderGrid(); };
+    box.appendChild(b);
   });
 }
 
-function renderCats() {
-  const el = document.getElementById("cats");
-  el.innerHTML = `<button class="cat-btn liquid-glass active">${t().recommended}</button>`;
-}
-
-function bumpControlsTimer() {
-  modal.classList.remove("ui-hidden");
-  clearTimeout(hideUiTimer);
-  hideUiTimer = setTimeout(() => {
-    popover.classList.remove("open");
-    modal.classList.add("ui-hidden");
-  }, 2000);
-}
-
-modal.addEventListener("click", () => {
-  if (modal.classList.contains("ui-hidden")) bumpControlsTimer();
-  else {
-    clearTimeout(hideUiTimer);
-    popover.classList.remove("open");
-    modal.classList.add("ui-hidden");
-  }
-});
-
-function isBadGroupOrName(name, group) {
-  const s = (name + " " + group).toLowerCase();
-  return ADS.some(k => s.includes(k));
-}
-
 function parseM3U(text) {
-  const lines = text.split("
-");
-  let name = "", group = "";
-  const list = [];
+  const lines = text.split(/\r?\n/);
+  let name = "", list = [];
   for (let line of lines) {
     line = line.trim();
-    if (line.startsWith("#EXTINF")) {
-      name = (line.split(",")[1] || "Kanal").trim();
-      group = ((line.match(/group-title="([^"]+)"/) || [])[1] || "").trim();
-    } else if (line.startsWith("http") && (line.includes(".m3u8") || line.includes(".mp4"))) {
-      if (name && !isBadGroupOrName(name, group)) {
-        list.push({ name, url: line });
-      }
-      name = ""; group = "";
+    if (line.startsWith("#EXTINF")) name = (line.split(",")[1] || "Kanal").trim();
+    else if (line.startsWith("http") && (line.includes(".m3u8") || line.includes(".mp4"))) {
+      if (name) list.push({ name, url: line });
+      name = "";
     }
   }
   return list;
 }
 
-function applyChannels(raw) {
-  const seen = new Set();
-  channels = raw.filter(c => !seen.has(c.url) && seen.add(c.url));
-  visibleCount = BATCH_SIZE;
-  renderCats();
-  renderGrid();
-}
-
-async function loadChannels(showSplash = false) {
-  if (showSplash) {
-    splashStart = Date.now();
-    splashHidden = false;
-    splashExitTimer = null;
-    splash.classList.remove("exit-up");
-    setSplash(20, t().loading);
-  }
+async function loadChannels(force = false) {
   try {
-    const cached = JSON.parse(localStorage.getItem("shakon_cache_v7") || "[]");
-    if (cached.length && !channels.length) {
-      applyChannels(cached);
-      setSplash(65, t().loading);
-    }
+    const cached = JSON.parse(localStorage.getItem("shakon_cache_v9") || "[]");
+    if (cached.length && !channels.length) { channels = cached; renderGrid(); }
   } catch (_) {}
 
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 5000);
-
   try {
-    const res = await fetch(PLAYLIST_URL + (showSplash ? "&t=" + Date.now() : ""), { signal: ctrl.signal });
+    const res = await fetch(PLAYLIST_URL + (force ? "&t=" + Date.now() : ""), { signal: ctrl.signal });
     clearTimeout(timer);
-    if (!res.ok) throw new Error("HTTP");
-    const raw = parseM3U(await res.text());
-    if (raw.length) {
-      localStorage.setItem("shakon_cache_v7", JSON.stringify(raw.slice(0, 1200)));
-      applyChannels(raw);
-      setSplash(92, t().loading);
+    const parsed = parseM3U(await res.text());
+    if (parsed.length) {
+      channels = parsed;
+      localStorage.setItem("shakon_cache_v9", JSON.stringify(parsed.slice(0, 1000)));
+      renderGrid();
     }
   } catch (_) {
     clearTimeout(timer);
-    if (!channels.length) {
-      grid.innerHTML = `<div class="empty">${t().empty}</div>`;
-    }
+    if (!channels.length) document.getElementById("grid").innerHTML = '<div class="empty">↻</div>';
   } finally {
-    scheduleSplashHide();
+    scheduleSplash();
   }
-}
-
-function populateAudioTracks() {
-  const box = document.getElementById("audio-pills");
-  box.innerHTML = '<button class="set-pill active" onclick="setAudio(-1, this)">Default</button>';
-  if (hls && hls.audioTracks && hls.audioTracks.length > 0) {
-    hls.audioTracks.forEach((tr, i) => {
-      const b = document.createElement("button");
-      b.className = "set-pill" + (i === hls.audioTrack ? " active" : "");
-      b.textContent = tr.lang || tr.name || `Audio ${i + 1}`;
-      b.onclick = () => setAudio(i, b);
-      box.appendChild(b);
-    });
-    if (hls.audioTracks.length > 1) box.firstElementChild.classList.remove("active");
-  }
-}
-
-function setAudio(idx, el) {
-  if (!hls) return;
-  hls.audioTrack = Number(idx);
-  document.querySelectorAll("#audio-pills .set-pill").forEach(b => b.classList.remove("active"));
-  if (el) el.classList.add("active");
-  bumpControlsTimer();
-}
-
-function openChannel(ch) {
-  currentCh = ch;
-  lastBrokenCh = ch;
-  modal.classList.add("open");
-  popover.classList.remove("open");
-  document.getElementById("m-title").textContent = ch.name;
-  document.getElementById("play-toggle").textContent = "⏸";
-  syncFavUI();
-  bumpControlsTimer();
-
-  if (hls) { hls.destroy(); hls = null; }
-  modalVideo.muted = false;
-  document.getElementById("quality-pills").innerHTML = '<button class="set-pill active" onclick="setQuality(-1, this)">Auto</button>';
-  document.getElementById("audio-pills").innerHTML = '<button class="set-pill active" onclick="setAudio(-1, this)">Default</button>';
-
-  if (Hls.isSupported()) {
-    hls = new Hls({ enableWorker: true });
-    hls.loadSource(ch.url);
-    hls.attachMedia(modalVideo);
-    hls.on(Hls.Events.MANIFEST_PARSED, (_, data) => {
-      const qBox = document.getElementById("quality-pills");
-      if (data.levels?.length > 1) {
-        data.levels.forEach((lvl, i) => {
-          const b = document.createElement("button");
-          b.className = "set-pill";
-          b.textContent = lvl.height ? `${lvl.height}p` : `S${i + 1}`;
-          b.onclick = () => setQuality(i, b);
-          qBox.appendChild(b);
-        });
-      }
-      populateAudioTracks();
-      modalVideo.play().catch(() => {});
-    });
-    hls.on(Hls.Events.AUDIO_TRACKS_UPDATED, populateAudioTracks);
-  } else if (modalVideo.canPlayType("application/vnd.apple.mpegurl")) {
-    modalVideo.src = ch.url;
-    modalVideo.play().catch(() => {});
-  }
-}
-
-function closeModal() {
-  clearTimeout(hideUiTimer);
-  if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
-  try { screen.orientation?.unlock?.(); } catch (_) {}
-  isLandscapeLocked = false;
-  modal.classList.remove("open", "ui-hidden");
-  popover.classList.remove("open");
-  if (hls) { hls.destroy(); hls = null; }
-  modalVideo.pause();
-  modalVideo.removeAttribute("src");
-}
-
-function togglePlay() {
-  const btn = document.getElementById("play-toggle");
-  if (modalVideo.paused) { modalVideo.play().catch(() => {}); btn.textContent = "⏸"; }
-  else { modalVideo.pause(); btn.textContent = "▶"; }
-  bumpControlsTimer();
-}
-function toggleSettings() { popover.classList.toggle("open"); bumpControlsTimer(); }
-function setQuality(level, el) {
-  if (hls) hls.currentLevel = Number(level);
-  document.querySelectorAll("#quality-pills .set-pill").forEach(b => b.classList.remove("active"));
-  if (el) el.classList.add("active");
-  bumpControlsTimer();
-}
-function setScale(modeName) {
-  modalVideo.classList.remove("scale-16-9", "scale-fill");
-  document.querySelectorAll("#sc-1-1, #sc-16-9, #sc-fill").forEach(b => b.classList.remove("active"));
-  if (modeName === "16:9") {
-    modalVideo.classList.add("scale-16-9");
-    document.getElementById("sc-16-9").classList.add("active");
-    if (!document.fullscreenElement) modal.requestFullscreen?.().catch(() => {});
-  } else if (modeName === "fill") {
-    modalVideo.classList.add("scale-fill");
-    document.getElementById("sc-fill").classList.add("active");
-  } else {
-    document.getElementById("sc-1-1").classList.add("active");
-  }
-  bumpControlsTimer();
-}
-async function toggleOrientation() {
-  try {
-    if (!isLandscapeLocked) {
-      if (!document.fullscreenElement) await modal.requestFullscreen?.().catch(() => {});
-      await screen.orientation?.lock?.("landscape");
-      isLandscapeLocked = true;
-    } else {
-      await screen.orientation?.lock?.("portrait");
-      isLandscapeLocked = false;
-    }
-  } catch (_) {
-    try { screen.orientation?.unlock?.(); } catch (_) {}
-    isLandscapeLocked = !isLandscapeLocked;
-  }
-  bumpControlsTimer();
-}
-function toggleModalFS() {
-  if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
-  else modal.requestFullscreen?.().catch(() => {});
-  bumpControlsTimer();
-}
-function syncFavUI() {
-  const btn = document.getElementById("m-fav-btn");
-  const isFav = currentCh && favs.includes(currentCh.url);
-  btn.textContent = isFav ? "🔖 ✓" : "🔖";
-  btn.classList.toggle("active", Boolean(isFav));
-}
-function toggleCurrentFav() {
-  if (!currentCh) return;
-  favs = favs.includes(currentCh.url) ? favs.filter(u => u !== currentCh.url) : [...favs, currentCh.url];
-  localStorage.setItem("shakon_favs", JSON.stringify(favs));
-  syncFavUI();
-  renderGrid();
-  bumpControlsTimer();
-}
-
-function setMode(m) {
-  mode = m;
-  visibleCount = BATCH_SIZE;
-  const idx = m === "all" ? 0 : (m === "fav" ? 1 : 2);
-  dockIndicator.style.transform = `translateX(${idx * 100}%)`;
-  document.getElementById("d-tv").classList.toggle("active", m === "all");
-  document.getElementById("d-fav").classList.toggle("active", m === "fav");
-  document.getElementById("d-set").classList.toggle("active", m === "settings");
-
-  const isSettings = m === "settings";
-  tvSection.style.display = isSettings ? "none" : "block";
-  settingsView.classList.toggle("open", isSettings);
-  document.getElementById("search").parentElement.style.display = isSettings ? "none" : "flex";
-
-  if (!isSettings) renderGrid();
-}
-
-let isDraggingDock = false, dragStartX = 0;
-function updateDockDrag(clientX) {
-  const rect = dock.getBoundingClientRect();
-  const third = (rect.width - 16) / 3;
-  const rel = Math.max(0, Math.min(third * 2, clientX - rect.left - 8 - third / 2));
-  dockIndicator.style.transform = `translateX(${rel}px)`;
-}
-dock.addEventListener("touchstart", e => { isDraggingDock = true; dragStartX = e.touches[0].clientX; dock.classList.add("dragging"); }, { passive: true });
-dock.addEventListener("touchmove", e => { if (isDraggingDock && Math.abs(e.touches[0].clientX - dragStartX) > 6) updateDockDrag(e.touches[0].clientX); }, { passive: true });
-dock.addEventListener("touchend", e => {
-  if (!isDraggingDock) return;
-  isDraggingDock = false;
-  dock.classList.remove("dragging");
-  const rect = dock.getBoundingClientRect();
-  const ratio = (e.changedTouches[0].clientX - rect.left) / rect.width;
-  if (ratio < 0.34) setMode("all");
-  else if (ratio < 0.67) setMode("fav");
-  else setMode("settings");
-}, { passive: true });
-
-function getFiltered() {
-  const q = document.getElementById("search").value.trim().toLowerCase();
-  return channels.filter(c => {
-    if (q && !c.name.toLowerCase().includes(q)) return false;
-    if (mode === "fav" && !favs.includes(c.url)) return false;
-    return true;
-  });
-}
-
-function showMoreChannels() {
-  visibleCount = Math.min(getFiltered().length, visibleCount + BATCH_SIZE);
-  renderGrid();
 }
 
 function renderGrid() {
-  const list = getFiltered();
-  const items = list.slice(0, visibleCount);
-  const d = t();
-
-  document.getElementById("status-text").textContent = `${list.length} ${d.channelsCount}`;
-  document.getElementById("shown-text").textContent = `${items.length} ${d.shownCount}`;
-
-  if (!items.length) {
-    grid.innerHTML = `<div class="empty">${d.empty}</div>`;
-    loadMoreWrap.style.display = "none";
-    return;
-  }
-
-  const frag = document.createDocumentFragment();
-  items.forEach((ch, idx) => {
+  const q = document.getElementById("search").value.trim().toLowerCase();
+  const list = channels.filter(c => (!q || c.name.toLowerCase().includes(q)) && (mode !== "fav" || favs.includes(c.url)));
+  document.getElementById("status-text").textContent = list.length;
+  document.getElementById("shown-text").textContent = Math.min(visible, list.length);
+  const grid = document.getElementById("grid");
+  grid.innerHTML = "";
+  list.slice(0, visible).forEach((ch, i) => {
     const card = document.createElement("div");
-    card.className = "card liquid-glass" + (idx % 5 === 0 ? " featured" : "");
+    card.className = "card liquid-glass" + (i % 5 === 0 ? " featured" : "");
     card.onclick = () => openChannel(ch);
-
-    const favBtn = document.createElement("button");
-    favBtn.className = "fav liquid-glass" + (favs.includes(ch.url) ? " active" : "");
-    favBtn.textContent = "♥";
-    favBtn.onclick = e => {
+    card.innerHTML = `<div class="logo-area"><div class="emblem-name">${ch.name}</div></div><div class="card-foot"><span class="card-name">${ch.name}</span><span class="badge">LIVE</span></div>`;
+    const fav = document.createElement("button");
+    fav.className = "fav liquid-glass" + (favs.includes(ch.url) ? " active" : "");
+    fav.textContent = "♥";
+    fav.onclick = e => {
       e.stopPropagation();
       favs = favs.includes(ch.url) ? favs.filter(u => u !== ch.url) : [...favs, ch.url];
       localStorage.setItem("shakon_favs", JSON.stringify(favs));
       renderGrid();
     };
-
-    const logoArea = document.createElement("div");
-    logoArea.className = "logo-area";
-    const emblem = document.createElement("div");
-    emblem.className = "emblem-name";
-    emblem.textContent = ch.name;
-    logoArea.appendChild(emblem);
-
-    const foot = document.createElement("div");
-    foot.className = "card-foot";
-    foot.innerHTML = `<div class="card-name">${ch.name}</div><span class="badge">LIVE</span>`;
-
-    card.append(favBtn, logoArea, foot);
-    frag.appendChild(card);
+    card.appendChild(fav);
+    grid.appendChild(card);
   });
+}
 
-  grid.innerHTML = "";
-  grid.appendChild(frag);
+function openChannel(ch) {
+  currentCh = ch;
+  document.getElementById("m-title").textContent = ch.name;
+  document.getElementById("player-modal").classList.add("open");
+  const v = document.getElementById("modal-video");
+  if (hls) { hls.destroy(); hls = null; }
+  if (window.Hls && Hls.isSupported()) {
+    hls = new Hls(); hls.loadSource(ch.url); hls.attachMedia(v);
+    hls.on(Hls.Events.MANIFEST_PARSED, () => v.play().catch(() => {}));
+  } else { v.src = ch.url; v.play().catch(() => {}); }
+}
+function closeModal() {
+  document.getElementById("player-modal").classList.remove("open");
+  if (hls) { hls.destroy(); hls = null; }
+  const v = document.getElementById("modal-video"); v.pause(); v.removeAttribute("src");
+}
 
-  if (items.length < list.length) {
-    loadMoreWrap.style.display = "flex";
-    document.getElementById("load-more-btn").textContent = `+${Math.min(BATCH_SIZE, list.length - items.length)}`;
-  } else {
-    loadMoreWrap.style.display = "none";
-  }
+function setMode(m) {
+  mode = m;
+  const idx = m === "all" ? 0 : (m === "fav" ? 1 : 2);
+  document.getElementById("dock-indicator").style.transform = `translateX(${idx * 100}%)`;
+  document.querySelectorAll(".dock button").forEach(b => b.classList.remove("active"));
+  document.getElementById(m === "all" ? "d-tv" : (m === "fav" ? "d-fav" : "d-set")).classList.add("active");
+  const isSet = m === "settings";
+  document.getElementById("tv-section").style.display = isSet ? "none" : "block";
+  document.getElementById("settings-view").classList.toggle("open", isSet);
+  if (!isSet) renderGrid();
 }
 
 function sendDonateToBot() {
-  const name = (document.getElementById("don-name").value || "").trim() || "Anonim";
-  const amount = (document.getElementById("don-amount").value || "").trim();
-  const msg = (document.getElementById("don-msg").value || "").trim();
-  const txt = `Shakon TV Donat
-${name}${amount ? ` · ${amount}` : ""}${msg ? `
-${msg}` : ""}`;
+  const name = document.getElementById("don-name").value.trim() || "Anonim";
+  const amount = document.getElementById("don-amount").value.trim();
+  const msg = document.getElementById("don-msg").value.trim();
+  const txt = `Shakon TV Donat\n${name}${amount ? " · " + amount : ""}${msg ? "\n" + msg : ""}`;
   navigator.clipboard?.writeText(txt).catch(() => {});
-  showToast(t().toastSent);
+  toast("@Qaraken_TV_bot");
   window.open("https://t.me/Qaraken_TV_bot?start=donate", "_blank", "noopener");
 }
 
 function clearCacheAndReload() {
-  localStorage.removeItem("shakon_cache_v7");
-  showToast(t().toastCleared);
+  localStorage.removeItem("shakon_cache_v9");
+  toast("Kesh tozalandi");
   loadChannels(true);
 }
 
 function copyBrokenReport() {
-  if (!lastBrokenCh) { showToast(t().toastNoCh); return; }
-  const txt = `${lastBrokenCh.name}
-${lastBrokenCh.url}`;
-  navigator.clipboard?.writeText(txt).then(() => showToast(t().toastCopied)).catch(() => {});
+  if (!currentCh) { toast("Kanal tanlanmagan"); return; }
+  navigator.clipboard?.writeText(`${currentCh.name}\n${currentCh.url}`).then(() => toast("Nusxalandi")).catch(() => {});
 }
 
-let scrollLock = false;
-window.addEventListener("scroll", () => {
-  if (scrollLock || mode === "settings") return;
-  if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 420 && visibleCount < getFiltered().length) {
-    scrollLock = true;
-    requestAnimationFrame(() => {
-      visibleCount = Math.min(getFiltered().length, visibleCount + BATCH_SIZE);
-      renderGrid();
-      scrollLock = false;
-    });
-  }
-}, { passive: true });
-
-document.getElementById("search").oninput = () => { visibleCount = BATCH_SIZE; renderGrid(); };
-renderLangUI();
-renderCats();
-setSplash(35, t().loading);
+window.addEventListener("DOMContentLoaded", () => {
+  setTimeout(() => { document.getElementById("splash-fill").style.width = "65%"; }, 800);
+  setTimeout(hideSplash, 7500);
+});
+document.getElementById("search").oninput = () => { visible = BATCH_SIZE; renderGrid(); };
+renderLang();
 loadChannels(false);
 </script>
 </body>
