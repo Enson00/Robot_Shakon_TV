@@ -794,6 +794,72 @@ body {
   font-weight: 800;
 }
 
+
+#player-modal.mini {
+  inset: auto 14px calc(88px + env(safe-area-inset-bottom)) auto;
+  width: min(56vw, 248px);
+  aspect-ratio: 16 / 9;
+  height: auto;
+  border-radius: 18px;
+  border: 1.5px solid rgba(125, 211, 252, 0.55);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72);
+  overflow: hidden;
+  touch-action: none;
+  z-index: 10020;
+}
+#player-modal.mini .modal-top,
+#player-modal.mini .player-bottom,
+#player-modal.mini .quick-hud,
+#player-modal.mini .player-sheet {
+  display: none !important;
+}
+#player-modal.mini .video-stage {
+  width: 100%;
+  height: 100%;
+}
+.mini-controls {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 10025;
+  background: linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.55));
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+#player-modal.mini .mini-controls {
+  display: flex;
+}
+.mini-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.35);
+  background: rgba(12, 20, 38, 0.78);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.mini-drag-bar {
+  display: none;
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 34px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.55);
+  z-index: 10026;
+}
+#player-modal.mini .mini-drag-bar {
+  display: block;
+}
+
 </style>
 </head>
 <body>
@@ -921,12 +987,18 @@ body {
 
 <div id="player-modal">
   <div class="modal-top" id="modal-top">
-    <button class="icon-btn liquid-glass" onclick="closeModal()"><span>✕</span></button>
+    <button class="icon-btn liquid-glass" onclick="minimizePlayer()" title="Kichik oyna"><span>⌄</span></button>
     <div id="m-title" style="font-weight:800;font-size:16px;">Kanal</div>
   </div>
 
+  <div class="mini-drag-bar" id="mini-drag-bar"></div>
   <div class="video-stage" id="video-stage" onclick="onStageTap()">
     <video id="modal-video" autoplay playsinline></video>
+    <div class="mini-controls" id="mini-controls" onclick="event.stopPropagation()">
+      <button class="mini-btn" type="button" onclick="togglePlay()" title="Play/Pause">⏯</button>
+      <button class="mini-btn" type="button" onclick="expandMiniPlayer()" title="Kattalashtirish">⛶</button>
+      <button class="mini-btn" type="button" onclick="closeModal()" title="Yopish">✕</button>
+    </div>
   </div>
 
   <div class="quick-hud" id="quick-hud" onclick="event.stopPropagation()">
@@ -1286,6 +1358,7 @@ function showHudTemp(ms = 3500) {
 }
 function onStageTap() {
   const modal = document.getElementById("player-modal");
+  if (modal.classList.contains("mini")) { expandMiniPlayer(); return; }
   if (sheetOpen) { toggleSheet(false); scheduleAutoHide(4000); return; }
   const isHiddenNow = modal.classList.contains("player-controls-hidden");
   if (isHiddenNow) {
@@ -1477,8 +1550,18 @@ async function toggleOrientation() {
 }
 function openChannel(ch) {
   currentCh = ch;
+  const pm = document.getElementById("player-modal");
+  pm.classList.remove("mini");
+  pm.style.left = "";
+  pm.style.top = "";
+  pm.style.right = "";
+  pm.style.bottom = "";
+  pm.style.transform = "";
+  pm.style.width = "";
+  pm.style.height = "";
+  cssRotated = false;
   document.getElementById("m-title").textContent = ch.name;
-  document.getElementById("player-modal").classList.add("open");
+  pm.classList.add("open");
   sheetOpen = false;
   document.getElementById("player-sheet").classList.remove("open");
   updateSheetFav(); setScale("contain");
@@ -1514,8 +1597,39 @@ function openChannel(ch) {
   showHudTemp(4000);
   scheduleAutoHide(4000);
 }
+function minimizePlayer() {
+  const pm = document.getElementById("player-modal");
+  if (!currentCh || !pm.classList.contains("open")) return;
+  sheetOpen = false;
+  document.getElementById("player-sheet").classList.remove("open");
+  document.getElementById("quick-hud").classList.remove("show");
+  pm.classList.remove("player-controls-hidden");
+  pm.style.transform = "";
+  pm.style.width = "";
+  pm.style.height = "";
+  pm.style.left = "";
+  pm.style.top = "";
+  pm.style.right = "";
+  pm.style.bottom = "";
+  cssRotated = false;
+  pm.classList.add("mini");
+  toast("Kichik oyna");
+}
+function expandMiniPlayer() {
+  const pm = document.getElementById("player-modal");
+  pm.classList.remove("mini");
+  pm.style.left = "";
+  pm.style.top = "";
+  pm.style.right = "";
+  pm.style.bottom = "";
+  pm.style.transform = "";
+  pm.style.width = "";
+  pm.style.height = "";
+  setPlayerControlsVisible(true);
+  scheduleAutoHide(4000);
+}
 function closeModal() {
-  const pm = document.getElementById("player-modal"); pm.classList.remove("open"); pm.classList.remove("player-controls-hidden"); pm.style.transform = ""; pm.style.width = ""; pm.style.height = ""; cssRotated = false;
+  const pm = document.getElementById("player-modal"); pm.classList.remove("open"); pm.classList.remove("mini"); pm.classList.remove("player-controls-hidden"); pm.style.transform = ""; pm.style.width = ""; pm.style.height = ""; pm.style.left = ""; pm.style.top = ""; pm.style.right = ""; pm.style.bottom = ""; cssRotated = false;
   document.getElementById("player-sheet").classList.remove("open");
   document.getElementById("quick-hud").classList.remove("show");
   document.getElementById("brightness-overlay").style.opacity = "0";
@@ -1766,6 +1880,53 @@ setTimeout(dismissSplash, 2600);
   });
   setTimeout(hideSplashNow, 2400);
 })();
+
+(function initPlayerMiniDrag() {
+  const pm = document.getElementById("player-modal");
+  const topBar = document.getElementById("modal-top");
+  let dragging = false, startX = 0, startY = 0, startLeft = 0, startTop = 0, isMiniDrag = false;
+
+  function onDown(e) {
+    if (e.target.closest("button, input")) return;
+    const isMini = pm.classList.contains("mini");
+    const onTop = topBar && topBar.contains(e.target);
+    if (!isMini && !onTop) return;
+    const rect = pm.getBoundingClientRect();
+    dragging = true;
+    isMiniDrag = isMini;
+    startX = e.clientX;
+    startY = e.clientY;
+    startLeft = rect.left;
+    startTop = rect.top;
+    if (isMini) {
+      pm.style.left = rect.left + "px";
+      pm.style.top = rect.top + "px";
+      pm.style.right = "auto";
+      pm.style.bottom = "auto";
+    }
+  }
+  function onMove(e) {
+    if (!dragging) return;
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+    if (!isMiniDrag && dy > 95 && Math.abs(dy) > Math.abs(dx) * 1.2) {
+      dragging = false;
+      minimizePlayer();
+      return;
+    }
+    if (isMiniDrag) {
+      const maxX = Math.max(8, window.innerWidth - pm.offsetWidth - 8);
+      const maxY = Math.max(8, window.innerHeight - pm.offsetHeight - 8);
+      pm.style.left = Math.max(8, Math.min(maxX, startLeft + dx)) + "px";
+      pm.style.top = Math.max(8, Math.min(maxY, startTop + dy)) + "px";
+    }
+  }
+  function onUp() { dragging = false; }
+  pm.addEventListener("pointerdown", onDown);
+  window.addEventListener("pointermove", onMove);
+  window.addEventListener("pointerup", onUp);
+})();
+
 </script>
 
 </body>
