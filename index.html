@@ -34,10 +34,10 @@ body {
     var(--bg);
   color: var(--text);
   min-height: 100vh;
-  padding-bottom: 108px;
+  padding-bottom: 112px;
 }
 
-/* Liquid Glass yordamchi sinf */
+/* Liquid Glass */
 .liquid-glass {
   background: linear-gradient(145deg, var(--glass-strong), var(--glass));
   backdrop-filter: blur(22px) saturate(165%);
@@ -281,12 +281,8 @@ body {
   color: #e2e8f0;
   white-space: nowrap;
 }
-.badge.arch {
-  background: rgba(37, 137, 245, 0.34);
-  color: #bae6fd;
-}
 
-/* Pastki suzuvchi Liquid Glass menyu (Oxirgi olib tashlandi) */
+/* Pastki suzuvchi Liquid Glass menyu (bosib turib sirpanish bilan!) */
 .dock {
   position: fixed;
   left: 16px;
@@ -295,31 +291,51 @@ body {
   z-index: 50;
   display: flex;
   justify-content: space-around;
-  padding: 10px 8px;
+  padding: 8px;
   border-radius: 34px;
+  touch-action: none;
+  user-select: none;
+}
+
+.dock-indicator {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 8px;
+  width: calc((100% - 16px) / 2);
+  border-radius: 26px;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.42), rgba(37, 99, 235, 0.52));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 6px 18px rgba(37, 137, 245, 0.35);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.dock.dragging .dock-indicator {
+  transition: none;
 }
 
 .dock button {
+  position: relative;
+  z-index: 1;
   flex: 1;
   background: transparent;
   border: none;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 700;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 4px;
   padding: 10px 14px;
-  border-radius: 24px;
+  border-radius: 26px;
   cursor: pointer;
-  transition: all 0.18s ease;
+  transition: color 0.18s ease;
 }
 .dock button span:first-child { font-size: 20px; line-height: 1; }
 .dock button.active {
   color: #ffffff;
-  background: linear-gradient(135deg, rgba(56, 189, 248, 0.36), rgba(37, 99, 235, 0.42));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
 /* Kanal ichidagi pleyer */
@@ -327,21 +343,58 @@ body {
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: #03050a;
+  background: #000;
   display: none;
-  flex-direction: column;
+  overflow: hidden;
 }
-#player-modal.open { display: flex; }
+#player-modal.open { display: block; }
 
-.modal-top {
+#modal-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+#modal-video.scale-16-9 { object-fit: cover; }
+#modal-video.scale-fill { object-fit: fill; }
+
+/* Shaffof suyuq shisha ustki va pastki panellar (2 soniyada sekin yo'qoladi) */
+.modal-top,
+.modal-controls {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 15;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 12px 14px;
-  background: rgba(10, 16, 30, 0.88);
-  backdrop-filter: blur(18px);
-  border-bottom: 1px solid var(--border);
   gap: 10px;
+  padding: 12px 14px;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.modal-top {
+  top: 0;
+  background: linear-gradient(180deg, rgba(6, 12, 26, 0.72), transparent);
+}
+
+.modal-controls {
+  bottom: 0;
+  padding-bottom: calc(14px + env(safe-area-inset-bottom));
+  background: linear-gradient(0deg, rgba(6, 12, 26, 0.78), transparent);
+}
+
+#player-modal.ui-hidden .modal-top {
+  opacity: 0;
+  transform: translateY(-14px);
+  pointer-events: none;
+}
+
+#player-modal.ui-hidden .modal-controls {
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
 }
 
 .modal-title {
@@ -351,64 +404,50 @@ body {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-}
-
-.modal-clock {
-  font-size: 14px;
-  color: var(--muted);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
 }
 
 .icon-btn {
   color: #fff;
   border-radius: 18px;
-  padding: 12px 16px;
+  padding: 11px 15px;
   font-size: 18px;
   font-weight: 700;
   cursor: pointer;
-  min-width: 50px;
-  min-height: 48px;
+  min-width: 48px;
+  min-height: 46px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
 
-.modal-stage {
-  position: relative;
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #000;
-  overflow: hidden;
-}
-
-#modal-video {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-#modal-video.scale-16-9 { object-fit: cover; aspect-ratio: 16 / 9; height: auto; }
-#modal-video.scale-fill { object-fit: fill; }
-
 .settings-popover {
   position: absolute;
   right: 14px;
-  bottom: 84px;
+  bottom: calc(78px + env(safe-area-inset-bottom));
   width: 310px;
   max-width: calc(100vw - 28px);
   background: var(--glass-dark);
-  backdrop-filter: blur(22px) saturate(170%);
-  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  backdrop-filter: blur(24px) saturate(175%);
+  -webkit-backdrop-filter: blur(24px) saturate(175%);
   border: 1px solid var(--border);
   box-shadow: inset 0 1px 0 var(--highlight), 0 14px 36px rgba(0, 0, 0, 0.55);
   border-radius: 24px;
   padding: 16px;
-  display: none;
+  display: flex;
   flex-direction: column;
   gap: 14px;
-  z-index: 20;
+  z-index: 25;
+  opacity: 0;
+  transform: translateY(12px) scale(0.97);
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.35s ease;
 }
-.settings-popover.open { display: flex; }
+.settings-popover.open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
 
 .set-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .set-col { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
@@ -429,40 +468,6 @@ body {
   background: linear-gradient(135deg, #38bdf8, #2563eb);
   border-color: rgba(255,255,255,0.45);
 }
-
-.modal-controls {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 14px;
-  background: rgba(10, 16, 30, 0.90);
-  backdrop-filter: blur(18px);
-  border-top: 1px solid var(--border);
-  flex-wrap: wrap;
-}
-
-/* Arxiv shkalasi — faqat arxivi bor kanalda ko'rinadi */
-.archive-bar {
-  display: none;
-  flex-direction: column;
-  gap: 8px;
-  padding: 12px 14px 16px;
-  background: rgba(8, 12, 22, 0.96);
-  border-top: 1px solid var(--border);
-}
-.archive-bar.visible { display: flex; }
-
-.archive-track {
-  width: 100%;
-  height: 6px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.16);
-  overflow: hidden;
-  cursor: pointer;
-}
-.archive-fill { height: 100%; width: 100%; background: var(--accent); }
-.archive-times { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--muted); }
-.archive-btns { display: flex; gap: 10px; flex-wrap: wrap; }
 
 .empty {
   grid-column: 1 / -1;
@@ -487,23 +492,6 @@ body {
   font-size: 15px;
   font-weight: 800;
   cursor: pointer;
-}
-
-/* Fullscreen rejimda vaqt/sanoq ko'rsatkichlarini yashirish */
-#player-modal:fullscreen .modal-clock,
-#player-modal:-webkit-full-screen .modal-clock,
-#player-modal:fullscreen .archive-times,
-#player-modal:-webkit-full-screen .archive-times {
-  display: none !important;
-}
-
-/* Gorizontal (landscape) holatda pleyerni to'liq ekranga yoyish */
-@media (orientation: landscape) {
-  #player-modal.open .modal-top,
-  #player-modal.open .modal-controls,
-  #player-modal.open .archive-bar {
-    opacity: 0.92;
-  }
 }
 </style>
 </head>
@@ -542,84 +530,67 @@ body {
   <button class="load-more-btn liquid-glass" id="load-more-btn" onclick="showMoreChannels()">Yana kanallar yuklash</button>
 </div>
 
-<nav class="dock liquid-glass">
+<nav class="dock liquid-glass" id="dock">
+  <div class="dock-indicator" id="dock-indicator"></div>
   <button id="d-tv" class="active" onclick="setMode('all')"><span>📺</span><span>TV</span></button>
-  <button id="d-arch" onclick="setMode('archive')"><span>⏪</span><span>Arxivli</span></button>
   <button id="d-fav" onclick="setMode('fav')"><span>❤️</span><span>Sevimli</span></button>
 </nav>
 
 <div id="player-modal">
-  <div class="modal-top">
+  <!-- Brauzerning standart "controls" atributi olib tashlandi — sekund sanab turuvchi chiziq va tugmalar endi chiqmaydi -->
+  <video id="modal-video" autoplay playsinline></video>
+
+  <div class="modal-top" onclick="event.stopPropagation(); bumpControlsTimer();">
     <button class="icon-btn liquid-glass" onclick="closeModal()">✕</button>
     <div class="modal-title" id="m-title">Kanal</div>
-    <div class="modal-clock" id="m-clock">--:--</div>
   </div>
 
-  <div class="modal-stage">
-    <video id="modal-video" autoplay playsinline controls></video>
-    <div class="settings-popover" id="settings-popover">
-      <div class="set-row">
-        <span class="set-label">Sevimlilar</span>
-        <button class="set-pill" id="m-fav-btn" onclick="toggleCurrentFav()">🔖 Saqlash</button>
+  <div class="settings-popover" id="settings-popover" onclick="event.stopPropagation(); bumpControlsTimer();">
+    <div class="set-row">
+      <span class="set-label">Sevimlilar</span>
+      <button class="set-pill" id="m-fav-btn" onclick="toggleCurrentFav()">🔖 Saqlash</button>
+    </div>
+    <div class="set-col">
+      <span class="set-label">Audio / Til</span>
+      <div class="set-pills" id="audio-pills">
+        <button class="set-pill active" onclick="setAudio(-1, this)">Default</button>
       </div>
-      <div class="set-col">
-        <span class="set-label">Audio / Til</span>
-        <div class="set-pills" id="audio-pills">
-          <button class="set-pill active" onclick="setAudio(-1, this)">Default</button>
-        </div>
+    </div>
+    <div class="set-col">
+      <span class="set-label">Sifat</span>
+      <div class="set-pills" id="quality-pills">
+        <button class="set-pill active" onclick="setQuality(-1, this)">Auto</button>
       </div>
-      <div class="set-col">
-        <span class="set-label">Sifat</span>
-        <div class="set-pills" id="quality-pills">
-          <button class="set-pill active" onclick="setQuality(-1, this)">Auto</button>
-        </div>
-      </div>
-      <div class="set-col">
-        <span class="set-label">Masshtab</span>
-        <div class="set-pills">
-          <button class="set-pill active" id="sc-1-1" onclick="setScale('1:1')">1:1</button>
-          <button class="set-pill" id="sc-16-9" onclick="setScale('16:9')">16:9</button>
-          <button class="set-pill" id="sc-fill" onclick="setScale('fill')">Fill</button>
-        </div>
+    </div>
+    <div class="set-col">
+      <span class="set-label">Masshtab</span>
+      <div class="set-pills">
+        <button class="set-pill active" id="sc-1-1" onclick="setScale('1:1')">1:1</button>
+        <button class="set-pill" id="sc-16-9" onclick="setScale('16:9')">16:9</button>
+        <button class="set-pill" id="sc-fill" onclick="setScale('fill')">Fill</button>
       </div>
     </div>
   </div>
 
-  <div class="modal-controls">
+  <div class="modal-controls" onclick="event.stopPropagation(); bumpControlsTimer();">
     <button class="icon-btn liquid-glass" id="play-toggle" onclick="togglePlay()">⏸</button>
-    <input style="width:92px" type="range" min="0" max="1" step="0.05" value="1" oninput="modalVideo.volume = this.value">
+    <input style="width:96px" type="range" min="0" max="1" step="0.05" value="1" oninput="modalVideo.volume = this.value; bumpControlsTimer();">
     <div style="flex:1;"></div>
     <button class="icon-btn liquid-glass" title="Gorizontal / Vertikal" onclick="toggleOrientation()">⟳</button>
     <button class="icon-btn liquid-glass" title="Sozlamalar" onclick="toggleSettings()">⚙</button>
     <button class="icon-btn liquid-glass" title="Katta ekran" onclick="toggleModalFS()">⛶</button>
-  </div>
-
-  <div class="archive-bar" id="archive-bar">
-    <div class="archive-track" onclick="scrubArchive(event)">
-      <div class="archive-fill" id="archive-fill"></div>
-    </div>
-    <div class="archive-times">
-      <span>Arxiv</span>
-      <span id="arch-status">Jonli efir</span>
-    </div>
-    <div class="archive-btns">
-      <button class="set-pill active" onclick="seekArchive(0)">Jonli</button>
-      <button class="set-pill" onclick="seekArchive(-30)">-30s</button>
-      <button class="set-pill" onclick="seekArchive(-300)">-5m</button>
-    </div>
   </div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
 <script>
 const PLAYLIST_URL = "https://raw.githubusercontent.com/Dimonovich/TV/Dimonovich/FREE/TV?m3u8";
-const BATCH_SIZE = 10; // Ekranga sig'adigan boshlang'ich va har safar qo'shiladigan kanallar soni
+const BATCH_SIZE = 10;
 const ADS = ["обновление", "android tv", "free tv", "info", "посмотри", "t.me", "telegram", "vip-", "чат", "reklama", "реклама", "test", "тест", "vpn"];
 const FALLBACK_LOGO = "data:image/svg+xml;utf8," + encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="120"><rect width="240" height="120" rx="16" fill="#0f172a"/><text x="120" y="70" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="28" font-weight="700">SHAKON TV</text></svg>'
 );
 
-// Faqat so'ralgan kategoriyalar (O'zbekiston/Qozog'iston yo'q)
 const FIXED_CATEGORIES = [
   "Tavsiya etilgan",
   "Sport",
@@ -636,10 +607,10 @@ const splashFill = document.getElementById("splash-fill");
 const modal = document.getElementById("player-modal");
 const modalVideo = document.getElementById("modal-video");
 const popover = document.getElementById("settings-popover");
-const archiveBar = document.getElementById("archive-bar");
-const archiveFill = document.getElementById("archive-fill");
 const grid = document.getElementById("grid");
 const loadMoreWrap = document.getElementById("load-more-wrap");
+const dock = document.getElementById("dock");
+const dockIndicator = document.getElementById("dock-indicator");
 
 let channels = [];
 let activeCat = "Tavsiya etilgan";
@@ -647,17 +618,11 @@ let mode = "all";
 let visibleCount = BATCH_SIZE;
 let currentCh = null;
 let hls = null;
-let archiveOffsetSec = 0;
 let splashHidden = false;
 let isLandscapeLocked = false;
+let hideUiTimer = null;
 
 let favs = JSON.parse(localStorage.getItem("shakon_favs") || "[]");
-
-function updateClock() {
-  document.getElementById("m-clock").textContent = new Date().toTimeString().slice(0, 5);
-}
-setInterval(updateClock, 10000);
-updateClock();
 
 function setSplash(pct, text) {
   splashFill.style.width = pct + "%";
@@ -670,6 +635,25 @@ function hideSplash() {
   setSplash(100, "Tayyor");
   splash.classList.add("hide");
 }
+
+function bumpControlsTimer() {
+  modal.classList.remove("ui-hidden");
+  clearTimeout(hideUiTimer);
+  hideUiTimer = setTimeout(() => {
+    popover.classList.remove("open");
+    modal.classList.add("ui-hidden");
+  }, 2000);
+}
+
+modal.addEventListener("click", () => {
+  if (modal.classList.contains("ui-hidden")) {
+    bumpControlsTimer();
+  } else {
+    clearTimeout(hideUiTimer);
+    popover.classList.remove("open");
+    modal.classList.add("ui-hidden");
+  }
+});
 
 function isBadGroupOrName(name, group) {
   const s = (name + " " + group).toLowerCase();
@@ -700,7 +684,7 @@ function mapToFixedCategory(name, rawGroup) {
 
 function parseM3U(text) {
   const lines = text.split("\n");
-  let name = "", logo = "", group = "", hasArchive = false, catchupSource = "";
+  let name = "", logo = "", group = "";
   const list = [];
 
   for (let line of lines) {
@@ -709,15 +693,12 @@ function parseM3U(text) {
       name = (line.split(",")[1] || "Kanal").trim();
       logo = (line.match(/tvg-logo="([^"]+)"/) || [])[1] || "";
       group = ((line.match(/group-title="([^"]+)"/) || [])[1] || "").trim();
-      catchupSource = (line.match(/catchup-source="([^"]+)"/) || [])[1] || "";
-      hasArchive = /catchup|catchup-days|timeshift|tvg-rec|archive/i.test(line);
     } else if (line.startsWith("http") && (line.includes(".m3u8") || line.includes(".mp4"))) {
       if (name && !isBadGroupOrName(name, group)) {
-        if (!hasArchive && /archive|catchup|timeshift|dvr/i.test(line)) hasArchive = true;
         const cleanCat = mapToFixedCategory(name, group);
-        list.push({ name, url: line, logo, group: cleanCat, hasArchive, catchupSource });
+        list.push({ name, url: line, logo, group: cleanCat });
       }
-      name = ""; logo = ""; group = ""; hasArchive = false; catchupSource = "";
+      name = ""; logo = ""; group = "";
     }
   }
   return list;
@@ -739,7 +720,7 @@ async function loadChannels(showSplash = false) {
   }
 
   try {
-    const cached = JSON.parse(localStorage.getItem("shakon_cache_v4") || "[]");
+    const cached = JSON.parse(localStorage.getItem("shakon_cache_v5") || "[]");
     if (cached.length && !channels.length) {
       applyChannels(cached);
       setSplash(70, "Keshdan ochildi...");
@@ -757,7 +738,7 @@ async function loadChannels(showSplash = false) {
     if (!res.ok) throw new Error("HTTP");
     const raw = parseM3U(await res.text());
     if (raw.length) {
-      localStorage.setItem("shakon_cache_v4", JSON.stringify(raw.slice(0, 1200)));
+      localStorage.setItem("shakon_cache_v5", JSON.stringify(raw.slice(0, 1200)));
       applyChannels(raw);
     }
   } catch (_) {
@@ -812,26 +793,19 @@ function setAudio(idx, el) {
   hls.audioTrack = Number(idx);
   document.querySelectorAll("#audio-pills .set-pill").forEach(b => b.classList.remove("active"));
   if (el) el.classList.add("active");
+  bumpControlsTimer();
 }
 
-function openChannel(ch, customUrl = null, offsetSec = 0) {
+function openChannel(ch) {
   currentCh = ch;
-  archiveOffsetSec = offsetSec;
-
   modal.classList.add("open");
   popover.classList.remove("open");
   document.getElementById("m-title").textContent = ch.name;
+  document.getElementById("play-toggle").textContent = "⏸";
   syncFavUI();
+  bumpControlsTimer();
 
-  if (ch.hasArchive) {
-    archiveBar.classList.add("visible");
-    archiveFill.style.width = Math.max(5, Math.min(100, 100 + offsetSec / 36)) + "%";
-    document.getElementById("arch-status").textContent = offsetSec === 0 ? "Jonli efir" : `${Math.abs(offsetSec)}s orqada`;
-  } else {
-    archiveBar.classList.remove("visible");
-  }
-
-  const url = customUrl || ch.url;
+  const url = ch.url;
   if (hls) { hls.destroy(); hls = null; }
   modalVideo.muted = false;
 
@@ -870,12 +844,13 @@ function openChannel(ch, customUrl = null, offsetSec = 0) {
 }
 
 function closeModal() {
+  clearTimeout(hideUiTimer);
   if (document.fullscreenElement) {
     document.exitFullscreen?.().catch(() => {});
   }
   try { screen.orientation?.unlock?.(); } catch (_) {}
   isLandscapeLocked = false;
-  modal.classList.remove("open");
+  modal.classList.remove("open", "ui-hidden");
   popover.classList.remove("open");
   if (hls) { hls.destroy(); hls = null; }
   modalVideo.pause();
@@ -886,14 +861,19 @@ function togglePlay() {
   const btn = document.getElementById("play-toggle");
   if (modalVideo.paused) { modalVideo.play().catch(() => {}); btn.textContent = "⏸"; }
   else { modalVideo.pause(); btn.textContent = "▶"; }
+  bumpControlsTimer();
 }
 
-function toggleSettings() { popover.classList.toggle("open"); }
+function toggleSettings() {
+  popover.classList.toggle("open");
+  bumpControlsTimer();
+}
 
 function setQuality(level, el) {
   if (hls) hls.currentLevel = Number(level);
   document.querySelectorAll("#quality-pills .set-pill").forEach(b => b.classList.remove("active"));
   if (el) el.classList.add("active");
+  bumpControlsTimer();
 }
 
 function setScale(modeName) {
@@ -911,6 +891,7 @@ function setScale(modeName) {
   } else {
     document.getElementById("sc-1-1").classList.add("active");
   }
+  bumpControlsTimer();
 }
 
 async function toggleOrientation() {
@@ -929,11 +910,13 @@ async function toggleOrientation() {
     try { screen.orientation?.unlock?.(); } catch (_) {}
     isLandscapeLocked = !isLandscapeLocked;
   }
+  bumpControlsTimer();
 }
 
 function toggleModalFS() {
   if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
   else modal.requestFullscreen?.().catch(() => {});
+  bumpControlsTimer();
 }
 
 function syncFavUI() {
@@ -949,31 +932,7 @@ function toggleCurrentFav() {
   localStorage.setItem("shakon_favs", JSON.stringify(favs));
   syncFavUI();
   renderGrid();
-}
-
-function seekArchive(offsetSec) {
-  if (!currentCh || !currentCh.hasArchive) return;
-  if (!offsetSec) { openChannel(currentCh, currentCh.url, 0); return; }
-  const targetSec = archiveOffsetSec + offsetSec;
-  if (modalVideo.seekable?.length) {
-    const t = modalVideo.currentTime + offsetSec;
-    if (t >= modalVideo.seekable.start(0)) {
-      modalVideo.currentTime = t;
-      archiveOffsetSec = targetSec;
-      document.getElementById("arch-status").textContent = `${Math.abs(targetSec)}s orqada`;
-      return;
-    }
-  }
-  const ts = Math.floor(Date.now() / 1000) + targetSec;
-  const sep = currentCh.url.includes("?") ? "&" : "?";
-  openChannel(currentCh, `${currentCh.url}${sep}utc=${ts}`, targetSec);
-}
-
-function scrubArchive(e) {
-  if (!currentCh || !currentCh.hasArchive) return;
-  const rect = e.currentTarget.getBoundingClientRect();
-  const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-  seekArchive(-Math.round((1 - ratio) * 3600) - archiveOffsetSec);
+  bumpControlsTimer();
 }
 
 function renderCats() {
@@ -991,17 +950,52 @@ function renderCats() {
 function setMode(m) {
   mode = m;
   visibleCount = BATCH_SIZE;
+  const idx = m === "all" ? 0 : 1;
+  dockIndicator.style.transform = `translateX(${idx * 100}%)`;
   document.getElementById("d-tv").classList.toggle("active", m === "all");
-  document.getElementById("d-arch").classList.toggle("active", m === "archive");
   document.getElementById("d-fav").classList.toggle("active", m === "fav");
   renderGrid();
 }
+
+/* Pastki Liquid Glass dock'da barmoqni bosib turib sirpantirib almashtirish */
+let isDraggingDock = false;
+let dragStartX = 0;
+
+function updateDockDrag(clientX) {
+  const rect = dock.getBoundingClientRect();
+  const innerW = rect.width - 16;
+  const half = innerW / 2;
+  const rel = Math.max(0, Math.min(half, clientX - rect.left - 8 - half / 2));
+  dockIndicator.style.transform = `translateX(${rel}px)`;
+}
+
+dock.addEventListener("touchstart", (e) => {
+  isDraggingDock = true;
+  dragStartX = e.touches[0].clientX;
+  dock.classList.add("dragging");
+}, { passive: true });
+
+dock.addEventListener("touchmove", (e) => {
+  if (!isDraggingDock) return;
+  if (Math.abs(e.touches[0].clientX - dragStartX) > 6) {
+    updateDockDrag(e.touches[0].clientX);
+  }
+}, { passive: true });
+
+dock.addEventListener("touchend", (e) => {
+  if (!isDraggingDock) return;
+  isDraggingDock = false;
+  dock.classList.remove("dragging");
+  const rect = dock.getBoundingClientRect();
+  const endX = e.changedTouches[0].clientX;
+  const targetMode = (endX - rect.left) < rect.width / 2 ? "all" : "fav";
+  setMode(targetMode);
+}, { passive: true });
 
 function getFiltered() {
   const q = document.getElementById("search").value.trim().toLowerCase();
   return channels.filter(c => {
     if (q && !c.name.toLowerCase().includes(q)) return false;
-    if (mode === "archive" && !c.hasArchive) return false;
     if (mode === "fav" && !favs.includes(c.url)) return false;
     if (mode === "all" && activeCat !== "Tavsiya etilgan" && c.group !== activeCat) return false;
     return true;
@@ -1022,7 +1016,7 @@ function renderGrid() {
   document.getElementById("shown-text").textContent = `${items.length} ta ko‘rinmoqda`;
 
   if (!items.length) {
-    grid.innerHTML = `<div class="empty">${mode === "archive" ? "Bu playlistda arxivli kanallar topilmadi." : "Kanallar topilmadi."}</div>`;
+    grid.innerHTML = `<div class="empty">Kanallar topilmadi.</div>`;
     loadMoreWrap.style.display = "none";
     return;
   }
@@ -1055,7 +1049,7 @@ function renderGrid() {
     foot.className = "card-foot";
     foot.innerHTML = `
       <div class="card-name">${ch.name}</div>
-      <span class="badge ${ch.hasArchive ? "arch" : ""}">${ch.hasArchive ? "⏪ Arxiv" : "LIVE"}</span>
+      <span class="badge">LIVE</span>
     `;
 
     card.append(favBtn, logoArea, foot);
@@ -1073,7 +1067,6 @@ function renderGrid() {
   }
 }
 
-// Pastga tushganda avtomatik ravishda yana kanallar qo'shish (silliq infinite scroll)
 let scrollLock = false;
 window.addEventListener("scroll", () => {
   if (scrollLock) return;
