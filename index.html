@@ -408,7 +408,7 @@ body {
 .settings-view.open { display: flex; }
 .panel { border-radius: 28px; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
 .panel > * { position: relative; z-index: 1; }
-.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chips { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 10px; }
 .chip {
   padding: 13px 18px;
   border-radius: 18px;
@@ -1041,9 +1041,7 @@ function applyUiScale() {
 }
 function stepUiScale(delta) {
   uiScale += delta;
-  const savedTempM3U = sessionStorage.getItem("shakon_temp_m3u");
-if (savedTempM3U) { const inp = document.getElementById("custom-m3u-url"); if (inp) inp.value = savedTempM3U; }
-applyUiScale();
+  applyUiScale();
 }
 
 function expandSearch() {
@@ -1076,45 +1074,46 @@ function toast(m) {
 
 function renderLang() {
   const d = t();
-  document.getElementById("search").placeholder = d.search;
-  document.getElementById("hide-search").placeholder = d.hideSearch;
-  document.getElementById("lbl-ui-size").textContent = d.sizeTitle;
-  document.getElementById("lbl-hide-channels").textContent = d.hideTitle;
-  document.getElementById("nav-tv").textContent = d.tv;
-  document.getElementById("nav-fav").textContent = d.fav;
-  document.getElementById("nav-set").textContent = d.set;
-  document.getElementById("lbl-lang").textContent = d.lang;
-  document.getElementById("lbl-support").textContent = d.don;
-  document.getElementById("lbl-idonate-soon").textContent = d.soon;
-  document.getElementById("btn-donate-send").textContent = d.send;
-  document.getElementById("lbl-cache").textContent = d.cache;
-  document.getElementById("btn-clear-cache").textContent = d.clear;
-  document.getElementById("btn-report-err").textContent = d.err;
-  document.getElementById("don-name").placeholder = d.donName;
-  document.getElementById("don-amount").placeholder = d.donAmt;
-  document.getElementById("don-msg").placeholder = d.donMsg;
-  document.getElementById("btn-size-small").textContent = d.sizeSmall;
-  document.getElementById("btn-size-large").textContent = d.sizeLarge;
-  document.getElementById("btn-reset-hidden").textContent = d.resetHidden;
-  document.getElementById("lbl-copy-title").textContent = d.copyLbl;
-  document.getElementById("lbl-copy-text").textContent = d.copyText;
-  document.getElementById("lbl-sleep").textContent = d.sleepLbl;
-  document.getElementById("st-0").textContent = d.offLbl;
-  document.getElementById("st-15").textContent = d.m15;
-  document.getElementById("st-30").textContent = d.m30;
-  document.getElementById("st-60").textContent = d.m60;
-  document.getElementById("btn-mute-toggle").textContent = d.muteLbl;
-  document.getElementById("lbl-custom-m3u").textContent = d.m3uTitle;
-  document.getElementById("custom-m3u-url").placeholder = d.m3uPh;
-  document.getElementById("btn-m3u-connect").textContent = d.m3uConnect;
-  document.getElementById("btn-m3u-clear").textContent = d.m3uClear;
-  document.getElementById("nav-m3u").textContent = d.navM3u;
-  document.getElementById("lbl-m3u-tab-title").textContent = d.m3uTabTitle;
-  document.getElementById("lbl-m3u-tab-desc").textContent = d.m3uTabDesc;
-  document.getElementById("lbl-sheet-fav").textContent = d.favsLbl;
-  document.getElementById("lbl-sheet-audio").textContent = d.audioLbl;
-  document.getElementById("lbl-sheet-qual").textContent = d.qualLbl;
-  document.getElementById("lbl-sheet-scale").textContent = d.scaleLbl;
+  const safeText = (id, val) => { const el = document.getElementById(id); if (el && val !== undefined) el.textContent = val; };
+  const safePh = (id, val) => { const el = document.getElementById(id); if (el && val !== undefined) el.placeholder = val; };
+  safePh("search", d.search);
+  safePh("hide-search", d.hideSearch);
+  safeText("lbl-ui-size", d.sizeTitle);
+  safeText("lbl-hide-channels", d.hideTitle);
+  safeText("nav-tv", d.tv);
+  safeText("nav-fav", d.fav);
+  safeText("nav-set", d.set);
+  safeText("lbl-lang", d.lang);
+  safeText("lbl-support", d.don);
+  safeText("lbl-idonate-soon", d.soon);
+  safeText("btn-donate-send", d.send);
+  safeText("lbl-cache", d.cache);
+  safeText("btn-clear-cache", d.clear);
+  safeText("btn-report-err", d.err);
+  safePh("don-name", d.donName);
+  safePh("don-amount", d.donAmt);
+  safePh("don-msg", d.donMsg);
+  safeText("btn-size-small", d.sizeSmall);
+  safeText("btn-size-large", d.sizeLarge);
+  safeText("btn-reset-hidden", d.resetHidden);
+  safeText("lbl-copy-title", d.copyLbl);
+  safeText("lbl-copy-text", d.copyText);
+  safeText("lbl-sleep", d.sleepLbl);
+  safeText("st-0", d.offLbl);
+  safeText("st-15", d.m15);
+  safeText("st-30", d.m30);
+  safeText("st-60", d.m60);
+  safeText("btn-mute-toggle", d.muteLbl);
+  safePh("custom-m3u-url", d.m3uPh);
+  safeText("btn-m3u-connect", d.m3uConnect);
+  safeText("btn-m3u-clear", d.m3uClear);
+  safeText("nav-m3u", d.navM3u);
+  safeText("lbl-m3u-tab-title", d.m3uTabTitle);
+  safeText("lbl-m3u-tab-desc", d.m3uTabDesc);
+  safeText("lbl-sheet-fav", d.favsLbl);
+  safeText("lbl-sheet-audio", d.audioLbl);
+  safeText("lbl-sheet-qual", d.qualLbl);
+  safeText("lbl-sheet-scale", d.scaleLbl);
   updateSheetFav();
 
   const box = document.getElementById("lang-chips");
@@ -1149,17 +1148,24 @@ function parseM3U(text) {
   return list;
 }
 
-async function fetchWithTimeout(url, ms = 4000) {
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), ms);
+async function fetchWithTimeout(url, ms = 6000) {
+  const tryFetch = async (target) => {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), ms);
+    try {
+      const res = await fetch(target, { signal: ctrl.signal });
+      clearTimeout(timer);
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return await res.text();
+    } catch (e) {
+      clearTimeout(timer);
+      throw e;
+    }
+  };
   try {
-    const res = await fetch(url, { signal: ctrl.signal });
-    clearTimeout(timer);
-    if (!res.ok) throw new Error("HTTP " + res.status);
-    return await res.text();
-  } catch (e) {
-    clearTimeout(timer);
-    throw e;
+    return await tryFetch(url);
+  } catch (_) {
+    return await tryFetch("https://api.allorigins.win/raw?url=" + encodeURIComponent(url));
   }
 }
 
