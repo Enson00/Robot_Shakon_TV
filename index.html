@@ -133,14 +133,16 @@ body {
 .liquid-glass {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(155deg, rgba(255,255,255,0.26), rgba(125,211,252,0.10) 45%, rgba(255,255,255,0.14));
-  backdrop-filter: blur(28px) saturate(200%) contrast(1.06);
-  -webkit-backdrop-filter: blur(28px) saturate(200%) contrast(1.06);
+  background: linear-gradient(155deg, rgba(255,255,255,0.22), rgba(56,189,248,0.12) 48%, rgba(15,23,42,0.72));
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
   border: 1px solid var(--border);
   box-shadow:
-    inset 0 1.5px 0 var(--highlight),
-    inset 0 -1.5px 0 rgba(125, 211, 252, 0.25),
-    0 16px 38px rgba(0, 0, 0, 0.48);
+    inset 0 1px 0 var(--highlight),
+    0 10px 24px rgba(0, 0, 0, 0.42);
+  transform: translateZ(0);
+  will-change: transform;
+  contain: layout style paint;
 }
 .liquid-glass::before {
   content: "";
@@ -218,8 +220,8 @@ body {
   align-items: center;
   gap: 10px;
   background: linear-gradient(180deg, rgba(10, 20, 42, 0.78), rgba(7, 14, 30, 0.68));
-  backdrop-filter: blur(26px) saturate(190%);
-  -webkit-backdrop-filter: blur(26px) saturate(190%);
+  backdrop-filter: blur(10px) saturate(135%);
+  -webkit-backdrop-filter: blur(10px) saturate(135%);
   border-bottom: 1px solid var(--border);
 }
 
@@ -345,7 +347,9 @@ body {
   position: relative;
   border-radius: 28px;
   cursor: pointer;
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.16s ease-out;
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 220px;
 }
 .card:active { transform: scale(0.975); }
 .card.featured { grid-column: 1 / -1; }
@@ -546,7 +550,7 @@ body {
   top: 8px;
   bottom: 8px;
   left: 8px;
-  width: calc((100% - 16px) / 3);
+  width: calc((100% - 16px) / 4);
   border-radius: 28px;
   background: linear-gradient(145deg, rgba(125,211,252,0.62), rgba(37,99,235,0.72));
   border: 1.2px solid rgba(255,255,255,0.58);
@@ -614,7 +618,7 @@ body {
   background: #000;
   opacity: 0;
   pointer-events: none;
-  z-index: 9998;
+  z-index: 10001;
   transition: opacity 0.2s ease;
 }
 
@@ -640,16 +644,36 @@ body {
 
 .quick-hud {
   position: absolute;
-  right: 16px;
-  top: 50%;
-  transform: translateY(-50%);
+  left: 14px;
+  right: 14px;
+  bottom: 84px;
   z-index: 10003;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  justify-content: space-between;
   gap: 12px;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.28s ease;
+  transform: translateY(10px);
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.quick-hud.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+.modal-top, .player-bottom {
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.player-controls-hidden .modal-top {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: translateY(-10px);
+}
+.player-controls-hidden .player-bottom {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: translateY(12px);
 }
 .quick-hud.show { opacity: 1; pointer-events: auto; }
 .hud-box {
@@ -813,6 +837,23 @@ body {
     <div class="grid" id="grid"><div class="empty">Yuklanmoqda...</div></div>
   </div>
 
+  <section class="settings-view" id="m3u-section">
+    <div class="panel liquid-glass">
+      <div id="lbl-m3u-tab-title" style="font-weight:800;font-size:16px;">Mening pleylistim</div>
+      <div id="lbl-m3u-tab-desc" style="font-size:13.5px;color:var(--muted);">Shaxsiy .m3u / .m3u8 havolangiz asosiy TV kanallarga aralashmaydi.</div>
+      <input class="field" id="custom-m3u-url" type="url" placeholder="https://... .m3u yoki .m3u8 havola">
+      <div class="btn-row">
+        <button class="action-btn" style="flex:1;" id="btn-m3u-connect" onclick="connectCustomM3U()">Ulash</button>
+        <button class="secondary-btn" id="btn-m3u-clear" onclick="clearCustomM3U()">Tozalash</button>
+      </div>
+    </div>
+    <div class="meta-row">
+      <span id="m3u-status-text">0</span>
+      <span id="m3u-shown-text">0</span>
+    </div>
+    <div class="grid" id="m3u-grid"><div class="empty">M3U havola ulanmagan</div></div>
+  </section>
+
   <section class="settings-view" id="settings-view">
     <div class="panel liquid-glass">
       <div id="lbl-support" style="font-weight:800;font-size:16px;">Donat</div>
@@ -850,7 +891,17 @@ body {
         <button class="secondary-btn" id="btn-report-err" onclick="copyBrokenReport()">Xato</button>
       </div>
     </div>
-    <div class="panel liquid-glass" style="padding:12px 16px;border-radius:20px;">
+    <div class="panel liquid-glass" style="padding:14px 16px;border-radius:22px;">
+      <div id="lbl-sleep" style="font-weight:800;font-size:14.5px;">Uyqu taymeri</div>
+      <div class="chips" style="gap:8px;">
+        <button class="chip active" id="st-0" onclick="setSleepTimer(0)">O‘chirilgan</button>
+        <button class="chip" id="st-15" onclick="setSleepTimer(15)">15 daq</button>
+        <button class="chip" id="st-30" onclick="setSleepTimer(30)">30 daq</button>
+        <button class="chip" id="st-60" onclick="setSleepTimer(60)">60 daq</button>
+      </div>
+      <button class="secondary-btn" id="btn-mute-toggle" onclick="toggleGlobalMute()">Ovozni o‘chirish (Mute)</button>
+    </div>
+    <div class="panel liquid-glass" style="padding:10px 14px;border-radius:18px;">
       <div id="lbl-copy-title" style="font-weight:700;font-size:12.5px;color:var(--muted);">Mualliflik huquqi</div>
       <div id="lbl-copy-text" style="font-size:12px;color:var(--muted);opacity:0.9;">© Shakon TV Pro — Barcha mualliflik huquqlari himoyalangan.</div>
       <div style="font-size:11.5px;opacity:0.78;">@Qaraken_TV_bot</div>
@@ -861,6 +912,7 @@ body {
   <div class="dock-indicator" id="dock-indicator"></div>
   <button id="d-tv" class="active" onclick="setMode('all')"><span>📺</span><span id="nav-tv">TV</span></button>
   <button id="d-fav" onclick="setMode('fav')"><span>❤️</span><span id="nav-fav">Sevimli</span></button>
+  <button id="d-m3u" onclick="setMode('custom')"><span>📂</span><span id="nav-m3u">M3U</span></button>
   <button id="d-set" onclick="setMode('settings')"><span>⚙</span><span id="nav-set">Sozlamalar</span></button>
 </nav>
 
@@ -878,15 +930,17 @@ body {
   </div>
 
   <div class="quick-hud" id="quick-hud" onclick="event.stopPropagation()">
-    <div class="hud-box">
-      <button class="hud-btn" onclick="stepVolume(0.1)">🔊+</button>
+    <div class="hud-box" style="flex:1;flex-direction:row;padding:10px 14px;gap:10px;">
+      <button class="hud-btn" onclick="stepVolume(-0.1)">🔉</button>
+      <input type="range" id="vol-slider" min="0" max="100" value="100" oninput="setVolumePct(this.value)" style="flex:1;accent-color:#38bdf8;">
       <span class="hud-val" id="hud-vol">100%</span>
-      <button class="hud-btn" onclick="stepVolume(-0.1)">🔉-</button>
+      <button class="hud-btn" onclick="stepVolume(0.1)">🔊</button>
     </div>
-    <div class="hud-box">
-      <button class="hud-btn" onclick="stepBrightness(0.1)">☀+</button>
+    <div class="hud-box" style="flex:1;flex-direction:row;padding:10px 14px;gap:10px;">
+      <button class="hud-btn" onclick="stepBrightness(-0.1)">🌙</button>
+      <input type="range" id="bright-slider" min="25" max="100" value="100" oninput="setBrightnessPct(this.value)" style="flex:1;accent-color:#fde047;">
       <span class="hud-val" id="hud-bright">100%</span>
-      <button class="hud-btn" onclick="stepBrightness(-0.1)">🌙-</button>
+      <button class="hud-btn" onclick="stepBrightness(0.1)">☀</button>
     </div>
   </div>
 
@@ -930,9 +984,11 @@ body {
 <script>
 const PLAYLIST_URLS = [
   "https://raw.githubusercontent.com/Dimonovich/TV/Dimonovich/FREE/TV?m3u8",
+  "https://iptv-org.github.io/iptv/languages/rus.m3u",
+  "https://iptv-org.github.io/iptv/countries/uz.m3u",
   "https://iptv-org.github.io/iptv/index.m3u"
 ];
-const BATCH_SIZE = 24;
+const BATCH_SIZE = 60;
 
 const LANGS = [
   { id: "uz", label: "O‘zbekcha" },
@@ -948,16 +1004,16 @@ const LANGS = [
 ];
 
 const I18N = {
-  uz: { tv: "TV", fav: "Sevimli", set: "Sozlamalar", lang: "Tilni tanlash", don: "Donat", soon: "iDonate — Tez orada", send: "Yuborish", cache: "Kesh", clear: "Keshni tozalash", err: "Xato", search: "Kanal qidiring", hideTitle: "Kanallarni ko‘rsatmaslik", hideSearch: "Yashirish uchun kanal qidirish", sizeTitle: "Tugmalar va hajm", favsLbl: "Sevimlilar", saveFav: "♥ Saqlash", savedFav: "♥ Saqlangan", audioLbl: "Audio / Til", qualLbl: "Sifat", scaleLbl: "Masshtab", hideBtn: "O‘chirish", showBtn: "Ko‘rsatish", resetHidden: "Yashirilganlarni tiklash", noCh: "Kanal topilmadi", loading: "Yuklanmoqda...", donName: "Ism (Anonim)", donAmt: "Summa", donMsg: "Xabar", copyLbl: "Mualliflik huquqi", copyText: "© Shakon TV Pro — Barcha mualliflik huquqlari himoyalangan.", sizeSmall: "A- Kichik", sizeLarge: "A+ Katta", restored: "Tiklandi", cacheCleared: "Kesh tozalandi", copied: "Nusxalandi", noChannel: "Kanal tanlanmagan" },
-  uz_cyr: { tv: "ТВ", fav: "Севимли", set: "Созламалар", lang: "Тилни танлаш", don: "Донат", soon: "iDonate — Тез орада", send: "Юбориш", cache: "Кэш", clear: "Кэшни тозалаш", err: "Хато", search: "Канал қидиринг", hideTitle: "Каналларни кўрсатмаслик", hideSearch: "Яшириш учун канал қидириш", sizeTitle: "Тугмалар ва ҳажм", favsLbl: "Севимлилар", saveFav: "♥ Сақлаш", savedFav: "♥ Сақланган", audioLbl: "Аудио / Тил", qualLbl: "Сифат", scaleLbl: "Масштаб", hideBtn: "Ўчириш", showBtn: "Кўрсатиш", resetHidden: "Яширилганларни тиклаш", noCh: "Канал топилмади", loading: "Юкланмоқда...", donName: "Исм (Аноним)", donAmt: "Сумма", donMsg: "Хабар", copyLbl: "Муаллифлик ҳуқуқи", copyText: "© Shakon TV Pro — Барча муаллифлик ҳуқуқлари ҳимояланган.", sizeSmall: "A- Кичик", sizeLarge: "A+ Катта", restored: "Тикланди", cacheCleared: "Кэш тозаланди", copied: "Нусхаланди", noChannel: "Канал танланмаган" },
-  kaa: { tv: "TV", fav: "Súyikli", set: "Sazlawlar", lang: "Tildi tańlaw", don: "Donat", soon: "iDonate — Jaqın arada", send: "Jiberiw", cache: "Kesh", clear: "Keshti tazalaw", err: "Qáte", search: "Kanal izleń", hideTitle: "Kanallardı kórsetbew", hideSearch: "Jasırıw ushın kanal izlew", sizeTitle: "Túymeler hám kólem", favsLbl: "Súyikliler", saveFav: "♥ Saqlaw", savedFav: "♥ Saqlangan", audioLbl: "Audio / Til", qualLbl: "Sapa", scaleLbl: "Masshtab", hideBtn: "Óshiriw", showBtn: "Kórsetiw", resetHidden: "Jasırılǵanlardı tiklew", noCh: "Kanal tabılmadı", loading: "Júklenbekte...", donName: "Atı (Anonim)", donAmt: "Summa", donMsg: "Xabar", copyLbl: "Avtorlıq huqıq", copyText: "© Shakon TV Pro — Barlıq avtorlıq huqıqlar qorǵalǵan.", sizeSmall: "A- Kishi", sizeLarge: "A+ Úlken", restored: "Tiklendi", cacheCleared: "Kesh tazalandı", copied: "Kóshirilip alındı", noChannel: "Kanal tańlanbaǵan" },
-  kaa_cyr: { tv: "ТВ", fav: "Сүйикли", set: "Сазлаўлар", lang: "Тилди таңлаў", don: "Донат", soon: "iDonate — Жақын арада", send: "Жибериў", cache: "Кеш", clear: "Кешти тазалаў", err: "Қәте", search: "Канал излең", hideTitle: "Каналларды көрсетпеў", hideSearch: "Жасырыў ушын канал излеў", sizeTitle: "Түймелер ҳәм көлем", favsLbl: "Сүйиклилер", saveFav: "♥ Сақлаў", savedFav: "♥ Сақланған", audioLbl: "Аудио / Тил", qualLbl: "Сапа", scaleLbl: "Масштаб", hideBtn: "Өшириў", showBtn: "Көрсетиў", resetHidden: "Жасырылғанларды тиклеў", noCh: "Канал табылмады", loading: "Жүкленбекте...", donName: "Аты (Аноним)", donAmt: "Сумма", donMsg: "Хабар", copyLbl: "Авторлық ҳуқық", copyText: "© Shakon TV Pro — Барлық авторлық ҳуқықлар қорғалған.", sizeSmall: "A- Киши", sizeLarge: "A+ Үлкен", restored: "Тикленди", cacheCleared: "Кеш тазаланды", copied: "Көширилди", noChannel: "Канал таңланбаған" },
-  ru: { tv: "ТВ", fav: "Избранное", set: "Настройки", lang: "Выбор языка", don: "Донат", soon: "iDonate — Скоро", send: "Отправить", cache: "Кэш", clear: "Очистить кэш", err: "Ошибка", search: "Ищите канал", hideTitle: "Скрывать каналы", hideSearch: "Поиск канала для скрытия", sizeTitle: "Размер кнопок", favsLbl: "Избранное", saveFav: "♥ Сохранить", savedFav: "♥ Сохранено", audioLbl: "Аудио / Язык", qualLbl: "Качество", scaleLbl: "Масштаб", hideBtn: "Скрыть", showBtn: "Показать", resetHidden: "Восстановить скрытые", noCh: "Канал не найден", loading: "Загрузка...", donName: "Имя (Аноним)", donAmt: "Сумма", donMsg: "Сообщение", copyLbl: "Авторские права", copyText: "© Shakon TV Pro — Все права защищены.", sizeSmall: "A- Мелко", sizeLarge: "A+ Крупно", restored: "Восстановлено", cacheCleared: "Кэш очищен", copied: "Скопировано", noChannel: "Канал не выбран" },
-  en: { tv: "TV", fav: "Favorites", set: "Settings", lang: "Select language", don: "Donate", soon: "iDonate — Coming soon", send: "Send", cache: "Cache", clear: "Clear cache", err: "Error", search: "Search channel", hideTitle: "Hide channels", hideSearch: "Search channel to hide", sizeTitle: "Button size", favsLbl: "Favorites", saveFav: "Save", savedFav: "Saved", audioLbl: "Audio / Language", qualLbl: "Quality", scaleLbl: "Aspect", hideBtn: "Hide", showBtn: "Show", resetHidden: "Restore hidden", noCh: "No channels found", loading: "Loading...", donName: "Name (Anonymous)", donAmt: "Amount", donMsg: "Message", copyLbl: "Copyright", copyText: "© Shakon TV Pro — All rights reserved.", sizeSmall: "A- Small", sizeLarge: "A+ Large", restored: "Restored", cacheCleared: "Cache cleared", copied: "Copied", noChannel: "No channel selected" },
-  kk: { tv: "ТВ", fav: "Таңдаулы", set: "Баптаулар", lang: "Тілді таңдау", don: "Донат", soon: "iDonate — Жақында", send: "Жіберу", cache: "Кэш", clear: "Кэшті тазалау", err: "Қате", search: "Арна іздеу", hideTitle: "Арналарды жасыру", hideSearch: "Жасыру үшін арна іздеу", sizeTitle: "Батырма өлшемі", favsLbl: "Таңдаулылар", saveFav: "Сақтау", savedFav: "Сақталды", audioLbl: "Аудио / Тіл", qualLbl: "Сапа", scaleLbl: "Масштаб", hideBtn: "Жасыру", showBtn: "Көрсету", resetHidden: "Жасырылғандарды қалпына келтіру", noCh: "Арна табылмады", loading: "Жүктелуде...", donName: "Аты (Аноним)", donAmt: "Сома", donMsg: "Хабарлама", copyLbl: "Авторлық құқық", copyText: "© Shakon TV Pro — Барлық құқықтар қорғалған.", sizeSmall: "A- Кіші", sizeLarge: "A+ Үлкен", restored: "Қалпына келтірілді", cacheCleared: "Кэш тазартылды", copied: "Көшірілді", noChannel: "Арна таңдалмаған" },
-  ky: { tv: "ТВ", fav: "Тандалма", set: "Жөндөөлөр", lang: "Тилди тандоо", don: "Донат", soon: "iDonate — Жакында", send: "Жөнөтүү", cache: "Кэш", clear: "Кэшти тазалоо", err: "Ката", search: "Канал издөө", hideTitle: "Каналдарды жашыруу", hideSearch: "Жашыруу үчүн канал издөө", sizeTitle: "Баскыч өлчөмү", favsLbl: "Тандалмалар", saveFav: "Сактоо", savedFav: "Сакталды", audioLbl: "Аудио / Тил", qualLbl: "Сапат", scaleLbl: "Масштаб", hideBtn: "Жашыруу", showBtn: "Көрсөтүү", resetHidden: "Жашырылгандарды калыбына келтирүү", noCh: "Канал табылган жок", loading: "Жүктөлүүдө...", donName: "Аты (Аноним)", donAmt: "Сумма", donMsg: "Билдирүү", copyLbl: "Автордук укук", copyText: "© Shakon TV Pro — Бардык укуктар корголгон.", sizeSmall: "A- Кичине", sizeLarge: "A+ Чоң", restored: "Калыбына келтирилди", cacheCleared: "Кэш тазаланды", copied: "Көчүрүлдү", noChannel: "Канал тандалган жок" },
-  tg: { tv: "ТВ", fav: "Дӯстдошта", set: "Танзимот", lang: "Интихоби забон", don: "Донат", soon: "iDonate — Ба қарибӣ", send: "Фиристодан", cache: "Кэш", clear: "Тоза кардани кэш", err: "Хато", search: "Ҷустуҷӯи шабака", hideTitle: "Пинҳон кардани шабакаҳо", hideSearch: "Ҷустуҷӯ барои пинҳон кардан", sizeTitle: "Андозаи тугмаҳо", favsLbl: "Дӯстдоштаҳо", saveFav: "Нигоҳ доштан", savedFav: "Нигоҳ дошта шуд", audioLbl: "Аудио / Забон", qualLbl: "Сифат", scaleLbl: "Миқёс", hideBtn: "Пинҳон", showBtn: "Намоиш", resetHidden: "Барқарор кардани пинҳоншудаҳо", noCh: "Шабака ёфт нашуд", loading: "Боргирӣ...", donName: "Ном (Номаълум)", donAmt: "Маблағ", donMsg: "Паём", copyLbl: "Ҳуқуқи муаллиф", copyText: "© Shakon TV Pro — Ҳамаи ҳуқуқҳо ҳифз шудаанд.", sizeSmall: "A- Хурд", sizeLarge: "A+ Калон", restored: "Барқарор шуд", cacheCleared: "Кэш тоза шуд", copied: "Нусхабардорӣ шуд", noChannel: "Шабака интихоб нашудааст" },
-  tk: { tv: "TV", fav: "Halanýanlar", set: "Sazlamalar", lang: "Dil saýlaň", don: "Donat", soon: "iDonate — Ýakynda", send: "Ibermek", cache: "Keş", clear: "Keşi arassalamak", err: "Ýalňyşlyk", search: "Kanal gözläň", hideTitle: "Kanallary gizlemek", hideSearch: "Gizlemek üçin kanal gözläň", sizeTitle: "Düwmäniň ululygy", favsLbl: "Halanýanlar", saveFav: "Ýatda sakla", savedFav: "Saklandy", audioLbl: "Audio / Dil", qualLbl: "Hil", scaleLbl: "Masştab", hideBtn: "Gizle", showBtn: "Görkez", resetHidden: "Gizlenenleri dikelt", noCh: "Kanal tapylmady", loading: "Ýüklenýär...", donName: "Ady (Anonim)", donAmt: "Möçberi", donMsg: "Habar", copyLbl: "Awtorlyk hukugy", copyText: "© Shakon TV Pro — Ähli hukuklar goralandyr.", sizeSmall: "A- Kiçi", sizeLarge: "A+ Uly", restored: "Dikeldildi", cacheCleared: "Keş arassalandy", copied: "Göçürildi", noChannel: "Kanal saýlanmady" }
+  uz: { tv: "TV", fav: "Sevimli", set: "Sozlamalar", lang: "Tilni tanlash", don: "Donat", soon: "iDonate — Tez orada", send: "Yuborish", cache: "Kesh", clear: "Keshni tozalash", err: "Xato", search: "Kanal qidiring", hideTitle: "Kanallarni ko‘rsatmaslik", hideSearch: "Yashirish uchun kanal qidirish", sizeTitle: "Tugmalar va hajm", favsLbl: "Sevimlilar", saveFav: "♥ Saqlash", savedFav: "♥ Saqlangan", audioLbl: "Audio / Til", qualLbl: "Sifat", scaleLbl: "Masshtab", hideBtn: "O‘chirish", showBtn: "Ko‘rsatish", resetHidden: "Yashirilganlarni tiklash", noCh: "Kanal topilmadi", loading: "Yuklanmoqda...", donName: "Ism (Anonim)", donAmt: "Summa", donMsg: "Xabar", copyLbl: "Mualliflik huquqi", copyText: "© Shakon TV Pro — Oqimli (stream) pleylist agregatori; kanallar mualliflik huquqlari tegishli egalariga tegishli.", sizeSmall: "A- Kichik", sizeLarge: "A+ Katta", restored: "Tiklandi", cacheCleared: "Kesh tozalandi", copied: "Nusxalandi", noChannel: "Kanal tanlanmagan" , sleepLbl: "Uyqu taymeri", offLbl: "O‘chirilgan", m15: "15 daq", m30: "30 daq", m60: "60 daq", muteLbl: "Ovozni o‘chirish (Mute)", timerSet: "Taymer o‘rnatildi: ", timerEnd: "Taymer tugadi — pauza" , m3uTitle: "Shaxsiy M3U pleylist", m3uPh: "https://... .m3u yoki .m3u8 havola", m3uConnect: "Ulash", m3uClear: "Tozalash", m3uOk: "M3U ulandi", m3uBad: "Noto‘g‘ri havola", m3uRemoved: "Shaxsiy pleylist o‘chirildi" , navM3u: "M3U", m3uTabTitle: "Mening pleylistim", m3uTabDesc: "Shaxsiy .m3u / .m3u8 havolangiz asosiy TV kanallarga aralashmaydi.", m3uEmpty: "M3U havola ulanmagan" },
+  uz_cyr: { tv: "ТВ", fav: "Севимли", set: "Созламалар", lang: "Тилни танлаш", don: "Донат", soon: "iDonate — Тез орада", send: "Юбориш", cache: "Кэш", clear: "Кэшни тозалаш", err: "Хато", search: "Канал қидиринг", hideTitle: "Каналларни кўрсатмаслик", hideSearch: "Яшириш учун канал қидириш", sizeTitle: "Тугмалар ва ҳажм", favsLbl: "Севимлилар", saveFav: "♥ Сақлаш", savedFav: "♥ Сақланган", audioLbl: "Аудио / Тил", qualLbl: "Сифат", scaleLbl: "Масштаб", hideBtn: "Ўчириш", showBtn: "Кўрсатиш", resetHidden: "Яширилганларни тиклаш", noCh: "Канал топилмади", loading: "Юкланмоқда...", donName: "Исм (Аноним)", donAmt: "Сумма", donMsg: "Хабар", copyLbl: "Муаллифлик ҳуқуқи", copyText: "© Shakon TV Pro — Оқимли (stream) плейлист агрегатори; каналлар муаллифлик ҳуқуқлари тегишли эгаларига тегишли.", sizeSmall: "A- Кичик", sizeLarge: "A+ Катта", restored: "Тикланди", cacheCleared: "Кэш тозаланди", copied: "Нусхаланди", noChannel: "Канал танланмаган" , sleepLbl: "Уйқу таймери", offLbl: "Ўчирилган", m15: "15 дақ", m30: "30 дақ", m60: "60 дақ", muteLbl: "Овозни ўчириш (Mute)", timerSet: "Таймер ўрнатилди: ", timerEnd: "Таймер тугади — пауза" , m3uTitle: "Шахсий M3U плейлист", m3uPh: "https://... .m3u ёки .m3u8 ҳавола", m3uConnect: "Улаш", m3uClear: "Тозалаш", m3uOk: "M3U уланди", m3uBad: "Нотўғри ҳавола", m3uRemoved: "Шахсий плейлист ўчирилди" , navM3u: "M3U", m3uTabTitle: "Менинг плейлистим", m3uTabDesc: "Шахсий .m3u / .m3u8 ҳаволангиз асосий ТВ каналларга аралашмайди.", m3uEmpty: "M3U ҳавола уланмаган" },
+  kaa: { tv: "TV", fav: "Súyikli", set: "Sazlawlar", lang: "Tildi tańlaw", don: "Donat", soon: "iDonate — Jaqın arada", send: "Jiberiw", cache: "Kesh", clear: "Keshti tazalaw", err: "Qáte", search: "Kanal izleń", hideTitle: "Kanallardı kórsetbew", hideSearch: "Jasırıw ushın kanal izlew", sizeTitle: "Túymeler hám kólem", favsLbl: "Súyikliler", saveFav: "♥ Saqlaw", savedFav: "♥ Saqlangan", audioLbl: "Audio / Til", qualLbl: "Sapa", scaleLbl: "Masshtab", hideBtn: "Óshiriw", showBtn: "Kórsetiw", resetHidden: "Jasırılǵanlardı tiklew", noCh: "Kanal tabılmadı", loading: "Júklenbekte...", donName: "Atı (Anonim)", donAmt: "Summa", donMsg: "Xabar", copyLbl: "Avtorlıq huqıq", copyText: "© Shakon TV Pro — Aǵımlı (stream) pleylist agregatorı; kanallar avtorlıq huqıqları tiyisli iyelerine tiyisli.", sizeSmall: "A- Kishi", sizeLarge: "A+ Úlken", restored: "Tiklendi", cacheCleared: "Kesh tazalandı", copied: "Kóshirilip alındı", noChannel: "Kanal tańlanbaǵan" , sleepLbl: "Uyqı taymeri", offLbl: "Óshirilgen", m15: "15 min", m30: "30 min", m60: "60 min", muteLbl: "Dawıstı óshiriw (Mute)", timerSet: "Taymer ornatıldı: ", timerEnd: "Taymer tamamlandı — páwze" , m3uTitle: "Jeke M3U pleylist", m3uPh: "https://... .m3u yamasa .m3u8 sılteme", m3uConnect: "Jalǵaw", m3uClear: "Tazalaw", m3uOk: "M3U jalǵandı", m3uBad: "Qáte sılteme", m3uRemoved: "Jeke pleylist óshirildi" , navM3u: "M3U", m3uTabTitle: "Meniń pleylistim", m3uTabDesc: "Jeke .m3u / .m3u8 sıltemeńiz tiykarǵı TV kanallarǵa aralashpaydı.", m3uEmpty: "M3U sılteme jalǵanbaǵan" },
+  kaa_cyr: { tv: "ТВ", fav: "Сүйикли", set: "Сазлаўлар", lang: "Тилди таңлаў", don: "Донат", soon: "iDonate — Жақын арада", send: "Жибериў", cache: "Кеш", clear: "Кешти тазалаў", err: "Қәте", search: "Канал излең", hideTitle: "Каналларды көрсетпеў", hideSearch: "Жасырыў ушын канал излеў", sizeTitle: "Түймелер ҳәм көлем", favsLbl: "Сүйиклилер", saveFav: "♥ Сақлаў", savedFav: "♥ Сақланған", audioLbl: "Аудио / Тил", qualLbl: "Сапа", scaleLbl: "Масштаб", hideBtn: "Өшириў", showBtn: "Көрсетиў", resetHidden: "Жасырылғанларды тиклеў", noCh: "Канал табылмады", loading: "Жүкленбекте...", donName: "Аты (Аноним)", donAmt: "Сумма", donMsg: "Хабар", copyLbl: "Авторлық ҳуқық", copyText: "© Shakon TV Pro — Ағымлы (stream) плейлист агрегаторы; каналлар авторлық ҳуқықлары тийисли ийелерине тийисли.", sizeSmall: "A- Киши", sizeLarge: "A+ Үлкен", restored: "Тикленди", cacheCleared: "Кеш тазаланды", copied: "Көширилди", noChannel: "Канал таңланбаған" , sleepLbl: "Уйқы таймери", offLbl: "Өширилген", m15: "15 мин", m30: "30 мин", m60: "60 мин", muteLbl: "Даўысты өшириў (Mute)", timerSet: "Таймер орнатылды: ", timerEnd: "Таймер тамамланды — пәўзе" , m3uTitle: "Жеке M3U плейлист", m3uPh: "https://... .m3u ямаса .m3u8 силтеме", m3uConnect: "Жалғаў", m3uClear: "Тазалаў", m3uOk: "M3U жалғанды", m3uBad: "Қәте силтеме", m3uRemoved: "Жеке плейлист өширилди" , navM3u: "M3U", m3uTabTitle: "Мениң плейлистим", m3uTabDesc: "Жеке .m3u / .m3u8 силтемеңиз тийкарғы ТВ каналларға аралашпайды.", m3uEmpty: "M3U силтеме жалғанбаған" },
+  ru: { tv: "ТВ", fav: "Избранное", set: "Настройки", lang: "Выбор языка", don: "Донат", soon: "iDonate — Скоро", send: "Отправить", cache: "Кэш", clear: "Очистить кэш", err: "Ошибка", search: "Ищите канал", hideTitle: "Скрывать каналы", hideSearch: "Поиск канала для скрытия", sizeTitle: "Размер кнопок", favsLbl: "Избранное", saveFav: "♥ Сохранить", savedFav: "♥ Сохранено", audioLbl: "Аудио / Язык", qualLbl: "Качество", scaleLbl: "Масштаб", hideBtn: "Скрыть", showBtn: "Показать", resetHidden: "Восстановить скрытые", noCh: "Канал не найден", loading: "Загрузка...", donName: "Имя (Аноним)", donAmt: "Сумма", donMsg: "Сообщение", copyLbl: "Авторские права", copyText: "© Shakon TV Pro — Агрегатор потоковых (stream) плейлистов; права на каналы принадлежат их правообладателям.", sizeSmall: "A- Мелко", sizeLarge: "A+ Крупно", restored: "Восстановлено", cacheCleared: "Кэш очищен", copied: "Скопировано", noChannel: "Канал не выбран" , sleepLbl: "Таймер сна", offLbl: "Выкл", m15: "15 мин", m30: "30 мин", m60: "60 мин", muteLbl: "Без звука (Mute)", timerSet: "Таймер: ", timerEnd: "Таймер завершён — пауза" , m3uTitle: "Личный M3U плейлист", m3uPh: "https://... ссылка .m3u или .m3u8", m3uConnect: "Подключить", m3uClear: "Очистить", m3uOk: "M3U подключён", m3uBad: "Неверная ссылка", m3uRemoved: "Личный плейлист удалён" , navM3u: "M3U", m3uTabTitle: "Мой плейлист", m3uTabDesc: "Ваша ссылка .m3u / .m3u8 не смешивается с основными каналами ТВ.", m3uEmpty: "Ссылка M3U не подключена" },
+  en: { tv: "TV", fav: "Favorites", set: "Settings", lang: "Select language", don: "Donate", soon: "iDonate — Coming soon", send: "Send", cache: "Cache", clear: "Clear cache", err: "Error", search: "Search channel", hideTitle: "Hide channels", hideSearch: "Search channel to hide", sizeTitle: "Button size", favsLbl: "Favorites", saveFav: "Save", savedFav: "Saved", audioLbl: "Audio / Language", qualLbl: "Quality", scaleLbl: "Aspect", hideBtn: "Hide", showBtn: "Show", resetHidden: "Restore hidden", noCh: "No channels found", loading: "Loading...", donName: "Name (Anonymous)", donAmt: "Amount", donMsg: "Message", copyLbl: "Copyright", copyText: "© Shakon TV Pro — Streaming (stream) playlist aggregator; channel rights belong to their respective owners.", sizeSmall: "A- Small", sizeLarge: "A+ Large", restored: "Restored", cacheCleared: "Cache cleared", copied: "Copied", noChannel: "No channel selected" , sleepLbl: "Sleep timer", offLbl: "Off", m15: "15m", m30: "30m", m60: "60m", muteLbl: "Mute audio", timerSet: "Timer set: ", timerEnd: "Timer ended — paused" , m3uTitle: "Custom M3U playlist", m3uPh: "https://... .m3u or .m3u8 URL", m3uConnect: "Connect", m3uClear: "Clear", m3uOk: "M3U connected", m3uBad: "Invalid URL", m3uRemoved: "Custom playlist cleared" , navM3u: "M3U", m3uTabTitle: "My playlist", m3uTabDesc: "Your .m3u / .m3u8 URL stays separate from main TV channels.", m3uEmpty: "No M3U playlist connected" },
+  kk: { tv: "ТВ", fav: "Таңдаулы", set: "Баптаулар", lang: "Тілді таңдау", don: "Донат", soon: "iDonate — Жақында", send: "Жіберу", cache: "Кэш", clear: "Кэшті тазалау", err: "Қате", search: "Арна іздеу", hideTitle: "Арналарды жасыру", hideSearch: "Жасыру үшін арна іздеу", sizeTitle: "Батырма өлшемі", favsLbl: "Таңдаулылар", saveFav: "Сақтау", savedFav: "Сақталды", audioLbl: "Аудио / Тіл", qualLbl: "Сапа", scaleLbl: "Масштаб", hideBtn: "Жасыру", showBtn: "Көрсету", resetHidden: "Жасырылғандарды қалпына келтіру", noCh: "Арна табылмады", loading: "Жүктелуде...", donName: "Аты (Аноним)", donAmt: "Сома", donMsg: "Хабарлама", copyLbl: "Авторлық құқық", copyText: "© Shakon TV Pro — Ағынды (stream) плейлист агрегаторы; арналар құқықтары тиісті иелеріне тиесілі.", sizeSmall: "A- Кіші", sizeLarge: "A+ Үлкен", restored: "Қалпына келтірілді", cacheCleared: "Кэш тазартылды", copied: "Көшірілді", noChannel: "Арна таңдалмаған" , sleepLbl: "Ұйқы таймері", offLbl: "Өшірулі", m15: "15 мин", m30: "30 мин", m60: "60 мин", muteLbl: "Дыбысты өшіру (Mute)", timerSet: "Таймер: ", timerEnd: "Таймер аяқталды — кідіріс" , m3uTitle: "Жеке M3U плейлист", m3uPh: "https://... .m3u немесе .m3u8 сілтеме", m3uConnect: "Қосу", m3uClear: "Тазалау", m3uOk: "M3U қосылды", m3uBad: "Қате сілтеме", m3uRemoved: "Жеке плейлист өшірілді" , navM3u: "M3U", m3uTabTitle: "Менің плейлистім", m3uTabDesc: "Жеке .m3u / .m3u8 сілтемеңіз негізгі ТВ арналарына араласпайды.", m3uEmpty: "M3U сілтеме қосылмаған" },
+  ky: { tv: "ТВ", fav: "Тандалма", set: "Жөндөөлөр", lang: "Тилди тандоо", don: "Донат", soon: "iDonate — Жакында", send: "Жөнөтүү", cache: "Кэш", clear: "Кэшти тазалоо", err: "Ката", search: "Канал издөө", hideTitle: "Каналдарды жашыруу", hideSearch: "Жашыруу үчүн канал издөө", sizeTitle: "Баскыч өлчөмү", favsLbl: "Тандалмалар", saveFav: "Сактоо", savedFav: "Сакталды", audioLbl: "Аудио / Тил", qualLbl: "Сапат", scaleLbl: "Масштаб", hideBtn: "Жашыруу", showBtn: "Көрсөтүү", resetHidden: "Жашырылгандарды калыбына келтирүү", noCh: "Канал табылган жок", loading: "Жүктөлүүдө...", donName: "Аты (Аноним)", donAmt: "Сумма", donMsg: "Билдирүү", copyLbl: "Автордук укук", copyText: "© Shakon TV Pro — Агымдуу (stream) плейлист агрегатору; каналдардын укуктары тиешелүү ээлерине таандык.", sizeSmall: "A- Кичине", sizeLarge: "A+ Чоң", restored: "Калыбына келтирилди", cacheCleared: "Кэш тазаланды", copied: "Көчүрүлдү", noChannel: "Канал тандалган жок" , sleepLbl: "Уйку таймери", offLbl: "Өчүрүлгөн", m15: "15 мүн", m30: "30 мүн", m60: "60 мүн", muteLbl: "Үндү өчүрүү (Mute)", timerSet: "Таймер: ", timerEnd: "Таймер бүттү — тыныгуу" , m3uTitle: "Жеке M3U плейлист", m3uPh: "https://... .m3u же .m3u8 шилтеме", m3uConnect: "Туташтыруу", m3uClear: "Тазалоо", m3uOk: "M3U туташты", m3uBad: "Туура эмес шилтеме", m3uRemoved: "Жеке плейлист өчүрүлдү" , navM3u: "M3U", m3uTabTitle: "Менин плейлистим", m3uTabDesc: "Жеке .m3u / .m3u8 шилтемеңиз негизги ТВ каналдарына аралашпайт.", m3uEmpty: "M3U шилтеме туташкан эмес" },
+  tg: { tv: "ТВ", fav: "Дӯстдошта", set: "Танзимот", lang: "Интихоби забон", don: "Донат", soon: "iDonate — Ба қарибӣ", send: "Фиристодан", cache: "Кэш", clear: "Тоза кардани кэш", err: "Хато", search: "Ҷустуҷӯи шабака", hideTitle: "Пинҳон кардани шабакаҳо", hideSearch: "Ҷустуҷӯ барои пинҳон кардан", sizeTitle: "Андозаи тугмаҳо", favsLbl: "Дӯстдоштаҳо", saveFav: "Нигоҳ доштан", savedFav: "Нигоҳ дошта шуд", audioLbl: "Аудио / Забон", qualLbl: "Сифат", scaleLbl: "Миқёс", hideBtn: "Пинҳон", showBtn: "Намоиш", resetHidden: "Барқарор кардани пинҳоншудаҳо", noCh: "Шабака ёфт нашуд", loading: "Боргирӣ...", donName: "Ном (Номаълум)", donAmt: "Маблағ", donMsg: "Паём", copyLbl: "Ҳуқуқи муаллиф", copyText: "© Shakon TV Pro — Агрегатори рӯйхатҳои пахши зинда (stream); ҳуқуқи шабакаҳо ба соҳибонашон тааллуқ дорад.", sizeSmall: "A- Хурд", sizeLarge: "A+ Калон", restored: "Барқарор шуд", cacheCleared: "Кэш тоза шуд", copied: "Нусхабардорӣ шуд", noChannel: "Шабака интихоб нашудааст" , sleepLbl: "Таймери хоб", offLbl: "Хомӯш", m15: "15 дақ", m30: "30 дақ", m60: "60 дақ", muteLbl: "Бесадо (Mute)", timerSet: "Таймер: ", timerEnd: "Таймер ба охир расид — таваққуф" , m3uTitle: "Рӯйхати шахсии M3U", m3uPh: "https://... истиноди .m3u ё .m3u8", m3uConnect: "Пайваст кардан", m3uClear: "Тоза кардан", m3uOk: "M3U пайваст шуд", m3uBad: "Истиноди нодуруст", m3uRemoved: "Рӯйхати шахсӣ тоза шуд" , navM3u: "M3U", m3uTabTitle: "Рӯйхати ман", m3uTabDesc: "Истиноди .m3u / .m3u8 бо каналҳои асосии ТВ омехта намешавад.", m3uEmpty: "Истиноди M3U пайваст нест" },
+  tk: { tv: "TV", fav: "Halanýanlar", set: "Sazlamalar", lang: "Dil saýlaň", don: "Donat", soon: "iDonate — Ýakynda", send: "Ibermek", cache: "Keş", clear: "Keşi arassalamak", err: "Ýalňyşlyk", search: "Kanal gözläň", hideTitle: "Kanallary gizlemek", hideSearch: "Gizlemek üçin kanal gözläň", sizeTitle: "Düwmäniň ululygy", favsLbl: "Halanýanlar", saveFav: "Ýatda sakla", savedFav: "Saklandy", audioLbl: "Audio / Dil", qualLbl: "Hil", scaleLbl: "Masştab", hideBtn: "Gizle", showBtn: "Görkez", resetHidden: "Gizlenenleri dikelt", noCh: "Kanal tapylmady", loading: "Ýüklenýär...", donName: "Ady (Anonim)", donAmt: "Möçberi", donMsg: "Habar", copyLbl: "Awtorlyk hukugy", copyText: "© Shakon TV Pro — Akymlı (stream) pleýlist agregatory; kanallaryň hukuklary degişli eýelerine degişlidir.", sizeSmall: "A- Kiçi", sizeLarge: "A+ Uly", restored: "Dikeldildi", cacheCleared: "Keş arassalandy", copied: "Göçürildi", noChannel: "Kanal saýlanmady" , sleepLbl: "Uky taýmeri", offLbl: "Öçük", m15: "15 min", m30: "30 min", m60: "60 min", muteLbl: "Sesi öçürmek (Mute)", timerSet: "Taýmer: ", timerEnd: "Taýmer tamamlandy — säginme" , m3uTitle: "Şahsy M3U pleýlist", m3uPh: "https://... .m3u ýa-da .m3u8 salgysy", m3uConnect: "Birikdirmek", m3uClear: "Arassalamak", m3uOk: "M3U birikdirildi", m3uBad: "Nädogry salgy", m3uRemoved: "Şahsy pleýlist aýryldy" , navM3u: "M3U", m3uTabTitle: "Meniň pleýlistim", m3uTabDesc: "Şahsy .m3u / .m3u8 salgysy esasy TV kanallaryna garyşmaýar.", m3uEmpty: "M3U salgy birikdirilmedik" }
 };
 
 const BLOCKED_PATTERNS = [
@@ -970,7 +1026,7 @@ function isAutoBlocked(name, url) {
   return BLOCKED_PATTERNS.some(re => re.test(s));
 }
 
-let channels = [], mode = "all", visible = BATCH_SIZE, currentCh = null, hls = null;
+let channels = [], customChannels = [], mode = "all", visible = BATCH_SIZE, currentCh = null, hls = null;
 let lang = localStorage.getItem("shakon_lang") || "uz";
 let favs = JSON.parse(localStorage.getItem("shakon_favs") || "[]");
 let hiddenUrls = JSON.parse(localStorage.getItem("shakon_hidden") || "[]");
@@ -985,7 +1041,9 @@ function applyUiScale() {
 }
 function stepUiScale(delta) {
   uiScale += delta;
-  applyUiScale();
+  const savedTempM3U = sessionStorage.getItem("shakon_temp_m3u");
+if (savedTempM3U) { const inp = document.getElementById("custom-m3u-url"); if (inp) inp.value = savedTempM3U; }
+applyUiScale();
 }
 
 function expandSearch() {
@@ -1040,6 +1098,19 @@ function renderLang() {
   document.getElementById("btn-reset-hidden").textContent = d.resetHidden;
   document.getElementById("lbl-copy-title").textContent = d.copyLbl;
   document.getElementById("lbl-copy-text").textContent = d.copyText;
+  document.getElementById("lbl-sleep").textContent = d.sleepLbl;
+  document.getElementById("st-0").textContent = d.offLbl;
+  document.getElementById("st-15").textContent = d.m15;
+  document.getElementById("st-30").textContent = d.m30;
+  document.getElementById("st-60").textContent = d.m60;
+  document.getElementById("btn-mute-toggle").textContent = d.muteLbl;
+  document.getElementById("lbl-custom-m3u").textContent = d.m3uTitle;
+  document.getElementById("custom-m3u-url").placeholder = d.m3uPh;
+  document.getElementById("btn-m3u-connect").textContent = d.m3uConnect;
+  document.getElementById("btn-m3u-clear").textContent = d.m3uClear;
+  document.getElementById("nav-m3u").textContent = d.navM3u;
+  document.getElementById("lbl-m3u-tab-title").textContent = d.m3uTabTitle;
+  document.getElementById("lbl-m3u-tab-desc").textContent = d.m3uTabDesc;
   document.getElementById("lbl-sheet-fav").textContent = d.favsLbl;
   document.getElementById("lbl-sheet-audio").textContent = d.audioLbl;
   document.getElementById("lbl-sheet-qual").textContent = d.qualLbl;
@@ -1102,14 +1173,14 @@ async function loadChannels(force = false) {
     }
   } catch (_) {}
 
-  for (const baseUrl of PLAYLIST_URLS) {
+  for (const baseUrl of getActivePlaylists()) {
     try {
       const sep = baseUrl.includes("?") ? "&" : "?";
       const txt = await fetchWithTimeout(baseUrl + (force ? sep + "t=" + Date.now() : ""));
       const parsed = parseM3U(txt);
       if (parsed.length) {
         channels = parsed;
-        localStorage.setItem("shakon_cache_v13", JSON.stringify(parsed.slice(0, 3000)));
+        localStorage.setItem("shakon_cache_v13", JSON.stringify(parsed.slice(0, 15000)));
         renderGrid(); renderHiddenManager();
         return;
       }
@@ -1208,23 +1279,38 @@ function showHudTemp(ms = 3500) {
   hudTimer = setTimeout(() => hud.classList.remove("show"), ms);
 }
 function onStageTap() {
-  if (sheetOpen) { toggleSheet(false); scheduleAutoHide(2600); return; }
+  if (sheetOpen) { toggleSheet(false); scheduleAutoHide(4000); return; }
   const isHiddenNow = document.getElementById("modal-top").style.opacity === "0";
-  if (isHiddenNow) { showHudTemp(2600); scheduleAutoHide(2600); }
+  if (isHiddenNow) { showHudTemp(2600); scheduleAutoHide(4000); }
   else { clearTimeout(uiAutoHideTimer); setPlayerControlsVisible(false); document.getElementById("quick-hud").classList.remove("show"); }
+}
+function setVolumePct(pct) {
+  const v = document.getElementById("modal-video");
+  const val = Math.max(0, Math.min(100, Number(pct)));
+  v.volume = val / 100;
+  v.muted = val === 0;
+  document.getElementById("hud-vol").textContent = Math.round(val) + "%";
+  const sl = document.getElementById("vol-slider");
+  if (sl) sl.value = String(Math.round(val));
+  scheduleAutoHide(4000);
+}
+function setBrightnessPct(pct) {
+  const val = Math.max(25, Math.min(100, Number(pct)));
+  brightness = val / 100;
+  document.getElementById("brightness-overlay").style.opacity = String(1 - brightness);
+  document.getElementById("hud-bright").textContent = Math.round(val) + "%";
+  const sl = document.getElementById("bright-slider");
+  if (sl) sl.value = String(Math.round(val));
+  scheduleAutoHide(4000);
 }
 function stepVolume(delta) {
   const v = document.getElementById("modal-video");
-  v.volume = Math.max(0, Math.min(1, Number((v.volume + delta).toFixed(2))));
-  v.muted = v.volume === 0;
-  document.getElementById("hud-vol").textContent = Math.round(v.volume * 100) + "%";
-  showHudTemp(3500);
+  setVolumePct((v.volume + delta) * 100);
+  showHudTemp(4000);
 }
 function stepBrightness(delta) {
-  brightness = Math.max(0.25, Math.min(1.0, Number((brightness + delta).toFixed(2))));
-  document.getElementById("brightness-overlay").style.opacity = String(1 - brightness);
-  document.getElementById("hud-bright").textContent = Math.round(brightness * 100) + "%";
-  showHudTemp(3500);
+  setBrightnessPct((brightness + delta) * 100);
+  showHudTemp(4000);
 }
 
 function populateTracks() {
@@ -1282,15 +1368,12 @@ function populateTracks() {
 }
 
 let uiAutoHideTimer = null;
+let cssRotated = false;
 function setPlayerControlsVisible(visibleFlag) {
-  const top = document.getElementById("modal-top");
-  const bot = document.getElementById("player-bottom");
-  const op = visibleFlag ? "1" : "0";
-  const pe = visibleFlag ? "auto" : "none";
-  top.style.opacity = op; top.style.pointerEvents = pe;
-  bot.style.opacity = op; bot.style.pointerEvents = pe;
+  const modal = document.getElementById("player-modal");
+  modal.classList.toggle("player-controls-hidden", !visibleFlag);
 }
-function scheduleAutoHide(ms = 2600) {
+function scheduleAutoHide(ms = 4000) {
   clearTimeout(uiAutoHideTimer);
   setPlayerControlsVisible(true);
   uiAutoHideTimer = setTimeout(() => {
@@ -1301,21 +1384,45 @@ function scheduleAutoHide(ms = 2600) {
   }, ms);
 }
 async function toggleOrientation() {
+  const modal = document.getElementById("player-modal");
   try {
     const scr = screen.orientation;
     if (scr && scr.lock) {
       if (scr.type && scr.type.startsWith("landscape")) {
-        await scr.lock("portrait").catch(() => {});
+        await scr.lock("portrait");
+        cssRotated = false;
+        modal.style.transform = "";
+        modal.style.width = "";
+        modal.style.height = "";
         toast("Vertikal");
+        scheduleAutoHide(4000);
+        return;
       } else {
-        await scr.lock("landscape").catch(() => {});
+        await scr.lock("landscape");
+        cssRotated = false;
+        modal.style.transform = "";
+        modal.style.width = "";
+        modal.style.height = "";
         toast("Gorizontal");
+        scheduleAutoHide(4000);
+        return;
       }
-    } else {
-      toast("Ekran burishni qo‘llab-quvvatlamaydi");
     }
   } catch (_) {}
-  scheduleAutoHide(2600);
+  cssRotated = !cssRotated;
+  if (cssRotated) {
+    modal.style.width = "100vh";
+    modal.style.height = "100vw";
+    modal.style.transform = "rotate(90deg) translateY(-100vw)";
+    modal.style.transformOrigin = "top left";
+    toast("Gorizontal");
+  } else {
+    modal.style.transform = "";
+    modal.style.width = "";
+    modal.style.height = "";
+    toast("Vertikal");
+  }
+  scheduleAutoHide(4000);
 }
 function openChannel(ch) {
   currentCh = ch;
@@ -1350,11 +1457,11 @@ function openChannel(ch) {
   }
   document.getElementById("play-toggle-btn").textContent = "❚❚";
   document.getElementById("live-pill-btn").classList.add("active");
-  showHudTemp(2500);
-  scheduleAutoHide(2600);
+  showHudTemp(4000);
+  scheduleAutoHide(4000);
 }
 function closeModal() {
-  document.getElementById("player-modal").classList.remove("open");
+  const pm = document.getElementById("player-modal"); pm.classList.remove("open"); pm.classList.remove("player-controls-hidden"); pm.style.transform = ""; pm.style.width = ""; pm.style.height = ""; cssRotated = false;
   document.getElementById("player-sheet").classList.remove("open");
   document.getElementById("quick-hud").classList.remove("show");
   document.getElementById("brightness-overlay").style.opacity = "0";
@@ -1408,24 +1515,30 @@ function toggleFullscreen() {
 
 function setMode(m) {
   mode = m;
-  const idx = m === "all" ? 0 : (m === "fav" ? 1 : 2);
+  const order = ["all", "fav", "custom", "settings"];
+  const idx = Math.max(0, order.indexOf(m));
   const ind = document.getElementById("dock-indicator");
   ind.style.setProperty("--drag-transform", `translateX(${idx * 100}%)`);
   ind.style.transform = `translateX(${idx * 100}%)`;
   document.querySelectorAll(".dock button").forEach(b => b.classList.remove("active"));
-  document.getElementById(m === "all" ? "d-tv" : (m === "fav" ? "d-fav" : "d-set")).classList.add("active");
+  const btnId = m === "all" ? "d-tv" : (m === "fav" ? "d-fav" : (m === "custom" ? "d-m3u" : "d-set"));
+  document.getElementById(btnId).classList.add("active");
   const isSet = m === "settings";
-  document.getElementById("tv-section").style.display = isSet ? "none" : "block";
+  const isCustom = m === "custom";
+  document.getElementById("tv-section").style.display = (!isSet && !isCustom) ? "block" : "none";
+  document.getElementById("m3u-section").classList.toggle("open", isCustom);
   document.getElementById("settings-view").classList.toggle("open", isSet);
-  if (isSet) renderHiddenManager(); else renderGrid();
+  if (isSet) renderHiddenManager();
+  else if (isCustom) renderCustomGrid();
+  else renderGrid();
 }
 
 (function initDockDrag() {
   const dock = document.getElementById("dock");
   const ind = document.getElementById("dock-indicator");
-  const modes = ["all", "fav", "settings"];
+  const modes = ["all", "fav", "custom", "settings"];
   let dragging = false, moved = false, startX = 0, basePct = 0, currentPct = 0;
-  function activeIdx() { return mode === "all" ? 0 : (mode === "fav" ? 1 : 2); }
+  function activeIdx() { return mode === "all" ? 0 : (mode === "fav" ? 1 : (mode === "custom" ? 2 : 3)); }
   dock.addEventListener("pointerdown", e => {
     dragging = true; moved = false; dock.classList.add("dragging");
     startX = e.clientX; basePct = activeIdx() * 100; currentPct = basePct;
@@ -1434,8 +1547,8 @@ function setMode(m) {
     if (!dragging) return;
     const dx = e.clientX - startX;
     if (Math.abs(dx) > 6) moved = true;
-    const width = dock.clientWidth / 3;
-    currentPct = Math.max(0, Math.min(200, basePct + (dx / width) * 100));
+    const width = dock.clientWidth / 4;
+    currentPct = Math.max(0, Math.min(300, basePct + (dx / width) * 100));
     ind.style.setProperty("--drag-transform", `translateX(${currentPct}%)`);
     ind.style.transform = `translateX(${currentPct}%) scale(1.03)`;
   });
@@ -1443,7 +1556,7 @@ function setMode(m) {
     if (!dragging) return;
     dragging = false; dock.classList.remove("dragging"); ind.style.transform = "";
     if (!moved) return;
-    setMode(modes[Math.max(0, Math.min(2, Math.round(currentPct / 100)))]);
+    setMode(modes[Math.max(0, Math.min(3, Math.round(currentPct / 100)))]);
   });
 })();
 
@@ -1456,6 +1569,84 @@ function sendDonateToBot() {
   toast("@Qaraken_TV_bot");
   window.open("https://t.me/Qaraken_TV_bot?start=donate", "_blank", "noopener");
 }
+let sleepTimerId = null, sleepMins = 0, globalMuted = false;
+function setSleepTimer(mins) {
+  sleepMins = mins;
+  clearTimeout(sleepTimerId);
+  [0, 15, 30, 60].forEach(m => document.getElementById("st-" + m)?.classList.toggle("active", m === mins));
+  if (mins > 0) {
+    toast(t().timerSet + mins + "m");
+    sleepTimerId = setTimeout(() => {
+      const v = document.getElementById("modal-video");
+      if (v) v.pause();
+      toast(t().timerEnd);
+      setSleepTimer(0);
+    }, mins * 60 * 1000);
+  } else {
+    toast(t().offLbl);
+  }
+}
+function toggleGlobalMute() {
+  globalMuted = !globalMuted;
+  const v = document.getElementById("modal-video");
+  if (v) v.muted = globalMuted;
+  const btn = document.getElementById("btn-mute-toggle");
+  if (btn) btn.classList.toggle("active", globalMuted);
+  toast(globalMuted ? "Mute ON" : "Mute OFF");
+}
+
+let customM3UUrl = sessionStorage.getItem("shakon_temp_m3u") || "";
+function getActivePlaylists() {
+  return PLAYLIST_URLS;
+}
+function renderCustomGrid() {
+  const grid = document.getElementById("m3u-grid");
+  if (!grid) return;
+  const q = document.getElementById("search").value.trim().toLowerCase();
+  const list = customChannels.filter(c => !isHidden(c.url) && (!q || c.name.toLowerCase().includes(q)));
+  document.getElementById("m3u-status-text").textContent = list.length;
+  document.getElementById("m3u-shown-text").textContent = list.length;
+  grid.innerHTML = "";
+  if (!list.length) {
+    grid.innerHTML = `<div class="empty">${customM3UUrl ? t().noCh : t().m3uEmpty}</div>`;
+    return;
+  }
+  list.forEach((ch, i) => {
+    const card = document.createElement("div");
+    card.className = "card liquid-glass" + (i % 5 === 0 ? " featured" : "");
+    card.onclick = () => openChannel(ch);
+    card.innerHTML = `<div class="logo-area"><div class="emblem-name">${ch.name}</div></div><div class="card-foot"><span class="card-name">${ch.name}</span><span class="badge">M3U</span></div>`;
+    grid.appendChild(card);
+  });
+}
+async function connectCustomM3U() {
+  const inp = document.getElementById("custom-m3u-url");
+  const url = (inp?.value || "").trim();
+  if (!/^https?:\/\//i.test(url)) { toast(t().m3uBad); return; }
+  try {
+    const txt = await fetchWithTimeout(url, 6000);
+    const parsed = parseM3U(txt);
+    if (!parsed.length) { toast(t().m3uBad); return; }
+    customM3UUrl = url;
+    customChannels = parsed;
+    sessionStorage.setItem("shakon_temp_m3u", url);
+    renderCustomGrid();
+    setMode("custom");
+    toast(`${t().m3uOk} (${parsed.length})`);
+  } catch (_) {
+    toast(t().m3uBad);
+  }
+}
+function clearCustomM3U() {
+  customM3UUrl = "";
+  customChannels = [];
+  sessionStorage.removeItem("shakon_temp_m3u");
+  const inp = document.getElementById("custom-m3u-url");
+  if (inp) inp.value = "";
+  renderCustomGrid();
+  toast(t().m3uRemoved);
+}
+
 function clearCacheAndReload() {
   localStorage.removeItem("shakon_cache_v13");
   toast(t().cacheCleared);
@@ -1471,6 +1662,9 @@ document.getElementById("hide-search").oninput = () => renderHiddenManager();
 applyUiScale();
 renderLang();
 loadChannels(false);
+if (customM3UUrl) {
+  fetchWithTimeout(customM3UUrl, 6000).then(txt => { customChannels = parseM3U(txt); renderCustomGrid(); }).catch(() => {});
+}
 requestAnimationFrame(() => {
   const bar = document.getElementById("splash-bar");
   if (bar) bar.style.width = "100%";
