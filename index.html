@@ -860,6 +860,89 @@ body {
   display: block;
 }
 
+
+/* Markaziy Oldingi / Play-Pause / Keyingi (shaffof suyuq) */
+.center-controls {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10003;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+.player-controls-hidden .center-controls,
+#player-modal.mini .center-controls {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: translate(-50%, -50%) scale(0.92);
+}
+.center-btn {
+  width: 64px;
+  height: 64px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  background: linear-gradient(155deg, rgba(255,255,255,0.28), rgba(56,189,248,0.16) 55%, rgba(15,23,42,0.55));
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.65), 0 12px 28px rgba(0,0,0,0.45);
+  color: #fff;
+  font-size: 24px;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.center-btn.play-main {
+  width: 78px;
+  height: 78px;
+  font-size: 30px;
+}
+.center-btn:active { transform: scale(0.92); }
+
+/* Pastki LIVE va yonidagi tugmalar — shaffof suyuq oyna */
+.p-ctrl-btn, .live-pill {
+  background: linear-gradient(155deg, rgba(255,255,255,0.22), rgba(56,189,248,0.14) 55%, rgba(15,23,42,0.58)) !important;
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.38) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.55), 0 8px 22px rgba(0,0,0,0.4);
+}
+.live-pill.active {
+  background: linear-gradient(135deg, rgba(239,68,68,0.72), rgba(220,38,38,0.48)) !important;
+  border-color: rgba(254,202,202,0.65) !important;
+}
+
+/* Kompyuter (PC) va Televizor (TV) ekran rejimlari */
+body.mode-pc .grid {
+  grid-template-columns: repeat(4, 1fr);
+  max-width: 1400px;
+  margin: 0 auto;
+}
+body.mode-pc .card.featured { grid-column: span 2; }
+body.mode-pc .top-bar, body.mode-pc .meta-row, body.mode-pc .settings-view {
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+body.mode-tv .grid {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+body.mode-tv .card.featured { grid-column: span 1; }
+body.mode-tv .emblem-name { font-size: 28px; }
+body.mode-tv .card-name { font-size: 19px; }
+body.mode-tv .card:focus, body.mode-tv button:focus {
+  outline: 3px solid #38bdf8;
+  outline-offset: 3px;
+}
+
 </style>
 </head>
 <body>
@@ -935,6 +1018,14 @@ body {
       <div class="chips" id="lang-chips"></div>
     </div>
     <div class="panel liquid-glass">
+      <div style="font-weight:800;font-size:16px;">Ekran rejimi</div>
+      <div class="chips">
+        <button class="chip active" id="dm-phone" onclick="setDeviceMode('phone')">📱 Telefon</button>
+        <button class="chip" id="dm-pc" onclick="setDeviceMode('pc')">💻 Kompyuter</button>
+        <button class="chip" id="dm-tv" onclick="setDeviceMode('tv')">📺 Televizor</button>
+      </div>
+    </div>
+    <div class="panel liquid-glass">
       <div id="lbl-ui-size" style="font-weight:800;font-size:16px;">Tugmalar va hajm</div>
       <div class="size-row">
         <button class="size-btn" id="btn-size-small" onclick="stepUiScale(-0.1)">A- Kichik</button>
@@ -994,6 +1085,11 @@ body {
   <div class="mini-drag-bar" id="mini-drag-bar"></div>
   <div class="video-stage" id="video-stage" onclick="onStageTap()">
     <video id="modal-video" autoplay playsinline></video>
+    <div class="center-controls" id="center-controls" onclick="event.stopPropagation()">
+      <button class="center-btn" type="button" onclick="prevChannel()" title="Oldingi kanal">⏮</button>
+      <button class="center-btn play-main" type="button" id="center-play-btn" onclick="togglePlay()" title="Pauza / O‘ynatish">❚❚</button>
+      <button class="center-btn" type="button" onclick="nextChannel()" title="Keyingi kanal">⏭</button>
+    </div>
     <div class="mini-controls" id="mini-controls" onclick="event.stopPropagation()">
       <button class="mini-btn" type="button" onclick="togglePlay()" title="Play/Pause">⏯</button>
       <button class="mini-btn" type="button" onclick="expandMiniPlayer()" title="Kattalashtirish">⛶</button>
@@ -1040,7 +1136,6 @@ body {
   </div>
 
   <div class="player-bottom" id="player-bottom">
-    <button class="p-ctrl-btn" id="play-toggle-btn" onclick="togglePlay()">❚❚</button>
     <button class="live-pill active" id="live-pill-btn" onclick="goLive()">● LIVE</button>
     <div class="p-right">
       <button class="p-ctrl-btn" id="orient-btn" onclick="toggleOrientation()" title="Gorizontal / Vertikal">⟳</button>
@@ -1592,7 +1687,7 @@ function openChannel(ch) {
     populateTracks();
     v.play().catch(() => {});
   }
-  document.getElementById("play-toggle-btn").textContent = "❚❚";
+  const _cp = document.getElementById("center-play-btn"); if (_cp) _cp.textContent = "❚❚";
   document.getElementById("live-pill-btn").classList.add("active");
   showHudTemp(4000);
   scheduleAutoHide(4000);
@@ -1640,16 +1735,21 @@ function closeModal() {
 }
 function togglePlay() {
   const v = document.getElementById("modal-video");
-  const btn = document.getElementById("play-toggle-btn");
-  if (v.paused) { v.play().catch(() => {}); btn.textContent = "❚❚"; }
-  else { v.pause(); btn.textContent = "▶"; }
+  const btn = document.getElementById("center-play-btn");
+  if (v.paused) {
+    v.play().catch(() => {});
+    if (btn) btn.textContent = "❚❚";
+  } else {
+    v.pause();
+    if (btn) btn.textContent = "▶";
+  }
 }
 function goLive() {
   const v = document.getElementById("modal-video");
   if (hls && hls.liveSyncPosition) v.currentTime = hls.liveSyncPosition;
   else if (v.seekable && v.seekable.length) v.currentTime = v.seekable.end(v.seekable.length - 1);
   v.play().catch(() => {});
-  document.getElementById("play-toggle-btn").textContent = "❚❚";
+  const _cp = document.getElementById("center-play-btn"); if (_cp) _cp.textContent = "❚❚";
   document.getElementById("live-pill-btn").classList.add("active");
   toast("LIVE");
 }
@@ -1767,25 +1867,38 @@ let customM3UUrl = sessionStorage.getItem("shakon_temp_m3u") || "";
 function getActivePlaylists() {
   return PLAYLIST_URLS;
 }
+let customVisible = BATCH_SIZE;
 function renderCustomGrid() {
   const grid = document.getElementById("m3u-grid");
   if (!grid) return;
   const q = document.getElementById("search").value.trim().toLowerCase();
   const list = customChannels.filter(c => !isHidden(c.url) && (!q || c.name.toLowerCase().includes(q)));
   document.getElementById("m3u-status-text").textContent = list.length;
-  document.getElementById("m3u-shown-text").textContent = list.length;
+  document.getElementById("m3u-shown-text").textContent = Math.min(customVisible, list.length);
   grid.innerHTML = "";
-  if (!list.length) {
+  const slice = list.slice(0, customVisible);
+  if (!slice.length) {
     grid.innerHTML = `<div class="empty">${customM3UUrl ? t().noCh : t().m3uEmpty}</div>`;
     return;
   }
-  list.forEach((ch, i) => {
+  const frag = document.createDocumentFragment();
+  slice.forEach((ch, i) => {
     const card = document.createElement("div");
     card.className = "card liquid-glass" + (i % 5 === 0 ? " featured" : "");
+    card.tabIndex = 0;
     card.onclick = () => openChannel(ch);
     card.innerHTML = `<div class="logo-area"><div class="emblem-name">${ch.name}</div></div><div class="card-foot"><span class="card-name">${ch.name}</span><span class="badge">M3U</span></div>`;
-    grid.appendChild(card);
+    frag.appendChild(card);
   });
+  if (list.length > customVisible) {
+    const more = document.createElement("button");
+    more.className = "action-btn";
+    more.style.gridColumn = "1 / -1";
+    more.textContent = `+${Math.min(BATCH_SIZE, list.length - customVisible)}`;
+    more.onclick = () => { customVisible += BATCH_SIZE; renderCustomGrid(); };
+    frag.appendChild(more);
+  }
+  grid.appendChild(frag);
 }
 async function connectCustomM3U() {
   const inp = document.getElementById("custom-m3u-url");
@@ -1825,7 +1938,51 @@ function copyBrokenReport() {
   navigator.clipboard?.writeText(`${currentCh.name}\n${currentCh.url}`).then(() => toast(t().copied)).catch(() => {});
 }
 
-document.getElementById("search").oninput = () => { visible = BATCH_SIZE; renderGrid(); };
+let searchTimer = null;
+document.getElementById("search").oninput = () => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => {
+    visible = BATCH_SIZE;
+    customVisible = BATCH_SIZE;
+    if (mode === "custom") renderCustomGrid();
+    else renderGrid();
+  }, 250);
+};
+
+function getCurrentList() {
+  if (mode === "custom") return customChannels.filter(c => !isHidden(c.url));
+  const q = document.getElementById("search").value.trim().toLowerCase();
+  return channels.filter(c =>
+    !isAutoBlocked(c.name, c.url) &&
+    !isHidden(c.url) &&
+    (!q || c.name.toLowerCase().includes(q)) &&
+    (mode !== "fav" || favs.includes(c.url))
+  );
+}
+function prevChannel() {
+  const list = getCurrentList();
+  if (!list.length || !currentCh) return;
+  const idx = list.findIndex(c => c.url === currentCh.url);
+  openChannel(list[idx > 0 ? idx - 1 : list.length - 1]);
+}
+function nextChannel() {
+  const list = getCurrentList();
+  if (!list.length || !currentCh) return;
+  const idx = list.findIndex(c => c.url === currentCh.url);
+  openChannel(list[(idx >= 0 && idx < list.length - 1) ? idx + 1 : 0]);
+}
+function setDeviceMode(dm) {
+  document.body.classList.remove("mode-pc", "mode-tv");
+  if (dm === "pc") document.body.classList.add("mode-pc");
+  if (dm === "tv") document.body.classList.add("mode-tv");
+  localStorage.setItem("shakon_device_mode", dm);
+  ["phone", "pc", "tv"].forEach(k => {
+    const el = document.getElementById("dm-" + k);
+    if (el) el.classList.toggle("active", k === dm);
+  });
+  toast(dm === "tv" ? "Televizor rejimi" : (dm === "pc" ? "Kompyuter rejimi" : "Telefon rejimi"));
+}
+setDeviceMode(localStorage.getItem("shakon_device_mode") || "phone");
 document.getElementById("hide-search").oninput = () => renderHiddenManager();
 applyUiScale();
 renderLang();
